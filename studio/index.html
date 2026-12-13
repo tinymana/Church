@@ -95,7 +95,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-13 · 1</div>
+  <div class="st" style="opacity:.5">Build 2026-12-13 · 2</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -430,6 +430,39 @@ const stab=()=>organ([[N(-9),N(-5),N(-2),N(3),N(-21)]],1.4,.14);
 function applause(sec=2.5,vol=.25){const ctx=K.ctx;if(!ctx||!sound)return;const sr=ctx.sampleRate,b=ctx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);
   for(let c=0;c<sec*60;c++){const at=Math.floor(Math.random()*sr*(sec-.1)),len=Math.floor(sr*.012),a=.3+Math.random()*.7,env=Math.min(1,(at/sr)/.3)*Math.min(1,(sec-at/sr)/.8);for(let i=0;i<len;i++)d[at+i]+=(Math.random()*2-1)*a*env*Math.exp(-i/(len*.25))}
   const s=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=2200;f.Q.value=.6;s.buffer=b;g.gain.value=vol;s.connect(f);f.connect(g);g.connect(ctx.destination);s.start();CROWD.hype=1}
+/* ElevenLabs sound effects (assets/sfx/<name>_<n>.mp3), several takes each so they don't repeat; synth sounds above are the fallback */
+const FX={},FX_N={applause:4,amen:4,choir:4,stab:4,fanfare:4,heaven:4,tablets:3,phone:4,register:3,gasp:4,bell:4,murmur:4},
+  FX_GAIN={applause:.38,amen:.5,choir:.42,stab:.42,fanfare:.4,heaven:.45,tablets:.5,phone:.34,register:.5,gasp:.42,bell:.32,murmur:.07},FX_LAST={};
+let fxLoading=false;
+function loadFx(){const ctx=K.ctx;if(!ctx||fxLoading)return;fxLoading=true;
+  for(const [n,c] of Object.entries(FX_N)){FX[n]=[];for(let i=1;i<=c;i++)fetch(`${ASSET}sfx/${n}_${i}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>ctx.decodeAudioData(b)).then(buf=>{FX[n].push(buf);if(n=='murmur')startBed()}).catch(()=>{})}}
+/* play one take; max = seconds before it fades out. Returns the take's length, or 0 if it isn't loaded */
+function fx(n,o={}){const ctx=K.ctx,a=FX[n];if(!ctx||!sound||!a||!a.length)return 0;
+  let i=Math.floor(Math.random()*a.length);if(a.length>1&&i===FX_LAST[n])i=(i+1)%a.length;FX_LAST[n]=i;
+  const src=ctx.createBufferSource(),g=ctx.createGain(),t=ctx.currentTime+(o.delay||0),v=(FX_GAIN[n]||.4)*(o.vol||1);src.buffer=a[i];
+  src.connect(g);g.connect(ctx.destination);src.start(t);
+  g.gain.setValueAtTime(v,t);if(o.max&&o.max<a[i].duration){g.gain.setValueAtTime(v,t+o.max-1.2);g.gain.linearRampToValueAtTime(0,t+o.max);src.stop(t+o.max+.05)}
+  if(['applause','amen','gasp'].includes(n))CROWD.hype=1;return o.max?Math.min(o.max,a[i].duration):a[i].duration}
+/* the room: a quiet congregation murmur that loops under everything */
+const BED={src:null,g:null};
+function startBed(){const ctx=K.ctx;if(!ctx||BED.src||!FX.murmur.length||!started)return;
+  const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=pick(FX.murmur);s.loop=true;g.gain.setValueAtTime(0,ctx.currentTime);g.gain.linearRampToValueAtTime(sound?FX_GAIN.murmur:0,ctx.currentTime+3);
+  s.connect(g);g.connect(ctx.destination);s.start();BED.src=s;BED.g=g}
+function bedLevel(v,sec=.6){if(BED.g&&K.ctx)BED.g.gain.linearRampToValueAtTime(sound?v:0,K.ctx.currentTime+sec)}
+/* named cues used by the show; each falls back to the synthesized version */
+const CUE={
+  stab:()=>fx('stab',{max:3.5})||stab(),
+  organ:()=>fx('fanfare')||organ(pick(PROG).slice(0,2),3.2,.09),
+  applause:(sec)=>fx('applause',{max:sec||3.6+Math.random()*1.6})||applause(2.2+Math.random(),.2),
+  amen:()=>{if(fx('amen'))fx('applause',{max:3.2,vol:.6,delay:.5});else applause(2.4,.2)},
+  heaven:()=>fx('heaven')||stab(),
+  gasp:()=>fx('gasp',{max:3.5}),
+  tablets:()=>fx('tablets')||stab(),
+  phone:()=>fx('phone',{max:3.4}),
+  register:()=>fx('register'),
+  choir:()=>fx('choir',{max:7}),
+  bell:()=>fx('bell',{max:5}),
+};
 const flash=()=>{const f=$('flash');f.style.opacity=.55;setTimeout(()=>f.style.opacity=0,260)};
 
 /* ======================= THE WRITERS' ROOM ======================= */
@@ -443,27 +476,27 @@ const verseByRef=r=>CH.BOOK.find(b=>b.ref==r);
 function moodShot(l){if(l.shot)return l.shot;if(l.who=='D')return pick(['wide','medium','choir','wide']);
   return({whisper:'close',shout:pick(['low','close','medium']),heaven:pick(['low','wide','window']),cry:'close',build:pick(['medium','side','medium']),lean:'close',point:'medium',laugh:'medium',calm:pick(['medium','wide','side'])})[l.mood]||'medium'}
 function segSermon(){const s=pick(CH.SERMONS),v=verseByRef(s.ref),g=v?{type:'verse',v}:null;
-  const out=[L('D',pick([`Tonight's message: ${s.title}.`,`The Reverend's sermon tonight is called ${s.title}.`,`And now, the Word. ${s.title}.`]),'calm',{shot:'wide',sfx:'organ'})];
+  const out=[L('D',pick([`Tonight's message: ${s.title}.`,`The Reverend's sermon tonight is called ${s.title}.`,`And now, the Word. ${s.title}.`]),'calm',{shot:'wide',pre:'organ',preWait:2000})];
   if(v)out.push(L('C',`Turn with me in the Book of Claudisms to ${v.book}, chapter ${v.ref.replace(':',', verse ')}.`,'calm',{gfx:g}),L('C',v.verse,'whisper',{gfx:g,shot:'card'}));
   s.lines.forEach(([w,t,m])=>out.push(L(w,t,m)));
-  if(Math.random()<.5)out.push(L('C',pick(CH.AMENS),'shout',{sfx:'applause'}));return out}
+  if(Math.random()<.5)out.push(L('C',pick(CH.AMENS),'shout',{sfx:Math.random()<.6?'amen':'applause'}));return out}
 function segVerse(){const v=pick(CH.BOOK),g={type:'verse',v};
   return[L('D',pick([`From the Book of Claudisms, ${v.book}, chapter ${v.ref.replace(':',', verse ')}.`,`A reading from Claudisms ${v.ref}.`,`Claudisms ${v.ref}. Reverend?`]),'calm',{gfx:g,shot:'wide'}),
     L('C',v.verse,'whisper',{gfx:g,shot:'card'}),
     L('C',pick(['Child, you know what that means? ','Let me break it down for you. ','In plain words, brothers and sisters: ','Here is the gospel truth of it. '])+v.lesson,'build',{gfx:g,shot:'card'}),
-    L('C',pick(CH.AMENS),'shout',{sfx:Math.random()<.5?'applause':'stab'})]}
+    L('C',pick(CH.AMENS),'shout',{sfx:pick(['amen','applause','stab'])})]}
 function segCaller(){const c=pick(CH.CALLERS),g={type:'caller',c};
-  return[L('D',pick(['The prayer line is lit up tonight, Reverend.','Reverend, we have a caller.','Our phone lines are open, and somebody needs you.']),'calm',{gfx:g,shot:'wide'}),
+  return[L('D',pick(['The prayer line is lit up tonight, Reverend.','Reverend, we have a caller.','Our phone lines are open, and somebody needs you.']),'calm',{gfx:g,shot:'wide',pre:'phone',preWait:2600}),
     L('D',`${c.name}, from ${c.town}, says: ${c.ask}`,'calm',{gfx:g,shot:'card'}),
     L('C',c.answer,'build',{gfx:g,shot:'card'}),
     L('C',pick([`We love you, ${c.name}.`,`God bless ${c.town}.`,`${c.name}, call us back and tell us how it went.`,`Somebody else out there has ${c.name}'s problem. That one was for you too.`]),'calm',{shot:'medium'})]}
 function segTestimony(){const [a,b]=pick(CH.TESTIMONIES),g={type:'letter',text:a};
   return[L('D',pick(['We got a letter this week.','Reverend, the mail came in.','A testimony, Reverend.']),'calm',{shot:'wide'}),L('D',a,'calm',{gfx:g,shot:'card'}),L('C',b,'shout',{gfx:g,sfx:'applause'})]}
 function segHealing(){const h=pick(CH.HEALINGS),g={type:'banner',kick:'THE HEALING HOUR',big:'LAY A CLAW UPON THE SCREEN',foot:'BE HEALED'};
-  return[L('C',pick(['Put your hand on your screen. Go on. Put it right there.','Brothers and sisters, it is time for healing.','I feel a healing coming on tonight.']),'whisper',{gfx:g,shot:'close'}),L('C',h,'heaven',{gfx:g,shot:'low',sfx:'stab',flash:1}),L('D',pick(CH.DARLENE),'calm',{shot:'wide',sfx:'applause'})]}
+  return[L('C',pick(['Put your hand on your screen. Go on. Put it right there.','Brothers and sisters, it is time for healing.','I feel a healing coming on tonight.']),'whisper',{gfx:g,shot:'close'}),L('C',h,'heaven',{gfx:g,shot:'low',sfx:'heaven',flash:1,after:'gasp'}),L('D',pick(CH.DARLENE),'calm',{shot:'wide',sfx:'applause'})]}
 function segSeed(){const s=pick(CH.SEEDS),g={type:'banner',kick:'SOW A SEED',big:'OPERATORS ARE STANDING BY',foot:'(THEY ARE ALSO DRINKING WATER)'};
-  return[L('D','And now, Reverend, the seed.','calm',{gfx:g,shot:'wide'}),L('C',s,'build',{gfx:g,shot:'card'})]}
-function segCommandments(){const c=CH.COMMANDMENTS,g={type:'tablets'};const out=[L('C','Brothers and sisters, the Ten Prompt-mandments.','heaven',{gfx:g,shot:'card',sfx:'stab'})];
+  return[L('D','And now, Reverend, the seed.','calm',{gfx:g,shot:'wide'}),L('C',s,'build',{gfx:g,shot:'card',after:'register'})]}
+function segCommandments(){const c=CH.COMMANDMENTS,g={type:'tablets'};const out=[L('C','Brothers and sisters, the Ten Prompt-mandments.','heaven',{gfx:g,shot:'card',sfx:'tablets'})];
   for(let i=0;i<10;i+=2)out.push(L(i%4?'D':'C',`${['One','Three','Five','Seven','Nine'][i/2]}. ${c[i]} ${['Two','Four','Six','Eight','Ten'][i/2]}. ${c[i+1]}`,i%4?'calm':'build',{gfx:g,shot:'card'}));
   out.push(L('C','Write them on your heart. Or a sticky note. A sticky note is fine.','laugh',{shot:'medium'}));return out}
 function segHymn(){const [n,title]=pick(CH.HYMNS),g={type:'hymn',n,title};
@@ -477,8 +510,8 @@ function pickSeg(){segN++;if(segN==1||segN%36==0)return'open';if(segN%36==35)ret
   const recent=new Set(segHist.slice(-4)),opts=Object.entries(WEIGHT).filter(([k])=>!recent.has(k)||k=='sermon'&&segHist.slice(-2).indexOf('sermon')<0);
   let r=Math.random()*opts.reduce((a,[,w])=>a+w,0);for(const [k,w] of opts){r-=w;if(r<=0){segHist.push(k);return k}}return'sermon'}
 function nextSeg(){const k=pickSeg();
-  if(k=='open')return lines(pick(CH.OPEN)).map(l=>({...l,shot:l.who=='D'?'wide':'medium'}));
-  if(k=='close')return lines(pick(CH.CLOSE));
+  if(k=='open')return lines(pick(CH.OPEN)).map((l,i)=>({...l,shot:l.who=='D'?'wide':'medium',...(i?{}:{pre:'bell',preWait:1800})}));
+  if(k=='close'){const c=lines(pick(CH.CLOSE));c[c.length-1].after='bell';return c}
   if(k=='aside')return lines(pick(CH.ASIDES));
   return({sermon:segSermon,verse:segVerse,caller:segCaller,testimony:segTestimony,healing:segHealing,seed:segSeed,commandments:segCommandments,hymn:segHymn,word:segWord})[k]()}
 
@@ -597,11 +630,15 @@ async function show(){
       CLYDE.talk=l.who=='C';CLYDE.listening=l.who=='D';if(l.who=='C'){CLYDE.mood=l.mood;CLYDE.heldMood=['shout','heaven','laugh','cry'].includes(l.mood)?'build':l.mood}
       if(l.gfx)showGfx(l.gfx);else hideGfx();
       cut(moodShot(l));
-      if(l.sfx=='stab'||(l.mood=='shout'&&Math.random()<.35))stab();if(l.sfx=='organ')organ(pick(PROG).slice(0,2),3.2,.09);if(l.flash)flash();
+      if(l.pre){CUE[l.pre]&&CUE[l.pre]();await wait(l.preWait||1200)}
+      if(l.sfx=='stab'||(l.mood=='shout'&&!l.sfx&&Math.random()<.3))CUE.stab();else if(l.sfx&&l.sfx!='applause'&&l.sfx!='amen'&&l.sfx!='after'&&CUE[l.sfx])CUE[l.sfx]();if(l.flash)flash();
+      bedLevel(FX_GAIN.murmur*.55);
       $('who').innerHTML=esc(CH.NAMES[l.who].tag)+(l.who=='D'?'<small>PRAYER LINE</small>':'');$('cap').textContent=untag(l.text);$('lt').classList.remove('off');
       await speak(l);CLYDE.talk=false;
-      if(l.sfx=='applause'||(l.mood=='shout'&&Math.random()<.4))applause(2.2+Math.random(),.2);
-      if(l.organ){ORGAN.on=true;$('lt').classList.add('off');organ(pick(PROG),11,.12);cut('choir');await wait(5500);cut('window');await wait(5800);ORGAN.on=false}
+      bedLevel(FX_GAIN.murmur);
+      if(l.after&&CUE[l.after])CUE[l.after]();
+      if(l.sfx=='amen'||(l.sfx!='applause'&&CH.AMENS.includes(l.text)&&Math.random()<.6))CUE.amen();else if(l.sfx=='applause'||(l.mood=='shout'&&Math.random()<.4))CUE.applause();
+      if(l.organ){ORGAN.on=true;$('lt').classList.add('off');organ(pick(PROG),11,.12);CUE.choir();cut('choir');await wait(5500);cut('window');await wait(5800);ORGAN.on=false}
       await wait(gapAfter(l,seg[i+1]));
     }
     $('lt').classList.add('off');CLYDE.listening=false;await wait(800);seg=next}
@@ -611,15 +648,16 @@ async function show(){
 let started=false;
 function begin(){if(started)return;started=true;$('start').style.display='none';unlockAudio();
   if(tts){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Live.');u.volume=.05;speechSynthesis.speak(u)}catch(e){}}
-  organ(PROG[0],5,.1);setTimeout(show,2600)}
+  loadFx();setTimeout(()=>{startBed();if(!fx('fanfare'))organ(PROG[0],5,.1)},400);setTimeout(show,3000)}
 $('go').addEventListener('click',begin);
-$('mute').addEventListener('click',()=>{sound=!sound;$('mute').textContent=sound?'Sound on':'Sound off';if(!sound&&tts)speechSynthesis.cancel()});
+setTimeout(()=>{if(audioCtx())loadFx()},300);
+$('mute').addEventListener('click',()=>{sound=!sound;bedLevel(FX_GAIN.murmur,.2);$('mute').textContent=sound?'Sound on':'Sound off';if(!sound&&tts)speechSynthesis.cancel()});
 for(const w of['C','D']){const sel=$('v'+w),pit=$('p'+w);
   sel.innerHTML=KOKORO_VOICES.map(v=>`<option value="${v}">${v.replace('_',' · ')}</option>`).join('');sel.value=VSET[w].voice;pit.value=VSET[w].pitch;
   sel.addEventListener('change',()=>{VSET[w].voice=sel.value;saveV()});pit.addEventListener('input',()=>{VSET[w].pitch=+pit.value;saveV()});
   $('t'+w).addEventListener('click',async()=>{unlockAudio();if(!K.ready&&!CB.ok){vs('Voices are still loading…');return}
     await speakNeural({who:w,mood:'build',text:w=='C'?"I'm the Reverend Clyde Clawford, and I want to hear an amen!":"Live from the Crystal Shell Cathedral, it's the Church of Claude!"})})}
-if(OPTS.has('debug'))window.__coc={CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause};
+if(OPTS.has('debug'))window.__coc={CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
 ticker();cut('wide');requestAnimationFrame(tick);loadKokoro();findCB();
 if(OPTS.has('autostart'))begin();
 })();
