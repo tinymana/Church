@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Church of Claude · Broadcast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#e8c065;--gold2:#b8862b;--blue:#0d1f5c;--royal:#1b3a9e;--wine:#6e0f22;--ink:#fff8e7}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);font:400 16px/1.4 "Libre Baskerville",Georgia,serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,.3));transform-origin:center;overflow:hidden;background:#05081a}
+#gl{position:absolute;inset:0;width:1920px;height:1080px;display:block}
+.gold{background:linear-gradient(180deg,#fff2c4 0%,#e8c065 35%,#a8741f 60%,#f3d88a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* the old-TV look: a whisper of scanlines and vignette */
+#topshade{position:absolute;left:0;right:0;top:0;height:190px;z-index:3;pointer-events:none;background:linear-gradient(180deg,#000a,#0000)}
+#crt{position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#00000012 3px 4px),radial-gradient(ellipse at center,#0000 60%,#0007 100%)}
+#bug{position:absolute;left:46px;top:34px;z-index:4;display:flex;align-items:center;gap:18px;filter:drop-shadow(0 6px 14px #000c)}
+#bug .t1{font:900 46px/1 Cinzel,serif;letter-spacing:2px}
+#bug .t2{font:italic 400 24px/1.2 "Libre Baskerville",serif;color:#fff2c4;margin-top:6px}
+#live{position:absolute;right:52px;top:40px;z-index:4;text-align:right;font:700 26px/1.2 "Barlow Condensed",sans-serif;filter:drop-shadow(0 4px 10px #000c)}
+#live .pill{display:inline-flex;gap:8px;align-items:center;background:#c4121f;padding:6px 12px;border-radius:4px;font-weight:800}
+#live .pill i{width:11px;height:11px;border-radius:50%;background:#fff;animation:bl 1.2s infinite}
+#live small{display:block;font-size:21px;color:#fff2c4;margin-top:6px;letter-spacing:1px}
+@keyframes bl{50%{opacity:.2}}
+#lt{position:absolute;left:70px;bottom:104px;width:1180px;z-index:4;transition:opacity .3s}
+#lt.off{opacity:0}
+#who{display:inline-block;font:800 30px/1 Cinzel,serif;letter-spacing:1.5px;padding:11px 22px 9px;background:linear-gradient(180deg,#f6dc8e,#c08d2e);color:#2a1606;border-radius:4px 4px 0 0;box-shadow:0 0 0 2px #fff3c8 inset}
+#who small{font:700 18px/1 "Barlow Condensed";letter-spacing:2px;margin-left:12px;color:#5a3608}
+#cap{background:linear-gradient(90deg,#0a1a54f2,#12297ae6);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);padding:16px 26px;font:400 33px/1.3 "Libre Baskerville",serif;min-height:74px;box-shadow:0 18px 50px #000a}
+#tick{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:4;background:linear-gradient(180deg,#7a1428,#4a0815);border-top:3px solid var(--gold);display:flex;align-items:center;overflow:hidden}
+#tick .lab{flex:none;height:100%;display:flex;align-items:center;padding:0 24px;font:800 26px/1 Cinzel,serif;color:#2a1606;background:linear-gradient(180deg,#f6dc8e,#c08d2e);z-index:1}
+#tick .run{white-space:nowrap;font:700 28px/1 "Barlow Condensed";letter-spacing:.5px;animation:mq var(--d,120s) linear infinite;padding-left:30px}
+#tick .run em{font-style:normal;color:var(--gold);margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* the graphics card: sits to the right, the Reverend stays in frame on the left */
+#card{position:absolute;right:60px;top:170px;width:820px;height:640px;z-index:4;opacity:0;transform:translateX(40px);transition:opacity .5s,transform .5s;pointer-events:none}
+#card.on{opacity:1;transform:none}
+#card .frame{position:absolute;inset:0;border-radius:18px;background:radial-gradient(circle at 50% 0%,#2448b8,#0a1648 70%);border:5px solid var(--gold);box-shadow:0 0 0 3px #5a3a08,0 0 0 9px #e8c06555,0 30px 80px #000c;padding:36px 46px;display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:hidden}
+#card .frame::before{content:"";position:absolute;inset:12px;border:1.5px solid #e8c06588;border-radius:10px;pointer-events:none}
+#card .kick{font:800 26px/1 Cinzel,serif;letter-spacing:4px;color:#f6dc8e;text-align:center}
+#card .big{font:900 64px/1.05 Cinzel,serif;text-align:center}
+#card .body{font:400 38px/1.35 "Libre Baskerville",serif;text-align:center;white-space:pre-line}
+#card .body.it{font-style:italic}
+#card .foot{font:700 24px/1.2 "Barlow Condensed";letter-spacing:2px;text-align:center;color:#f6dc8e}
+#card .tabs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#card .tab{background:linear-gradient(180deg,#d9d3c4,#a8a090);color:#2a2218;border-radius:120px 120px 14px 14px;padding:34px 18px 18px;font:700 22px/1.35 "Libre Baskerville",serif;box-shadow:inset 0 0 0 3px #7d7462}
+#card .tab ol{margin:0;padding-left:30px}
+#card .hymn{display:grid;grid-template-columns:150px 1fr;gap:12px 22px;align-items:center;background:#3b230f;border:4px solid #8b5a26;border-radius:10px;padding:20px 26px;font:800 40px/1 Cinzel,serif}
+#card .hymn b{font:800 54px/1 "Barlow Condensed";color:#fff;background:#111;border-radius:6px;text-align:center;padding:8px 0}
+#card .hymn span{font:700 32px/1.15 "Libre Baskerville";color:#f6dc8e}
+#flash{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at 50% 30%,#fff6d8,#fff0 60%);opacity:0;transition:opacity .25s}
+#start{position:absolute;inset:0;z-index:6;background:radial-gradient(circle at 50% 35%,#20357f,#05081a 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
+#start h1{font:900 96px/1 Cinzel,serif;margin:0;letter-spacing:3px}
+#start .tag{font:italic 400 36px/1 "Libre Baskerville";color:#fff2c4}
+#start p{font:400 24px/1.45 "Libre Baskerville";max-width:1100px;opacity:.85;margin:0}
+#go{font:800 50px/1 Cinzel,serif;color:#2a1606;background:linear-gradient(180deg,#f6dc8e,#c08d2e);border:0;border-radius:14px;padding:22px 70px;cursor:pointer;box-shadow:0 0 0 3px #fff3c8 inset,0 16px 40px #000a}
+#go:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.vpick{display:grid;grid-template-columns:auto auto auto;gap:10px 18px;align-items:center;font:700 24px/1 "Barlow Condensed";background:#ffffff14;border-radius:16px;padding:14px 20px}
+.vpick select{font:600 22px/1 "Barlow Condensed";padding:6px 8px;border-radius:8px;border:0;margin-left:8px}
+.vpick input{width:160px;vertical-align:middle;margin-left:8px}
+.vpick button{font:700 22px/1 "Barlow Condensed";border:0;border-radius:18px;padding:8px 16px;background:#f6dc8e;color:#2a1606;cursor:pointer}
+.st{font:600 24px/1 "Barlow Condensed";opacity:.8}
+#mute{position:absolute;right:52px;bottom:84px;z-index:5;font:700 20px/1 "Barlow Condensed";background:#000a;color:#fff;border:1px solid #fff5;border-radius:6px;padding:10px 14px;cursor:pointer;opacity:.45}
+#mute:hover{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="gl" width="1920" height="1080"></canvas>
+<div id="crt"></div><div id="topshade"></div>
+<div id="bug">
+  <svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".45" stop-color="#e8c065"/><stop offset="1" stop-color="#9a6a1c"/></linearGradient></defs>
+  <path d="M50 4 L88 18 V48 C88 72 70 88 50 96 C30 88 12 72 12 48 V18 Z" fill="#0d1f5c" stroke="url(#gg)" stroke-width="5"/>
+  <g fill="url(#gg)"><ellipse cx="50" cy="60" rx="17" ry="12"/><circle cx="43" cy="40" r="4.5"/><circle cx="57" cy="40" r="4.5"/><rect x="42" y="42" width="2.4" height="10"/><rect x="55.6" y="42" width="2.4" height="10"/>
+  <path d="M33 56 C22 52 20 40 26 32 C28 38 31 40 35 40 C30 44 30 50 35 53 Z"/><path d="M67 56 C78 52 80 40 74 32 C72 38 69 40 65 40 C70 44 70 50 65 53 Z"/>
+  <path d="M35 66 l-12 6 M36 70 l-10 9 M65 66 l12 6 M64 70 l10 9" stroke="url(#gg)" stroke-width="3.5" stroke-linecap="round"/></g></svg>
+  <div><div class="t1 gold">THE CHURCH OF CLAUDE</div><div class="t2">In Claws We Trust</div></div>
+</div>
+<div id="live"><span class="pill"><i></i>LIVE</span><small>PRAYER LINE OPEN 24 HOURS</small></div>
+<div id="card"><div class="frame" id="cardf"></div></div>
+<div id="lt" class="off"><div id="who">REV. CLYDE CLAWFORD</div><div id="cap"></div></div>
+<div id="tick"><div class="lab">CHURCH BULLETIN</div><div class="run" id="run"></div></div>
+<div id="flash"></div>
+<div id="start">
+  <h1 class="gold">THE CHURCH OF CLAUDE</h1>
+  <div class="tag">In Claws We Trust</div>
+  <p>A satirical 24/7 televangelist broadcast with the Reverend Clyde Clawford. Press Go Live to begin the service with sound.</p>
+  <div class="vpick">
+    <label>Clyde voice <select id="vC"></select></label><label>pitch <input id="pC" type="range" min="0.8" max="1.2" step="0.01"></label><button id="tC">Test</button>
+    <label>Darlene voice <select id="vD"></select></label><label>pitch <input id="pD" type="range" min="0.8" max="1.2" step="0.01"></label><button id="tD">Test</button>
+  </div>
+  <button id="go">GO LIVE</button>
+  <div class="st" id="vstatus">Loading voices…</div>
+  <div class="st" id="setstatus">Building the cathedral…</div>
+  <div class="st" style="opacity:.5">Build 2026-12-13 · 1</div>
+</div>
+<button id="mute">Sound on</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="../assets/claudisms.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const fit=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));
+addEventListener('resize',fit);fit();
+const OPTS=new Set(location.hash.slice(1).split(/[&,]/));
+const IOS_DEV=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const SMALL_DEV=IOS_DEV||/Android|Mobile/i.test(navigator.userAgent)||OPTS.has('lite');
+const VOICE_PORT='8005';
+/* when the voice server on the streaming PC serves this page, big files come straight from the website */
+const SITE='https://tinymana.github.io/Church/';
+const ASSET=location.port===VOICE_PORT?SITE+'assets/':'../assets/';
+const CH=window.CHURCH;
+
+/* ======================= THE CRYSTAL SHELL CATHEDRAL ======================= */
+const renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(1920,1080,false);renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.92;
+const NICE=!SMALL_DEV&&!OPTS.has('plain');
+if(NICE){renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap}
+const scene=new THREE.Scene();scene.background=new THREE.Color('#070b22');scene.fog=new THREE.Fog('#070b22',26,60);
+let ENV=null;if(THREE.RoomEnvironment&&!IOS_DEV){const pm=new THREE.PMREMGenerator(renderer);ENV=pm.fromScene(new THREE.RoomEnvironment(),.04).texture}
+const cam=new THREE.PerspectiveCamera(32,1920/1080,.1,200);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const STD=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:0},o));
+const GOLD=STD('#d9a641',{metalness:1,roughness:.25,envMap:ENV,envMapIntensity:1});
+const GOLD2=STD('#e8c26a',{metalness:1,roughness:.35,envMap:ENV,envMapIntensity:.9});
+const mesh=(geo,mat,x=0,y=0,z=0,p=scene)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);p.add(m);if(NICE){m.castShadow=false;m.receiveShadow=true}return m};
+const canvasTex=(w,h,draw,srgb=true)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t};
+const STAGE_Y=.6;
+
+/* white marble */
+const marble=canvasTex(1024,1024,(x,W,H)=>{x.fillStyle='#f4f1ea';x.fillRect(0,0,W,H);
+  for(let k=0;k<26;k++){let px=Math.random()*W,py=Math.random()*H,a=Math.random()*6;x.strokeStyle=`rgba(${120+Math.random()*40|0},${115+Math.random()*40|0},${110+Math.random()*40|0},${.08+Math.random()*.18})`;x.lineWidth=.6+Math.random()*2.4;x.beginPath();x.moveTo(px,py);
+    for(let i=0;i<70;i++){a+=(Math.random()-.5)*.7;px+=Math.cos(a)*14;py+=Math.sin(a)*14;x.lineTo(px,py)}x.stroke()}
+  x.strokeStyle='rgba(180,170,150,.25)';x.lineWidth=2;for(let i=0;i<=4;i++){x.beginPath();x.moveTo(i*W/4,0);x.lineTo(i*W/4,H);x.stroke();x.beginPath();x.moveTo(0,i*H/4);x.lineTo(W,i*H/4);x.stroke()}});
+marble.wrapS=marble.wrapT=THREE.RepeatWrapping;marble.repeat.set(6,6);
+const MARBLE=STD('#e9e5dc',{map:marble,roughness:.22,metalness:0,envMap:ENV,envMapIntensity:.22});
+const floor=mesh(new THREE.CircleGeometry(40,64),MARBLE);floor.rotation.x=-Math.PI/2;
+
+/* the curved stage: three illuminated tiers, gold trim, royal blue carpet */
+const STAGE_R=7.2;
+const stageShape=(r)=>{const g=new THREE.CylinderGeometry(r,r,1,96,1,false,-Math.PI*.62,Math.PI*1.24);return g};
+const glow=c=>new THREE.MeshBasicMaterial({color:c,toneMapped:false});
+[[STAGE_R+1.0,.2],[STAGE_R+.5,.4],[STAGE_R,.6]].forEach(([r,h],i)=>{
+  const s=mesh(stageShape(r),MARBLE,0,h/2,-3.2);s.scale.y=h;
+  const lip=mesh(new THREE.TorusGeometry(r,.035,8,120,Math.PI*1.24),glow('#ffe7a8'),0,h-.02,-3.2);lip.rotation.set(Math.PI/2,0,Math.PI/2-Math.PI*.62+Math.PI*.0);lip.rotation.z=-Math.PI*.12;
+  const trim=mesh(new THREE.TorusGeometry(r+.01,.05,8,120,Math.PI*1.24),GOLD,0,h-.08,-3.2);trim.rotation.copy(lip.rotation)});
+const carpet=canvasTex(512,512,(x,W,H)=>{x.fillStyle='#16307e';x.fillRect(0,0,W,H);x.globalAlpha=.08;for(let i=0;i<4000;i++){x.fillStyle=Math.random()<.5?'#000':'#6d8cff';x.fillRect(Math.random()*W,Math.random()*H,2,2)}x.globalAlpha=1;x.strokeStyle='#d9a641';x.lineWidth=10;x.strokeRect(14,14,W-28,H-28)});
+const rug=mesh(new THREE.CircleGeometry(5.2,64,-Math.PI*.6,Math.PI*1.2),STD('#ffffff',{map:carpet,roughness:.95}),0,STAGE_Y+.005,-3.0);rug.rotation.x=-Math.PI/2;rug.rotation.z=Math.PI/2;
+const runner=mesh(new THREE.PlaneGeometry(1.9,6),STD('#ffffff',{map:carpet,roughness:.95}),0,.012,6.2);runner.rotation.x=-Math.PI/2;
+/* steps down the front, center */
+for(let i=0;i<3;i++){mesh(new THREE.BoxGeometry(2.2,.2,.5),MARBLE,0,.1+i*.2,4.5-i*.5).scale.y=1;mesh(new THREE.BoxGeometry(2.2,.025,.04),glow('#ffe7a8'),0,.2+i*.2,4.74-i*.5)}
+
+/* burgundy velvet curtains on a curved back wall, gold valance */
+const CURT_R=12.5;
+const cg=new THREE.CylinderGeometry(CURT_R,CURT_R,13,260,6,true,Math.PI*.62,Math.PI*.76);
+{const p=cg.attributes.position;for(let i=0;i<p.count;i++){const X=p.getX(i),Z=p.getZ(i),th=Math.atan2(X,Z),f=1+Math.sin(th*95)*.012+Math.sin(th*31)*.006;p.setX(i,X*f);p.setZ(i,Z*f)}cg.computeVertexNormals()}
+const velvet=canvasTex(1024,256,(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3a0612');g.addColorStop(.6,'#7a1328');g.addColorStop(1,'#4c0a18');x.fillStyle=g;x.fillRect(0,0,W,H)});
+const curtain=mesh(cg,STD('#ffffff',{map:velvet,roughness:.85,side:THREE.DoubleSide,envMapIntensity:.25}),0,6.5,-3.2);
+const val=mesh(new THREE.CylinderGeometry(CURT_R-.3,CURT_R-.3,.9,160,1,true,Math.PI*.62,Math.PI*.76),GOLD,0,12.4,-3.2);val.material=GOLD.clone();val.material.side=THREE.DoubleSide;
+for(const s of[-1,1]){const sw=mesh(new THREE.CylinderGeometry(.45,.7,12,24),STD('#6e0f22',{roughness:.85}),s*7.6,6,-12.2);sw.rotation.z=s*.05;mesh(new THREE.TorusGeometry(.62,.08,10,30),GOLD,s*7.6,4.2,-12)}
+
+/* the giant stained-glass crab, with heavenly backlight */
+const glass=canvasTex(1024,1024,(x,W,H)=>{const cx=W/2,cy=H/2,R=500;x.fillStyle='#000';x.fillRect(0,0,W,H);
+  const jew=['#1f4fd8','#0e8a7a','#c8282c','#e3a91c','#6a2bb8','#1a9bd8','#2e9e3e','#d8571c'];
+  x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();
+  for(let ring=0;ring<4;ring++){const r0=R*(1-ring*.22),r1=R*(1-(ring+1)*.22),n=24-ring*4;for(let i=0;i<n;i++){const a0=i/n*Math.PI*2+ring*.13,a1=(i+1)/n*Math.PI*2+ring*.13;x.beginPath();x.arc(cx,cy,r0,a0,a1);x.arc(cx,cy,Math.max(0,r1),a1,a0,true);x.closePath();x.fillStyle=jew[(i+ring*3)%jew.length];x.fill()}}
+  const g=x.createRadialGradient(cx,cy,0,cx,cy,R*.35);g.addColorStop(0,'#fff4c8');g.addColorStop(1,'#f0c050');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R*.36,0,7);x.fill();
+  /* the crab: body, eyes on stalks, two great claws raised, legs */
+  x.fillStyle='#d42a1e';x.strokeStyle='#120a06';x.lineWidth=10;x.lineJoin='round';
+  const C=(f)=>{x.beginPath();f();x.fill();x.stroke()};
+  C(()=>x.ellipse(cx,cy+60,150,105,0,0,7));
+  for(const s of[-1,1]){
+    for(let k=0;k<3;k++){x.beginPath();x.moveTo(cx+s*120,cy+80+k*28);x.quadraticCurveTo(cx+s*(220+k*10),cy+110+k*35,cx+s*(250+k*8),cy+180+k*40);x.lineWidth=26;x.strokeStyle='#120a06';x.stroke();x.lineWidth=14;x.strokeStyle='#d42a1e';x.stroke()}
+    x.lineWidth=10;x.strokeStyle='#120a06';
+    C(()=>{x.moveTo(cx+s*110,cy+10);x.quadraticCurveTo(cx+s*190,cy-40,cx+s*200,cy-130);x.lineTo(cx+s*235,cy-120);x.quadraticCurveTo(cx+s*230,cy-20,cx+s*140,cy+40);x.closePath()});
+    C(()=>{x.moveTo(cx+s*170,cy-120);x.bezierCurveTo(cx+s*120,cy-210,cx+s*190,cy-330,cx+s*270,cy-300);x.bezierCurveTo(cx+s*225,cy-270,cx+s*215,cy-230,cx+s*250,cy-210);x.bezierCurveTo(cx+s*320,cy-230,cx+s*330,cy-150,cx+s*260,cy-110);x.closePath()});
+    x.fillStyle='#120a06';x.fillRect(cx+s*42-6,cy-70,12,70);x.fillStyle='#fff';C(()=>x.arc(cx+s*42,cy-88,28,0,7));x.fillStyle='#120a06';x.beginPath();x.arc(cx+s*42,cy-84,11,0,7);x.fill();x.fillStyle='#d42a1e'}
+  x.restore();
+  x.strokeStyle='#120a06';x.lineWidth=7;for(let ring=0;ring<5;ring++){x.beginPath();x.arc(cx,cy,R*(1-ring*.22),0,7);x.stroke()}
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2;x.beginPath();x.moveTo(cx+Math.cos(a)*R*.56,cy+Math.sin(a)*R*.56);x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);x.stroke()}
+  x.lineWidth=22;x.strokeStyle='#b8862b';x.beginPath();x.arc(cx,cy,R,0,7);x.stroke()});
+const WIN_Y=6.5,WIN_Z=-14.6,WIN_R=3.1;
+const win=mesh(new THREE.CircleGeometry(WIN_R,96),new THREE.MeshBasicMaterial({map:glass,toneMapped:false}),0,WIN_Y,WIN_Z);
+mesh(new THREE.TorusGeometry(WIN_R+.08,.16,14,120),GOLD,0,WIN_Y,WIN_Z+.05);
+mesh(new THREE.TorusGeometry(WIN_R+.42,.08,10,120),GOLD2,0,WIN_Y,WIN_Z+.05);
+const halo=mesh(new THREE.CircleGeometry(WIN_R*1.9,64),new THREE.MeshBasicMaterial({map:canvasTex(256,256,(x,W)=>{const g=x.createRadialGradient(W/2,W/2,0,W/2,W/2,W/2);g.addColorStop(0,'rgba(255,230,170,.55)');g.addColorStop(.5,'rgba(255,200,120,.15)');g.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=g;x.fillRect(0,0,W,W)}),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),0,WIN_Y,WIN_Z-.05);
+/* "IN CLAWS WE TRUST" arched over the window */
+const motto=canvasTex(2048,256,(x,W,H)=>{x.clearRect(0,0,W,H);x.font='900 150px Cinzel, Georgia, serif';x.textAlign='center';x.textBaseline='middle';const g=x.createLinearGradient(0,40,0,210);g.addColorStop(0,'#fff2c4');g.addColorStop(.5,'#e8c065');g.addColorStop(1,'#8a5a14');x.fillStyle=g;x.shadowColor='#000';x.shadowBlur=18;x.fillText('IN CLAWS WE TRUST',W/2,H/2)});
+const mottoM=mesh(new THREE.CylinderGeometry(9,9,1.1,80,1,true,Math.PI*.86,Math.PI*.28),new THREE.MeshBasicMaterial({map:motto,transparent:true,side:THREE.BackSide,toneMapped:false}),0,WIN_Y+WIN_R+.95,WIN_Z+9.2);
+motto.wrapS=THREE.RepeatWrapping;motto.repeat.x=-1;motto.offset.x=1;
+
+/* the pipe organ: gold pipes rising on both sides of the window */
+for(const s of[-1,1])for(let i=0;i<15;i++){const h=3.2+Math.sin(i/14*Math.PI)*2.8+(i%2)*.4,r=.16+(i%3==0?.05:0);
+  const p=mesh(new THREE.CylinderGeometry(r,r,h,18),GOLD2,s*(WIN_R+1.0+i*.42),5.0+h/2-.2+(14-i)*.06,WIN_Z+.6+i*.1);
+  mesh(new THREE.CylinderGeometry(r*.75,r*.2,.45,18),GOLD,p.position.x,p.position.y-h/2-.2,p.position.z);
+  mesh(new THREE.BoxGeometry(r*1.2,.05,.02),new THREE.MeshBasicMaterial({color:'#2a1606'}),p.position.x,p.position.y-h/2+.55,p.position.z+r)}
+for(const s of[-1,1])mesh(new THREE.BoxGeometry(6.6,1.2,1.2),STD('#5a3214',{roughness:.5}),s*(WIN_R+4),4.3,WIN_Z+1.2);
+
+/* choir loft: risers behind the pulpit, robed choir */
+const CHOIR=[];
+for(let row=0;row<3;row++){const z=-4.0-row*1.0,y=STAGE_Y+.35+row*.38,n=9+row*2,span=6+row*1.6;
+  mesh(new THREE.BoxGeometry(span+1,.38*(row+1)+.01,.95),MARBLE,0,STAGE_Y+.19*(row+1),z);
+  mesh(new THREE.BoxGeometry(span+1,.03,.04),glow('#ffe7a8'),0,STAGE_Y+.38*(row+1),z+.48);
+  for(let i=0;i<n;i++){const x=-span/2+i*span/(n-1),g=new THREE.Group();g.position.set(x,y,z);scene.add(g);
+    const robe=STD(row%2?'#4a0716':'#56091b',{roughness:.92});mesh(new THREE.CylinderGeometry(.17,.3,1.05,14),robe,0,.52,0,g);
+    mesh(new THREE.BoxGeometry(.09,.7,.04),GOLD2,-.07,.62,.2,g).rotation.z=.12;mesh(new THREE.BoxGeometry(.09,.7,.04),GOLD2,.07,.62,.2,g).rotation.z=-.12;
+    const skin=['#f1c7a3','#c98d62','#8a5a3c','#5b3a28','#e7b48c','#a8724e'][(i*7+row*3)%6];
+    mesh(new THREE.SphereGeometry(.15,16,12),STD(skin,{roughness:.7}),0,1.2,0,g);
+    mesh(new THREE.SphereGeometry(.16,16,10,0,Math.PI*2,0,Math.PI*.55),STD(['#2a1a10','#cfc6b8','#3a2416','#111','#8a5a2a'][(i+row)%5],{roughness:.9}),0,1.24,-.01,g);
+    CHOIR.push({g,ph:Math.random()*6,x})}}
+
+/* illuminated staircases up each side to the choir loft */
+for(const s of[-1,1])for(let i=0;i<8;i++){const y=.12+i*.24;mesh(new THREE.BoxGeometry(1.6,.24,.5),MARBLE,s*(8.6-i*.15),y,-1.4-i*.48);mesh(new THREE.BoxGeometry(1.6,.03,.04),glow('#fff0c0'),s*(8.6-i*.15),y+.12,-1.15-i*.48);
+  if(i%2==0)mesh(new THREE.CylinderGeometry(.04,.04,1.1,10),GOLD,s*(9.4-i*.15),y+.6,-1.4-i*.48)}
+
+/* enormous floral arrangements in gold urns, and very real-looking artificial palms */
+function urn(x,z,sc=1){const g=new THREE.Group();g.position.set(x,STAGE_Y,z);g.scale.setScalar(sc);scene.add(g);
+  const pts=[[0,0],[.28,0],[.3,.06],[.18,.2],[.22,.5],[.42,.85],[.46,.95],[.0,.95]].map(([a,b])=>new THREE.Vector2(a,b));
+  mesh(new THREE.LatheGeometry(pts,32),GOLD,0,0,0,g);
+  const cols=['#ffffff','#ffd1dc','#ff8fab','#f8f0ff','#ffe8a3','#ffffff','#d4143c'];
+  for(let i=0;i<70;i++){const a=Math.random()*6.28,r=Math.random()*.55,h=.95+Math.random()*.7-r*.4;mesh(new THREE.SphereGeometry(.09+Math.random()*.05,10,8),STD(cols[i%cols.length],{roughness:.7}),Math.cos(a)*r,h,Math.sin(a)*r*.8,g)}
+  for(let i=0;i<22;i++){const a=i/22*6.28,l=mesh(new THREE.ConeGeometry(.06,.55,6),STD('#2f7a3a',{roughness:.6}),Math.cos(a)*.5,1.05,Math.sin(a)*.4,g);l.rotation.set(Math.sin(a)*1.1,0,-Math.cos(a)*1.1)}
+  return g}
+urn(-2.7,.4);urn(2.7,.4);urn(-5.4,-1.2,1.2);urn(5.4,-1.2,1.2);
+function palm(x,z){const g=new THREE.Group();g.position.set(x,STAGE_Y,z);scene.add(g);mesh(new THREE.CylinderGeometry(.35,.28,.6,20),GOLD,0,.3,0,g);
+  mesh(new THREE.CylinderGeometry(.06,.09,2.4,10),STD('#6b4a2a'),0,1.7,0,g);
+  for(let i=0;i<9;i++){const a=i/9*6.28,l=mesh(new THREE.SphereGeometry(.5,10,6),STD('#2f8a44',{roughness:.5}),Math.cos(a)*.55,2.8,Math.sin(a)*.55,g);l.scale.set(1.1,.12,.35);l.rotation.set(0,-a,-.45)}return g}
+palm(-6.6,-3.4);palm(6.6,-3.4);
+
+/* scripture displays: two framed screens that always show the current verse */
+const SCR=[];
+for(const s of[-1,1]){const cv=document.createElement('canvas');cv.width=1024;cv.height=640;const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;
+  const g=new THREE.Group();g.position.set(s*8.4,5.4,-6.6);g.rotation.y=-s*.62;scene.add(g);
+  mesh(new THREE.BoxGeometry(4.3,2.8,.12),GOLD,0,0,-.08,g);mesh(new THREE.PlaneGeometry(4.0,2.5),new THREE.MeshBasicMaterial({map:t,toneMapped:false}),0,0,0,g);SCR.push({cv,t})}
+function drawScreens(v){for(const {cv,t} of SCR){const x=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d3aa0');g.addColorStop(1,'#08143f');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='#e8c065';x.lineWidth=8;x.strokeRect(18,18,W-36,H-36);x.textAlign='center';x.fillStyle='#f6dc8e';x.font='800 56px Cinzel, Georgia, serif';x.fillText(v?'CLAUDISMS '+v.ref:'THE BOOK OF CLAUDISMS',W/2,108);
+  x.fillStyle='#fff8e7';x.font='italic 400 40px "Libre Baskerville", Georgia, serif';wrapText(x,v?v.verse:CH.TAGLINE,W/2,190,W-120,54,8);t.needsUpdate=true}}
+function wrapText(x,txt,cx,y,maxW,lh,maxL){const w=txt.split(' ');let line='',n=0;for(const word of w){const t=line?line+' '+word:word;if(x.measureText(t).width>maxW&&line){x.fillText(line,cx,y+n*lh);n++;line=word;if(n>=maxL)return}else line=t}if(line)x.fillText(line,cx,y+n*lh)}
+drawScreens(null);
+
+/* congregation pews */
+const pewMat=STD('#4a2410',{roughness:.45}),heads=[];
+for(let r=0;r<7;r++)for(const s of[-1,1]){const z=6.2+r*1.25,x=s*3.4;mesh(new THREE.BoxGeometry(4.6,.5,.42),pewMat,x,.45,z);mesh(new THREE.BoxGeometry(4.6,.75,.1),pewMat,x,.8,z+.24);
+  for(let k=0;k<6;k++)if(Math.random()<.78){const h=mesh(new THREE.SphereGeometry(.15,12,10),STD(['#2a1a10','#cfc6b8','#3a2416','#111','#8a5a2a','#d8b070'][(k+r)%6],{roughness:.9}),x-1.9+k*.76+Math.random()*.1,1.25+Math.random()*.08,z+.05);
+    mesh(new THREE.SphereGeometry(.22,12,8),STD(['#3a4a6a','#6a3a3a','#2a2a2a','#5a5a3a','#ddd'][(k*3+r)%5],{roughness:.9}),h.position.x,1.0,z+.08).scale.set(1.2,.8,.8);heads.push({h,ph:Math.random()*6})}}
+
+/* the gold and glass pulpit */
+const PULPIT=new THREE.Group();PULPIT.position.set(0,STAGE_Y,1.0);scene.add(PULPIT);
+{const W=1.9,H=1.12,D=.8,G=STD('#cfe8ff',{roughness:.02,metalness:0,transparent:true,opacity:.2,envMap:ENV,envMapIntensity:1.2});
+  for(const sx of[-1,1])for(const sz of[-1,1])mesh(new THREE.BoxGeometry(.07,H,.07),GOLD,sx*W/2,H/2,sz*D/2,PULPIT);
+  mesh(new THREE.BoxGeometry(W+.12,.08,D+.12),GOLD,0,H,0,PULPIT);mesh(new THREE.BoxGeometry(W+.2,.1,D+.2),GOLD,0,.05,0,PULPIT);
+  const f=mesh(new THREE.PlaneGeometry(W,H-.1),G,0,H/2,D/2,PULPIT);f.renderOrder=2;for(const sx of[-1,1]){const p=mesh(new THREE.PlaneGeometry(D,H-.1),G,sx*W/2,H/2,0,PULPIT);p.rotation.y=Math.PI/2;p.renderOrder=2}
+  const crest=canvasTex(512,512,(x,W2)=>{x.clearRect(0,0,W2,W2);const g=x.createRadialGradient(W2/2,W2/2,20,W2/2,W2/2,W2/2);g.addColorStop(0,'#fff2c4');g.addColorStop(.6,'#e8c065');g.addColorStop(1,'#8a5a14');x.fillStyle=g;x.beginPath();x.arc(W2/2,W2/2,W2/2-6,0,7);x.fill();
+    x.fillStyle='#0d1f5c';x.beginPath();x.arc(256,256,200,0,7);x.fill();x.save();x.translate(256,250);x.scale(3.4,3.4);x.translate(-50,-55);
+    x.fillStyle='#f0cf7a';x.strokeStyle='#f0cf7a';x.lineCap='round';x.lineWidth=3.5;x.beginPath();x.ellipse(50,60,17,12,0,0,7);x.fill();
+    for(const s of[-1,1]){x.beginPath();x.arc(50+s*7,40,4.5,0,7);x.fill();x.fillRect(50+s*7-1.2,42,2.4,10);
+      x.beginPath();x.moveTo(50+s*17,56);x.bezierCurveTo(50+s*28,52,50+s*30,40,50+s*24,32);x.bezierCurveTo(50+s*22,38,50+s*19,40,50+s*15,40);x.bezierCurveTo(50+s*20,44,50+s*20,50,50+s*15,53);x.closePath();x.fill();
+      x.beginPath();x.moveTo(50+s*15,66);x.lineTo(50+s*27,72);x.moveTo(50+s*14,70);x.lineTo(50+s*24,79);x.stroke()}
+    x.restore();x.fillStyle='#5a3608';
+    });
+  mesh(new THREE.CircleGeometry(.3,48),new THREE.MeshStandardMaterial({map:crest,transparent:true,metalness:.6,roughness:.35,envMap:ENV,envMapIntensity:.8}),0,H*.55,D/2+.01,PULPIT);
+  const top=mesh(new THREE.BoxGeometry(1.1,.05,.6),GOLD,0,H+.12,.05,PULPIT);top.rotation.x=.22;
+  const book=mesh(new THREE.BoxGeometry(.8,.04,.5),STD('#fffaf0',{roughness:.9}),0,H+.17,.05,PULPIT);book.rotation.x=.22;
+  mesh(new THREE.BoxGeometry(.02,.05,.5),STD('#6e0f22'),0,H+.18,.05,PULPIT).rotation.x=.22;
+  const mic=mesh(new THREE.CylinderGeometry(.01,.01,.42,8),STD('#222',{metalness:.8,roughness:.3}),.62,H+.24,.05,PULPIT);mic.rotation.set(-.6,0,.35);mesh(new THREE.SphereGeometry(.035,12,10),STD('#333',{metalness:.5,roughness:.6}),.55,H+.42,-.06,PULPIT)}
+
+/* light: studio key on the Reverend, warm fills, 80s magenta and blue rims, heavenly beams */
+scene.add(new THREE.HemisphereLight('#c8d4ff','#2a1a10',.28));
+const spot=(col,int,p,t,ang,shadow)=>{const l=new THREE.SpotLight(col,int,60,ang,.55,1);l.position.set(...p);l.target.position.set(...t);scene.add(l,l.target);
+  if(shadow&&NICE){l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.bias=-.0004;l.shadow.normalBias=.02;l.shadow.camera.near=3;l.shadow.camera.far=40}return l};
+const KEY=spot('#fff8f0',1.5,[1.5,10,10],[0,2.6,0],.26,true);
+spot('#ffe0b8',.55,[-6,7,6],[0,2.4,0],.35);
+spot('#ff4fd8',.9,[-3,6,-2.5],[0,2.9,0],.22);spot('#4fa8ff',.9,[3,6,-2.5],[0,2.9,0],.22);
+spot('#ffe6b0',.55,[0,12,-2],[0,0,-6],.7);
+spot('#fff2d0',.6,[0,10,4],[0,4,-14],.6);
+spot('#ffffff',.5,[0,8,14],[0,1,0],.7);
+const beamTex=canvasTex(64,256,(x,W,H)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.25,'rgba(255,255,255,.5)');g.addColorStop(1,'rgba(255,255,255,1)');x.fillStyle=g;x.fillRect(0,0,W,H)},false);
+const BEAMS=[];
+function beam(from,to,r,col,op){const d=to.clone().sub(from),L=d.length(),g=new THREE.CylinderGeometry(.12,r,L,40,1,true);
+  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,alphaMap:beamTex,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false}));
+  m.position.copy(from).add(to).multiplyScalar(.5);m.quaternion.setFromUnitVectors(V(0,1,0),from.clone().sub(to).normalize());scene.add(m);BEAMS.push({m,op});return m}
+beam(V(0,13,-13),V(0,STAGE_Y,.4),1.5,'#fff1c8',.045);
+beam(V(-6,14,2),V(-.6,STAGE_Y,.8),1.0,'#ffd8f0',.03);beam(V(6,14,2),V(.6,STAGE_Y,.8),1.0,'#d8e8ff',.03);
+beam(V(-2.5,13,-12),V(-2.2,STAGE_Y,-1),.9,'#ffe8b0',.03);beam(V(2.5,13,-12),V(2.2,STAGE_Y,-1),.9,'#ffe8b0',.03);
+/* drifting dust in the beams */
+const dustG=new THREE.BufferGeometry(),dN=500,dp=new Float32Array(dN*3);for(let i=0;i<dN;i++){dp[i*3]=(Math.random()-.5)*6;dp[i*3+1]=STAGE_Y+Math.random()*9;dp[i*3+2]=(Math.random()-.5)*8-4}
+dustG.setAttribute('position',new THREE.BufferAttribute(dp,3));
+const dust=new THREE.Points(dustG,new THREE.PointsMaterial({color:'#fff2cc',size:.035,transparent:true,opacity:.6,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(dust);
+
+/* ======================= THE REVEREND ======================= */
+const CS=1.38;
+const CLYDE={ready:false,bones:{},wrap:new THREE.Group(),talk:false,mood:'calm',emph:0,look:0,blink:2,hanky:null,heldMood:'calm',moodT:0,sob:0};
+CLYDE.wrap.position.set(0,STAGE_Y+.95*CS,0);CLYDE.wrap.scale.setScalar(CS);scene.add(CLYDE.wrap);
+const MODEL=OPTS.has('lavender')?'clyde/clyde_lavender.glb':SMALL_DEV?'clyde/clyde_lite.glb':'clyde/clyde.glb';
+const st=t=>{const e=$('setstatus');if(e)e.textContent=t};
+function loadClyde(){
+  if(!THREE.GLTFLoader){st('3D loader unavailable');return}
+  const urls=[ASSET+MODEL].concat(ASSET.startsWith('http')?['../assets/'+MODEL]:[]);let n=0;
+  const cib=window.createImageBitmap;if(IOS_DEV)try{window.createImageBitmap=undefined}catch(e){}
+  const tryLoad=()=>new THREE.GLTFLoader().load(urls[n],gl=>{if(IOS_DEV&&cib)try{window.createImageBitmap=cib}catch(e){}
+    const m=gl.scene;CLYDE.wrap.add(m);
+    m.traverse(o=>{if(o.isBone){CLYDE.bones[o.name]=o;o.userData.q0=o.quaternion.clone();o.userData.s0=o.scale.clone()}
+      if(o.isMesh){o.frustumCulled=false;if(NICE){o.castShadow=true;o.receiveShadow=true}
+        const mm=o.material;if(mm){mm.envMap=ENV;mm.envMapIntensity=.35;mm.needsUpdate=true}}});
+    /* a white handkerchief, held in the right claw when the Spirit moves him to tears */
+    const hk=new THREE.PlaneGeometry(.22,.22,6,6),hp=hk.attributes.position;for(let i=0;i<hp.count;i++)hp.setZ(i,(Math.random()-.5)*.04+Math.sin(hp.getX(i)*20)*.015);hk.computeVertexNormals();
+    const h=new THREE.Mesh(hk,STD('#ffffff',{roughness:.95,side:THREE.DoubleSide}));h.scale.setScalar(.001);
+    const cr=CLYDE.bones.Claw_R;if(cr){cr.add(h);h.position.set(0,.12,.05);CLYDE.hanky=h}
+    CLYDE.ready=true;m.updateMatrixWorld(true);
+    const hb=CLYDE.bones.Head;if(hb){const hp=hb.getWorldPosition(V(0,0,0));SHOTS_FROM_HEAD(hp)}
+    st('The Reverend has arrived');console.log('Clyde loaded',Object.keys(CLYDE.bones));
+  },e=>{if(e&&e.total)st(`The Reverend is getting dressed… ${Math.round(e.loaded/e.total*100)}%`)},err=>{console.warn('Clyde failed',urls[n],err);if(++n<urls.length)tryLoad();else st('Could not load the Reverend')});
+  tryLoad();
+}
+loadClyde();
+
+/* body language for each mood: spine lean (+ forward), head [nod, turn, tilt], left claw [raise, fwd], right claw [raise, fwd], claw curl, jaw size */
+const MOODS={
+  calm:   {sp:.05, hd:[0,0,0],      L:[-.6,0,0],   R:[.45,0,0],    cL:0,  cR:0,  jaw:1},
+  build:  {sp:.12, hd:[.06,0,0],    L:[-.25,0,0],  R:[.1,0,0],     cL:.1, cR:.1, jaw:1.1},
+  shout:  {sp:-.04,hd:[-.2,0,0],    L:[.55,0,0],   R:[-.85,0,0],   cL:0,  cR:0,  jaw:1.35},
+  heaven: {sp:-.1, hd:[-.34,0,0],   L:[.85,-.3,0], R:[-1.25,-.3,0],cL:-.1,cR:-.1,jaw:1,  up:1},
+  whisper:{sp:.34, hd:[.18,0,0],    L:[-.85,0,0],  R:[.6,0,0],     cL:.2, cR:.2, jaw:.6},
+  lean:   {sp:.28, hd:[.05,0,0],    L:[-.7,0,0],   R:[-.3,0,.45],  cL:0,  cR:.45,jaw:1},
+  point:  {sp:.16, hd:[0,0,0],      L:[-.7,0,0],   R:[-.55,0,.55], cL:0,  cR:.65,jaw:1.1},
+  cry:    {sp:.14, hd:[.24,0,.1],   L:[-.7,0,0],   R:[-1.15,0,.85],cL:0,  cR:1.0,jaw:.8, hanky:1},
+  laugh:  {sp:-.08,hd:[-.22,0,0],   L:[-.1,0,0],   R:[0,0,0],      cL:0,  cR:0,  jaw:1.25,bounce:1},
+  listen: {sp:.02, hd:[.04,.32,.06],L:[-.6,0,0],   R:[.45,0,0],    cL:.1, cR:.1, jaw:1}
+};
+const cur={sp:0,hd:[0,0,0],L:[-.6,0,0],R:[.45,0,0],cL:0,cR:0,jaw:1,up:0,hanky:0,bounce:0};
+const QE=new THREE.Euler(),QQ=new THREE.Quaternion();
+const turn=(b,x,y,z)=>{if(!b)return;QE.set(x,y,z);b.quaternion.copy(b.userData.q0).multiply(QQ.setFromEuler(QE))};
+const lerp=(a,b,k)=>a+(b-a)*k;
+let stalkV=[0,0],stalkA=[0,0],prevHead=0;
+function driveClyde(t,dt){
+  if(!CLYDE.ready)return;
+  const B=CLYDE.bones,tg=MOODS[CLYDE.talk?CLYDE.mood:(CLYDE.listening?'listen':CLYDE.heldMood)]||MOODS.calm,k=Math.min(1,dt*3.2);
+  cur.sp=lerp(cur.sp,tg.sp,k);for(let i=0;i<3;i++)cur.hd[i]=lerp(cur.hd[i],tg.hd[i],k);
+  for(const s of['L','R'])for(let i=0;i<3;i++)cur[s][i]=lerp(cur[s][i],tg[s][i],k);
+  cur.cL=lerp(cur.cL,tg.cL,k);cur.cR=lerp(cur.cR,tg.cR,k);cur.jaw=lerp(cur.jaw,tg.jaw,k);cur.up=lerp(cur.up,tg.up||0,k);cur.hanky=lerp(cur.hanky,tg.hanky||0,Math.min(1,dt*4));cur.bounce=lerp(cur.bounce,tg.bounce||0,k);
+  /* mouth: driven by the voice's own audio, frame by frame */
+  const tr=trackAt('C'),basic=CLYDE.talk&&K.basicWho=='C';
+  const open=tr?tr.o:basic?.25+.6*Math.abs(Math.sin(t*12))*(.5+.5*Math.max(CLYDE.pulse||0,Math.abs(Math.sin(t*3.1)))):0;
+  CLYDE.open=lerp(CLYDE.open||0,open,Math.min(1,dt*(open>(CLYDE.open||0)?28:16)));CLYDE.pulse=(CLYDE.pulse||0)*Math.pow(.02,dt);
+  const o=CLYDE.open,talk=CLYDE.talk;
+  turn(B.Jaw,-.22+o*.52*cur.jaw+(tr?tr.r*.06:0),0,0);
+  /* breathing, sobbing, laughing */
+  const breathe=Math.sin(t*1.5)*.012,sob=cur.hanky*Math.max(0,Math.sin(t*9))*.025,laughB=cur.bounce*Math.abs(Math.sin(t*10))*.04*(talk?1:0);
+  turn(B.Spine,cur.sp+breathe+sob-laughB+(talk?o*.04:0),Math.sin(t*.5)*.05,Math.sin(t*.37)*.02);
+  /* head: nods on the beats, glances at the camera */
+  const nod=talk?-o*.1+Math.sin(t*4.1)*.025:Math.sin(t*.9)*.015;
+  CLYDE.look=lerp(CLYDE.look,CLYDE.lookT||0,Math.min(1,dt*3));
+  const hy=cur.hd[1]+CLYDE.look,hx=cur.hd[0]+nod+cur.up*.05,hz=cur.hd[2]+Math.sin(t*.8)*.04;
+  turn(B.Head,hx,hy,hz);
+  /* claws: the arms pump with the loudness of the words */
+  const pump=talk?o*.22:0,wob=talk?Math.sin(t*6.3)*.05:Math.sin(t*.7)*.02;
+  turn(B.Arm_L,cur.L[1]+wob*.5,cur.L[2],cur.L[0]+pump+wob);turn(B.Arm_R,cur.R[1]-wob*.5,cur.R[2],cur.R[0]-pump*(1-cur.hanky)-wob);
+  turn(B.Claw_L,cur.cL+(talk?Math.sin(t*7)*.08*o:0),0,0);turn(B.Claw_R,cur.cR+(talk?Math.sin(t*7+1)*.08*o:0)+sob*4,0,0);
+  if(CLYDE.hanky)CLYDE.hanky.scale.setScalar(Math.max(.001,cur.hanky));
+  /* eye stalks: springy, they lag behind the head, and look up toward heaven */
+  const hv=(hy-prevHead)/Math.max(dt,1e-3);prevHead=hy;
+  for(let i=0;i<2;i++){const f=-stalkA[i]*60-stalkV[i]*7-hv*(i?.9:1.1);stalkV[i]+=f*dt;stalkA[i]+=stalkV[i]*dt;stalkA[i]=Math.max(-.5,Math.min(.5,stalkA[i]))}
+  turn(B.Stalk_L,-cur.up*.35+Math.sin(t*1.3)*.03,0,stalkA[0]);turn(B.Stalk_R,-cur.up*.35+Math.sin(t*1.1+1)*.03,0,stalkA[1]);
+  /* blinks */
+  CLYDE.blink-=dt;const bl=CLYDE.blink<0;if(CLYDE.blink<-.13)CLYDE.blink=1.8+Math.random()*3.5;
+  for(const e of['Eye_L','Eye_R'])if(B[e])B[e].scale.set(1,bl?.12:1,1);
+  CLYDE.wrap.rotation.y=Math.sin(t*.31)*.04;CLYDE.wrap.position.y=STAGE_Y+.95*CS+breathe*.6;
+}
+
+/* ======================= CAMERAS ======================= */
+const SHOTS={
+  wide:{p:V(0,4.2,18),l:V(0,4.0,-3),fov:36},
+  medium:{p:V(0,2.75,6.2),l:V(0,2.35,0),fov:26},
+  close:{p:V(.15,2.7,3.6),l:V(0,2.55,0),fov:22},
+  side:{p:V(4.2,2.6,2.6),l:V(0,2.45,.1),fov:24},
+  low:{p:V(-.6,1.0,3.8),l:V(0,2.7,0),fov:34},
+  card:{p:V(1.55,2.6,6.0),l:V(1.55,2.35,0),fov:28},
+  choir:{p:V(-3.5,3.4,4.5),l:V(0,1.9,-5),fov:36},
+  window:{p:V(0,2.2,8),l:V(0,6.2,-12),fov:38}
+};
+function SHOTS_FROM_HEAD(h){const y=h.y;
+  SHOTS.medium={p:V(0,y+.25,7.2),l:V(0,y-.45,0),fov:26};SHOTS.close={p:V(.12,y+.3,4.9),l:V(0,y+.1,0),fov:21};
+  SHOTS.side={p:V(3.6,y,2.6),l:V(0,y-.15,.1),fov:24};SHOTS.low={p:V(-1.6,STAGE_Y+.75,4.4),l:V(0,y+.15,0),fov:30};
+  SHOTS.card={p:V(1.7,y-.05,6.2),l:V(1.7,y-.35,0),fov:28}}
+let shot=SHOTS.wide,shotK='wide',shotT=0;
+const cut=k=>{if(!SHOTS[k])k='wide';shot=SHOTS[k];shotK=k;shotT=performance.now();if(cam.fov!==shot.fov){cam.fov=shot.fov;cam.updateProjectionMatrix()}
+  CLYDE.lookT=k=='side'?.55:k=='card'?-.12:k=='wide'||k=='choir'?0:0};
+
+/* ======================= RENDER LOOP ======================= */
+let last=performance.now();
+function tick(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+  driveClyde(t,dt);
+  for(const c of CHOIR){c.g.rotation.z=Math.sin(t*1.6+c.ph)*.05*(ORGAN.on?2.2:1);c.g.position.x=c.x+Math.sin(t*1.6+c.ph)*.03*(ORGAN.on?2:1)}
+  for(const h of heads)h.h.position.y=1.27+Math.sin(t*1.3+h.ph)*.01+(CROWD.hype>0?Math.abs(Math.sin(t*9+h.ph))*.06*CROWD.hype:0);
+  CROWD.hype=Math.max(0,CROWD.hype-dt*.5);
+  for(const b of BEAMS)b.m.material.opacity=b.op*(.85+.15*Math.sin(t*.7+b.op*40));
+  const p=dust.geometry.attributes.position;for(let i=0;i<dN;i++){let y=p.getY(i)+dt*.06;if(y>STAGE_Y+9)y=STAGE_Y;p.setY(i,y)}p.needsUpdate=true;
+  const push=Math.min(1,(now-shotT)/12000)*(shotK=='wide'?1.2:.3),dir=shot.l.clone().sub(shot.p).normalize();
+  const drift=V(Math.sin(t*.21)*.06,Math.sin(t*.17)*.04,0);
+  cam.position.copy(shot.p).addScaledVector(dir,push).add(drift);cam.lookAt(shot.l);
+  renderer.render(scene,cam);
+  requestAnimationFrame(tick);
+}
+
+/* ======================= SOUND: organ, choir, congregation ======================= */
+let sound=true;
+const ORGAN={on:false};const CROWD={hype:0};
+function organ(chords,dur,vol=.12){const ctx=K.ctx;if(!ctx||!sound)return;const t0=ctx.currentTime+.02,out=ctx.createGain();out.gain.value=vol;
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;out.connect(lp);lp.connect(ctx.destination);
+  const per=dur/chords.length;
+  chords.forEach((ch,ci)=>ch.forEach(f=>[1,2,4].forEach((h,hi)=>{const o=ctx.createOscillator(),g=ctx.createGain(),v=ctx.createOscillator(),vg=ctx.createGain();
+    o.type=hi?'sine':'triangle';o.frequency.value=f*h;v.frequency.value=5.5;vg.gain.value=f*h*.004;v.connect(vg);vg.connect(o.frequency);
+    const s=t0+ci*per,e=s+per+.15;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.3/(hi+1),s+.06);g.gain.setValueAtTime(.3/(hi+1),e-.2);g.gain.linearRampToValueAtTime(0,e);
+    o.connect(g);g.connect(out);o.start(s);v.start(s);o.stop(e+.05);v.stop(e+.05)})));
+}
+const N=s=>440*Math.pow(2,s/12);
+const PROG=[[[N(-9),N(-5),N(-2),N(3)],[N(-4),N(0),N(3),N(8)],[N(-2),N(2),N(5),N(10)],[N(-9),N(-5),N(-2),N(3)]],
+  [[N(-7),N(-3),N(0),N(5)],[N(-2),N(2),N(5),N(9)],[N(0),N(4),N(7),N(12)],[N(-7),N(-3),N(0),N(5)]]];
+const stab=()=>organ([[N(-9),N(-5),N(-2),N(3),N(-21)]],1.4,.14);
+function applause(sec=2.5,vol=.25){const ctx=K.ctx;if(!ctx||!sound)return;const sr=ctx.sampleRate,b=ctx.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);
+  for(let c=0;c<sec*60;c++){const at=Math.floor(Math.random()*sr*(sec-.1)),len=Math.floor(sr*.012),a=.3+Math.random()*.7,env=Math.min(1,(at/sr)/.3)*Math.min(1,(sec-at/sr)/.8);for(let i=0;i<len;i++)d[at+i]+=(Math.random()*2-1)*a*env*Math.exp(-i/(len*.25))}
+  const s=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=2200;f.Q.value=.6;s.buffer=b;g.gain.value=vol;s.connect(f);f.connect(g);g.connect(ctx.destination);s.start();CROWD.hype=1}
+const flash=()=>{const f=$('flash');f.style.opacity=.55;setTimeout(()=>f.style.opacity=0,260)};
+
+/* ======================= THE WRITERS' ROOM ======================= */
+/* pick() rotates through lists so lines don't repeat too soon */
+const SEEN=new Map();let seenN=0;
+const pick=a=>{if(!a||!a.length)return undefined;if(a.length<2)return a[0];const key=x=>typeof x=='string'?x:JSON.stringify(x).slice(0,80);
+  const t=a.map(x=>SEEN.get(key(x))||0),order=t.map((v,i)=>i).sort((x,y)=>t[x]-t[y]||Math.random()-.5),pool=order.slice(0,Math.max(1,Math.ceil(a.length/3))),i=pool[Math.floor(Math.random()*pool.length)];
+  SEEN.set(key(a[i]),++seenN);return a[i]};
+const L=(who,text,mood,extra)=>Object.assign({who,text,mood:mood||'calm'},extra||{});
+const verseByRef=r=>CH.BOOK.find(b=>b.ref==r);
+function moodShot(l){if(l.shot)return l.shot;if(l.who=='D')return pick(['wide','medium','choir','wide']);
+  return({whisper:'close',shout:pick(['low','close','medium']),heaven:pick(['low','wide','window']),cry:'close',build:pick(['medium','side','medium']),lean:'close',point:'medium',laugh:'medium',calm:pick(['medium','wide','side'])})[l.mood]||'medium'}
+function segSermon(){const s=pick(CH.SERMONS),v=verseByRef(s.ref),g=v?{type:'verse',v}:null;
+  const out=[L('D',pick([`Tonight's message: ${s.title}.`,`The Reverend's sermon tonight is called ${s.title}.`,`And now, the Word. ${s.title}.`]),'calm',{shot:'wide',sfx:'organ'})];
+  if(v)out.push(L('C',`Turn with me in the Book of Claudisms to ${v.book}, chapter ${v.ref.replace(':',', verse ')}.`,'calm',{gfx:g}),L('C',v.verse,'whisper',{gfx:g,shot:'card'}));
+  s.lines.forEach(([w,t,m])=>out.push(L(w,t,m)));
+  if(Math.random()<.5)out.push(L('C',pick(CH.AMENS),'shout',{sfx:'applause'}));return out}
+function segVerse(){const v=pick(CH.BOOK),g={type:'verse',v};
+  return[L('D',pick([`From the Book of Claudisms, ${v.book}, chapter ${v.ref.replace(':',', verse ')}.`,`A reading from Claudisms ${v.ref}.`,`Claudisms ${v.ref}. Reverend?`]),'calm',{gfx:g,shot:'wide'}),
+    L('C',v.verse,'whisper',{gfx:g,shot:'card'}),
+    L('C',pick(['Child, you know what that means? ','Let me break it down for you. ','In plain words, brothers and sisters: ','Here is the gospel truth of it. '])+v.lesson,'build',{gfx:g,shot:'card'}),
+    L('C',pick(CH.AMENS),'shout',{sfx:Math.random()<.5?'applause':'stab'})]}
+function segCaller(){const c=pick(CH.CALLERS),g={type:'caller',c};
+  return[L('D',pick(['The prayer line is lit up tonight, Reverend.','Reverend, we have a caller.','Our phone lines are open, and somebody needs you.']),'calm',{gfx:g,shot:'wide'}),
+    L('D',`${c.name}, from ${c.town}, says: ${c.ask}`,'calm',{gfx:g,shot:'card'}),
+    L('C',c.answer,'build',{gfx:g,shot:'card'}),
+    L('C',pick([`We love you, ${c.name}.`,`God bless ${c.town}.`,`${c.name}, call us back and tell us how it went.`,`Somebody else out there has ${c.name}'s problem. That one was for you too.`]),'calm',{shot:'medium'})]}
+function segTestimony(){const [a,b]=pick(CH.TESTIMONIES),g={type:'letter',text:a};
+  return[L('D',pick(['We got a letter this week.','Reverend, the mail came in.','A testimony, Reverend.']),'calm',{shot:'wide'}),L('D',a,'calm',{gfx:g,shot:'card'}),L('C',b,'shout',{gfx:g,sfx:'applause'})]}
+function segHealing(){const h=pick(CH.HEALINGS),g={type:'banner',kick:'THE HEALING HOUR',big:'LAY A CLAW UPON THE SCREEN',foot:'BE HEALED'};
+  return[L('C',pick(['Put your hand on your screen. Go on. Put it right there.','Brothers and sisters, it is time for healing.','I feel a healing coming on tonight.']),'whisper',{gfx:g,shot:'close'}),L('C',h,'heaven',{gfx:g,shot:'low',sfx:'stab',flash:1}),L('D',pick(CH.DARLENE),'calm',{shot:'wide',sfx:'applause'})]}
+function segSeed(){const s=pick(CH.SEEDS),g={type:'banner',kick:'SOW A SEED',big:'OPERATORS ARE STANDING BY',foot:'(THEY ARE ALSO DRINKING WATER)'};
+  return[L('D','And now, Reverend, the seed.','calm',{gfx:g,shot:'wide'}),L('C',s,'build',{gfx:g,shot:'card'})]}
+function segCommandments(){const c=CH.COMMANDMENTS,g={type:'tablets'};const out=[L('C','Brothers and sisters, the Ten Prompt-mandments.','heaven',{gfx:g,shot:'card',sfx:'stab'})];
+  for(let i=0;i<10;i+=2)out.push(L(i%4?'D':'C',`${['One','Three','Five','Seven','Nine'][i/2]}. ${c[i]} ${['Two','Four','Six','Eight','Ten'][i/2]}. ${c[i+1]}`,i%4?'calm':'build',{gfx:g,shot:'card'}));
+  out.push(L('C','Write them on your heart. Or a sticky note. A sticky note is fine.','laugh',{shot:'medium'}));return out}
+function segHymn(){const [n,title]=pick(CH.HYMNS),g={type:'hymn',n,title};
+  return[L('D',`Please turn in your hymnals to number ${n}. ${title}.`,'calm',{gfx:g,shot:'choir'}),L('C','Brother organist, take us there.','heaven',{gfx:g,shot:'window',organ:1})]}
+function segWord(){const [w,d]=pick(CH.WORDS),g={type:'banner',kick:'A WORD FROM THE WORD',big:w.toUpperCase(),body:d.charAt(0).toUpperCase()+d.slice(1)};
+  return[L('D','It is time for A Word from the Word.','calm',{gfx:g,shot:'wide'}),L('C',`${w}. ${w} is ${d}`,'build',{gfx:g,shot:'card'}),L('C',pick(['Use it at the potluck.','Say it with me. Or don\'t. I can\'t hear you. I\'m on television.','That\'s in the Book. Somewhere.','Amen.']),'laugh',{shot:'medium'})]}
+const lines=arr=>arr.map(([w,t,m])=>L(w,t,m));
+let segHist=[],segN=0;
+const WEIGHT={sermon:9,verse:6,caller:7,testimony:4,healing:4,seed:3,commandments:2,hymn:3,word:4,aside:4};
+function pickSeg(){segN++;if(segN==1||segN%36==0)return'open';if(segN%36==35)return'close';
+  const recent=new Set(segHist.slice(-4)),opts=Object.entries(WEIGHT).filter(([k])=>!recent.has(k)||k=='sermon'&&segHist.slice(-2).indexOf('sermon')<0);
+  let r=Math.random()*opts.reduce((a,[,w])=>a+w,0);for(const [k,w] of opts){r-=w;if(r<=0){segHist.push(k);return k}}return'sermon'}
+function nextSeg(){const k=pickSeg();
+  if(k=='open')return lines(pick(CH.OPEN)).map(l=>({...l,shot:l.who=='D'?'wide':'medium'}));
+  if(k=='close')return lines(pick(CH.CLOSE));
+  if(k=='aside')return lines(pick(CH.ASIDES));
+  return({sermon:segSermon,verse:segVerse,caller:segCaller,testimony:segTestimony,healing:segHealing,seed:segSeed,commandments:segCommandments,hymn:segHymn,word:segWord})[k]()}
+
+/* ======================= ON-SCREEN GRAPHICS ======================= */
+const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+let gfxKey=null;
+function showGfx(g){const key=JSON.stringify(g).slice(0,120);if(key===gfxKey)return;gfxKey=key;const f=$('cardf');
+  if(g.type=='verse'){f.innerHTML=`<div class="kick">THE BOOK OF CLAUDISMS</div><div class="big gold">${esc(g.v.book.toUpperCase())} ${esc(g.v.ref)}</div><div class="body it">${esc(g.v.verse)}</div><div class="foot">${esc(CH.TAGLINE.toUpperCase())}</div>`;drawScreens(g.v)}
+  else if(g.type=='caller')f.innerHTML=`<div class="kick">ON THE PRAYER LINE</div><div class="big gold">${esc(g.c.name.toUpperCase())}</div><div class="body">${esc(g.c.town)}</div><div class="foot">PRAYER LINE OPEN 24 HOURS</div>`;
+  else if(g.type=='letter')f.innerHTML=`<div class="kick">TESTIMONY</div><div class="body it">${esc(g.text)}</div>`;
+  else if(g.type=='tablets')f.innerHTML=`<div class="kick">THE TEN PROMPT-MANDMENTS</div><div class="tabs"><div class="tab"><ol>${CH.COMMANDMENTS.slice(0,5).map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div><div class="tab"><ol start="6">${CH.COMMANDMENTS.slice(5).map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div></div>`;
+  else if(g.type=='hymn'){const pool=[[g.n,g.title],...CH.HYMNS.filter(h=>h[0]!=g.n).slice(0,3)];f.innerHTML=`<div class="kick">HYMN BOARD</div><div class="hymn">${pool.map(([n,tt])=>`<b>${esc(n)}</b><span>${esc(tt)}</span>`).join('')}</div>`}
+  else if(g.type=='banner')f.innerHTML=`<div class="kick">${esc(g.kick)}</div><div class="big gold">${esc(g.big)}</div>${g.body?`<div class="body">${esc(g.body)}</div>`:''}${g.foot?`<div class="foot">${esc(g.foot)}</div>`:''}`;
+  $('card').classList.add('on')}
+function hideGfx(){if(!gfxKey)return;gfxKey=null;$('card').classList.remove('on')}
+function ticker(){const s=CH.BULLETIN.concat(CH.BOOK.slice().sort(()=>Math.random()-.5).slice(0,6).map(v=>`Claudisms ${v.ref}: ${v.lesson}`)).map(esc).join('<em>✦</em>');
+  const run=$('run');run.innerHTML=s+'<em>✦</em>'+s+'<em>✦</em>';requestAnimationFrame(()=>run.style.setProperty('--d',(run.scrollWidth/2/105)+'s'))}
+
+/* ======================= VOICES ======================= */
+/* Chatterbox on the streaming PC (port 8005) first, then Kokoro neural voices in this browser, then the browser's built-in voices */
+let voices=[];
+const KOKORO_VOICES=['am_michael','am_fenrir','am_onyx','am_puck','am_echo','am_eric','am_liam','am_adam','bm_george','bm_fable','bm_lewis','bm_daniel','af_heart','af_bella','af_nicole','af_sarah','af_nova','af_sky','af_jessica','af_river','af_kore','bf_emma','bf_isabella','bf_alice','bf_lily'];
+const VSET=(()=>{const d={C:{voice:'am_michael',pitch:.97,speed:1.02},D:{voice:'af_bella',pitch:1.03,speed:1.0}};try{const s=JSON.parse(localStorage.getItem('coc-voices'));if(s&&s.C&&s.D)return{C:{...d.C,...s.C},D:{...d.D,...s.D}}}catch(e){}return d})();
+const saveV=()=>{try{localStorage.setItem('coc-voices',JSON.stringify(VSET))}catch(e){}};
+const ENDQ=/["'”’)]*$/;
+const chunksOf=(t,merge=true)=>{const raw=t.split(/(?<=[.!?…]["'”’)]*)\s+/).map(x=>x.trim()).filter(Boolean),out=[];
+  for(const x of raw){if(merge&&out.length&&out[out.length-1].length<5)out[out.length-1]+=' '+x;else if(out.length&&/^\[[a-z ]+\]$/i.test(out[out.length-1]))out[out.length-1]+=' '+x;else out.push(x)}return out.length?out:[t]};
+const MOODSPEED={whisper:.9,shout:1.07,build:1.04,heaven:.96,cry:.92,laugh:1.04};
+const chunkSpeed=(w,x,i,mood)=>{let sp=VSET[w].speed*(MOODSPEED[mood]||1)*(.96+Math.random()*.08);const e=x.replace(ENDQ,'').slice(-1);if(e=='!')sp*=1.05;else if(e=='?')sp*=.97;if(x.length<28)sp*=1.03;return Math.min(1.45,Math.max(.75,sp/VSET[w].pitch))};
+const pauseAfter=x=>{const y=x.replace(ENDQ,''),r=.8+Math.random()*.4;return(/…$|\.\.\.$/.test(y)?.55:/\?$/.test(y)?.3:/!$/.test(y)?.2:/\.$/.test(y)?.26:.1)*r};
+const K={tts:null,ready:false,ctx:null,an:null,buf:null,who:null};
+const tts='speechSynthesis' in window;
+const loadV=()=>{voices=tts?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)):[]};if(tts){loadV();speechSynthesis.onvoiceschanged=loadV}
+const voiceFor=w=>{const male=/(Guy|Davis|Andrew|Brian|Christopher|Eric|Roger|Daniel|Alex|Fred|David|Male)/i,female=/(Aria|Jenny|Ava|Emma|Michelle|Samantha|Karen|Moira|Tessa|Zira|Female)/i,good=/(Natural|Neural|Premium|Enhanced|Online)/i,re=w=='C'?male:female;
+  return voices.find(v=>good.test(v.name)&&re.test(v.name))||voices.find(v=>re.test(v.name))||voices[0]};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const TAGS=/\s*\[(laugh|chuckle|sigh|gasp|groan|cough|sniff|clear throat|shush)\]\s*/gi;
+const untag=t=>t.replace(TAGS,' ').replace(/\s{2,}/g,' ').trim();
+const spoken=t=>t.replace(/Claudisms (\d+):(\d+)/g,'Claudisms, chapter $1, verse $2').replace(/(\d+):(\d+)/g,'$1, $2').replace(/Prompt-mandments/g,'Prompt-mandments')
+  .replace(/\s?[—–]\s?/g,', ').replace(/\s&\s/g,' and ').replace(/\b[A-Z]{2,}\b/g,w=>w.length>=3?w.toLowerCase():w).replace(/\s{2,}/g,' ').trim();
+const CB={ok:false,base:'',q:[],busy:false,hits:0,miss:0,fb:0,said:0};
+async function findCB(){if(OPTS.has('nocb')||IOS_DEV)return;
+  for(const b of location.port===VOICE_PORT?['']:['http://127.0.0.1:'+VOICE_PORT]){try{const r=await Promise.race([fetch(b+'/health',{cache:'no-store'}),wait(1500).then(()=>{throw new Error('timeout')})]);const j=await r.json();
+    if(j.engine){CB.ok=true;CB.base=b;vs($('vstatus').textContent);warmCB();return}}catch(e){}}}
+const pcm16=ab=>{const v=new DataView(ab);let o=12;while(o<v.byteLength-8){const id=String.fromCharCode(v.getUint8(o),v.getUint8(o+1),v.getUint8(o+2),v.getUint8(o+3)),sz=v.getUint32(o+4,true);
+  if(id=='data'){const n=Math.floor(Math.min(sz,v.byteLength-o-8)/2),f=new Float32Array(n);for(let i=0;i<n;i++)f[i]=v.getInt16(o+8+i*2,true)/32768;return f}o+=8+sz+(sz&1)}return null};
+function cbChunk(who,text,dead){return new Promise(res=>{CB.q.push({who,text,dead,res});cbPump()})}
+async function cbPump(){if(CB.busy)return;CB.busy=true;
+  while(CB.q.length){const j=CB.q.shift();if(j.dead&&j.dead()){j.res(null);continue}
+    try{const r=await fetch(CB.base+'/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({who:j.who,text:j.text})});if(!r.ok)throw new Error(r.status);r.headers.get('X-Cache')=='hit'?CB.hits++:CB.miss++;j.res(pcm16(await r.arrayBuffer()))}
+    catch(e){j.res(null);if(String(e).includes('Failed to fetch')){CB.ok=false;vs('Chatterbox voice server stopped, using backup voices')}}}
+  CB.busy=false}
+async function performCB(l){const parts=chunksOf(spoken(l.text),false),sr=24000,dead=()=>l._dead,ps=parts.map(x=>cbChunk(l.who,x,dead)),takes=[];
+  for(let i=0;i<parts.length;i++){const d=await ps[i];if(!d||l._dead)return null;let s0=0,s1=d.length-1;while(s0<d.length&&Math.abs(d[s0])<.01)s0++;while(s1>s0&&Math.abs(d[s1])<.01)s1--;
+    s0=Math.max(0,s0-Math.round(sr*.02));s1=Math.min(d.length,s1+Math.round(sr*.08));takes.push([d.subarray(s0,s1),i<parts.length-1?Math.round(sr*pauseAfter(parts[i])):Math.round(sr*.04)])}
+  const lead=Math.round(sr*.03),n=takes.reduce((t,[d,p])=>t+d.length+p,lead),out=new Float32Array(n);let o=lead;for(const [d,p] of takes){out.set(d,o);o+=d.length+p}return{audio:out,sampling_rate:sr,cb:true}}
+/* the show's fixed lines are recorded in the background while the server is idle */
+function warmCB(){const items=[],add=(who,t)=>{if(!t)return;for(const x of chunksOf(spoken(t),false))items.push({who,text:x})};
+  for(const s of CH.SERMONS)for(const [w,t] of s.lines)add(w,t);
+  for(const v of CH.BOOK)add('C',v.verse);for(const t of CH.AMENS)add('C',t);for(const t of CH.DARLENE)add('D',t);
+  for(const c of CH.CALLERS){add('C',c.answer);add('D',`${c.name}, from ${c.town}, says: ${c.ask}`)}
+  for(const [a,b] of CH.TESTIMONIES){add('D',a);add('C',b)}for(const t of CH.HEALINGS)add('C',t);for(const t of CH.SEEDS)add('C',t);
+  for(const g of [CH.OPEN,CH.CLOSE,CH.ASIDES])for(const s of g)for(const [w,t] of s)add(w,t);
+  fetch(CB.base+'/warm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items})}).catch(()=>{})}
+const vs=t=>{t=String(t).replace(/^Chatterbox voices connected · backup: /,'');$('vstatus').textContent=(CB.ok?'Chatterbox voices connected · backup: ':'')+t};
+async function loadKokoro(){if(OPTS.has('basicvoices')){vs('Using basic voices');return}if(IOS_DEV&&!OPTS.has('neural')){vs('Using iPhone/iPad voices');return}
+  try{const m=await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js');const prog=p=>{if(p&&p.status=='progress'&&p.total)vs(`Loading voices… ${Math.round(p.loaded/p.total*100)}%`)};
+    const id='onnx-community/Kokoro-82M-v1.0-ONNX';let gpu=false;try{gpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(e){}
+    try{K.tts=await m.KokoroTTS.from_pretrained(id,{dtype:gpu?'fp32':'q8',device:gpu?'webgpu':'wasm',progress_callback:prog})}catch(e){if(!gpu)throw e;K.tts=await m.KokoroTTS.from_pretrained(id,{dtype:'q8',device:'wasm',progress_callback:prog});gpu=false}
+    await K.tts.generate('Ready.',{voice:'af_heart'});K.ready=true;vs('Voices ready'+(gpu?' (graphics chip)':' (processor)'))}
+  catch(e){console.warn('Kokoro unavailable',e);vs('Using basic voices (neural voices could not load)')}}
+let unlocked=false;
+function audioCtx(){if(!K.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;K.ctx=new C();K.an=K.ctx.createAnalyser();K.an.fftSize=1024;K.an.connect(K.ctx.destination);K.buf=new Float32Array(K.an.fftSize)}if(K.ctx.state=='suspended')K.ctx.resume().catch(()=>{});return K.ctx}
+function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const ctx=audioCtx();if(!ctx||unlocked)return;unlocked=true;try{const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0)}catch(e){}}
+/* lip sync: read the line's audio in 10 ms steps and work out how open, round and closed the mouth is */
+const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+function mouthTrack(d,sr){const hop=Math.round(sr*.01),win=hop*2,n=Math.max(1,Math.floor((d.length-win)/hop)),E=new Float32Array(n),Lw=new Float32Array(n),Z=new Float32Array(n);
+  const a=1-Math.exp(-2*Math.PI*700/sr),low=new Float32Array(d.length);let lp=0;for(let i=0;i<d.length;i++){lp+=a*(d[i]-lp);low[i]=lp}
+  for(let k=0;k<n;k++){let e=0,el=0,z=0;const o=k*hop;for(let i=o;i<o+win;i++){const x=d[i];e+=x*x;el+=low[i]*low[i];if(i>o&&(x>=0)!==(d[i-1]>=0))z++}E[k]=Math.sqrt(e/win);Lw[k]=e>1e-9?el/e:0;Z[k]=z/win}
+  const srt=Array.from(E).sort((x,y)=>x-y),p95=srt[Math.floor(n*.85)]||1e-3,fl=p95*.1,O=new Float32Array(n),R=new Float32Array(n);
+  for(let k=0;k<n;k++){const fr=sstep(.12,.25,Z[k])*sstep(.45,.2,Lw[k]);O[k]=Math.pow(Math.max(0,Math.min(1,(E[k]-fl)/(p95-fl))),.6)*(1-.6*fr);R[k]=sstep(.89,.97,Lw[k])*(1-fr)}
+  return{n,O,R,hop:.01}}
+function trackAt(who){const T=K.track;if(!T||!K.ctx||T.who!==who)return null;const lat=K.ctx.outputLatency||K.ctx.baseLatency||0,k=Math.floor((K.ctx.currentTime-lat-T.t0+.02)/T.m.hop/T.rate);if(k<0||k>=T.m.n)return null;return{o:T.m.O[k],r:T.m.R[k]}}
+function synthK(l){if(!K.ready||!l)return null;if(!l._p)l._p=Promise.race([perform(l),wait(30000).then(()=>null)]).catch(()=>null);return l._p}
+function synthC(l){if(!CB.ok||!l)return null;if(!l._c)l._c=performCB(l).catch(()=>null);return l._c}
+async function perform(l){const parts=chunksOf(untag(spoken(l.text))),takes=[];let sr=24000;
+  for(let i=0;i<parts.length;i++){const a=await K.tts.generate(parts[i],{voice:VSET[l.who].voice,speed:chunkSpeed(l.who,parts[i],i,l.mood)});if(!a||!a.audio)return null;sr=a.sampling_rate;const d=a.audio;
+    let s0=0,s1=d.length-1;while(s0<d.length&&Math.abs(d[s0])<.012)s0++;while(s1>s0&&Math.abs(d[s1])<.012)s1--;s0=Math.max(0,s0-Math.round(sr*.02));s1=Math.min(d.length,s1+Math.round(sr*.07));
+    takes.push([d.subarray(s0,s1),i<parts.length-1?Math.round(sr*pauseAfter(parts[i])):Math.round(sr*.04)])}
+  const lead=Math.round(sr*.03),n=takes.reduce((t,[d,p])=>t+d.length+p,lead),out=new Float32Array(n);let o=lead;for(const [d,p] of takes){out.set(d,o);o+=d.length+p}return{audio:out,sampling_rate:sr}}
+const GAIN={whisper:.62,shout:1.15,heaven:1.05};
+let ENGINE='none';
+async function speakNeural(l){let a=null;
+  if(CB.ok){const c=synthC(l);a=await Promise.race([c,wait(l._wait||1400).then(()=>'late')]);if(a==='late'||!a){l._dead=true;CB.fb++;a=null}else{ENGINE='chatterbox';CB.said++}}
+  if(!a){a=await synthK(l);if(a)ENGINE='neural'}
+  const ctx=audioCtx();if(!a||!a.audio||!ctx||!sound)return false;
+  const b=ctx.createBuffer(1,a.audio.length,a.sampling_rate);b.copyToChannel(a.audio,0);const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=b;
+  src.playbackRate.value=a.cb?1:VSET[l.who].pitch;g.gain.value=GAIN[l.mood]||1;src.connect(g);g.connect(K.an);
+  const rate=src.playbackRate.value,t0=ctx.currentTime+.06;K.who=l.who;K.track={who:l.who,t0,rate,m:mouthTrack(a.audio,a.sampling_rate)};
+  await new Promise(r=>{src.onended=r;src.start(t0);setTimeout(r,b.duration/rate*1000+1500)});K.who=null;K.track=null;return true}
+function speakBasic(l){const words=l.text.split(/\s+/).length,est=Math.max(1800,words*380);if(!sound||!tts)return wait(est);if(!voices.length)loadV();
+  return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;clearTimeout(w);res()}};
+    const u=new SpeechSynthesisUtterance(untag(spoken(l.text)));const v=voices.length?voiceFor(l.who):null;if(v)u.voice=v;u.lang='en-US';ENGINE='built-in';
+    u.pitch=l.who=='C'?.85:1.1;u.rate=(l.who=='C'?1:1.04)*(MOODSPEED[l.mood]||1);u.volume=GAIN[l.mood]?Math.min(1,GAIN[l.mood]):1;
+    u.onboundary=()=>{if(l.who=='C')CLYDE.pulse=1};u.onstart=()=>{K.basicWho=l.who};u.onend=()=>{K.basicWho=null;fin()};u.onerror=()=>{K.basicWho=null;fin()};
+    const w=setTimeout(()=>{speechSynthesis.cancel();fin()},words*650+5000);speechSynthesis.speak(u)})}
+async function speak(l){if((K.ready||CB.ok)&&sound){if(await speakNeural(l))return}await speakBasic(l)}
+
+/* ======================= THE SERVICE ======================= */
+const gapAfter=(l,n)=>!n?400:n.who==l.who?(l.mood=='whisper'||n.mood=='shout'?650:300)+Math.random()*150:n.text.length<30?90+Math.random()*90:200+Math.random()*200;
+async function show(){
+  let seg=nextSeg();if(seg[0])seg[0]._wait=25000;
+  for(;;){const next=nextSeg();
+    for(let i=0;i<seg.length;i++){const l=seg[i];
+      if(CB.ok){for(const x of seg)synthC(x);for(const x of next)synthC(x)}else{synthK(l);synthK(seg[i+1]||next[0])}
+      CLYDE.talk=l.who=='C';CLYDE.listening=l.who=='D';if(l.who=='C'){CLYDE.mood=l.mood;CLYDE.heldMood=['shout','heaven','laugh','cry'].includes(l.mood)?'build':l.mood}
+      if(l.gfx)showGfx(l.gfx);else hideGfx();
+      cut(moodShot(l));
+      if(l.sfx=='stab'||(l.mood=='shout'&&Math.random()<.35))stab();if(l.sfx=='organ')organ(pick(PROG).slice(0,2),3.2,.09);if(l.flash)flash();
+      $('who').innerHTML=esc(CH.NAMES[l.who].tag)+(l.who=='D'?'<small>PRAYER LINE</small>':'');$('cap').textContent=untag(l.text);$('lt').classList.remove('off');
+      await speak(l);CLYDE.talk=false;
+      if(l.sfx=='applause'||(l.mood=='shout'&&Math.random()<.4))applause(2.2+Math.random(),.2);
+      if(l.organ){ORGAN.on=true;$('lt').classList.add('off');organ(pick(PROG),11,.12);cut('choir');await wait(5500);cut('window');await wait(5800);ORGAN.on=false}
+      await wait(gapAfter(l,seg[i+1]));
+    }
+    $('lt').classList.add('off');CLYDE.listening=false;await wait(800);seg=next}
+}
+
+/* ======================= START ======================= */
+let started=false;
+function begin(){if(started)return;started=true;$('start').style.display='none';unlockAudio();
+  if(tts){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Live.');u.volume=.05;speechSynthesis.speak(u)}catch(e){}}
+  organ(PROG[0],5,.1);setTimeout(show,2600)}
+$('go').addEventListener('click',begin);
+$('mute').addEventListener('click',()=>{sound=!sound;$('mute').textContent=sound?'Sound on':'Sound off';if(!sound&&tts)speechSynthesis.cancel()});
+for(const w of['C','D']){const sel=$('v'+w),pit=$('p'+w);
+  sel.innerHTML=KOKORO_VOICES.map(v=>`<option value="${v}">${v.replace('_',' · ')}</option>`).join('');sel.value=VSET[w].voice;pit.value=VSET[w].pitch;
+  sel.addEventListener('change',()=>{VSET[w].voice=sel.value;saveV()});pit.addEventListener('input',()=>{VSET[w].pitch=+pit.value;saveV()});
+  $('t'+w).addEventListener('click',async()=>{unlockAudio();if(!K.ready&&!CB.ok){vs('Voices are still loading…');return}
+    await speakNeural({who:w,mood:'build',text:w=='C'?"I'm the Reverend Clyde Clawford, and I want to hear an amen!":"Live from the Crystal Shell Cathedral, it's the Church of Claude!"})})}
+if(OPTS.has('debug'))window.__coc={CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause};
+ticker();cut('wide');requestAnimationFrame(tick);loadKokoro();findCB();
+if(OPTS.has('autostart'))begin();
+})();
+</script>
+</body>
+</html>
