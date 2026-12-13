@@ -45,8 +45,10 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
 #card .body.it{font-style:italic}
 #card .foot{font:700 24px/1.2 "Barlow Condensed";letter-spacing:2px;text-align:center;color:#f6dc8e}
 #card .tabs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-#card .tab{background:linear-gradient(180deg,#d9d3c4,#a8a090);color:#2a2218;border-radius:120px 120px 14px 14px;padding:34px 18px 18px;font:700 22px/1.35 "Libre Baskerville",serif;box-shadow:inset 0 0 0 3px #7d7462}
-#card .tab ol{margin:0;padding-left:30px}
+#card .tab{background:linear-gradient(180deg,#d9d3c4,#a8a090);color:#2a2218;border-radius:104px 104px 14px 14px;padding:64px 20px 24px;font:700 21px/1.32 "Libre Baskerville",serif;box-shadow:inset 0 0 0 3px #7d7462}
+#card .tab ol{display:flex;flex-direction:column;justify-content:space-between;height:100%;margin:0;padding-left:36px}
+#card .tab li{text-wrap:balance}
+#card .tab li+li{margin-top:16px}
 #card .hymn{display:grid;grid-template-columns:150px 1fr;gap:12px 22px;align-items:center;background:#3b230f;border:4px solid #8b5a26;border-radius:10px;padding:20px 26px;font:800 40px/1 Cinzel,serif}
 #card .hymn b{font:800 54px/1 "Barlow Condensed";color:#fff;background:#111;border-radius:6px;text-align:center;padding:8px 0}
 #card .hymn span{font:700 32px/1.15 "Libre Baskerville";color:#f6dc8e}
