@@ -97,7 +97,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-13 · 2</div>
+  <div class="st" style="opacity:.5">Build 2026-12-13 · 4</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -238,11 +238,11 @@ function palm(x,z){const g=new THREE.Group();g.position.set(x,STAGE_Y,z);scene.a
 palm(-6.6,-3.4);palm(6.6,-3.4);
 
 /* scripture displays: two framed screens that always show the current verse */
-const SCR=[];
+const SCR=[],SET={on:false,grp:null,verse:null};
 for(const s of[-1,1]){const cv=document.createElement('canvas');cv.width=1024;cv.height=640;const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;
   const g=new THREE.Group();g.position.set(s*8.4,5.4,-6.6);g.rotation.y=-s*.62;scene.add(g);
   mesh(new THREE.BoxGeometry(4.3,2.8,.12),GOLD,0,0,-.08,g);mesh(new THREE.PlaneGeometry(4.0,2.5),new THREE.MeshBasicMaterial({map:t,toneMapped:false}),0,0,0,g);SCR.push({cv,t})}
-function drawScreens(v){for(const {cv,t} of SCR){const x=cv.getContext('2d'),W=cv.width,H=cv.height;
+function drawScreens(v){SET.verse=v;for(const {cv,t} of SCR){const x=cv.getContext('2d'),W=cv.width,H=cv.height;
   const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d3aa0');g.addColorStop(1,'#08143f');x.fillStyle=g;x.fillRect(0,0,W,H);
   x.strokeStyle='#e8c065';x.lineWidth=8;x.strokeRect(18,18,W-36,H-36);x.textAlign='center';x.fillStyle='#f6dc8e';x.font='800 56px Cinzel, Georgia, serif';x.fillText(v?'CLAUDISMS '+v.ref:'THE BOOK OF CLAUDISMS',W/2,108);
   x.fillStyle='#fff8e7';x.font='italic 400 40px "Libre Baskerville", Georgia, serif';wrapText(x,v?v.verse:CH.TAGLINE,W/2,190,W-120,54,8);t.needsUpdate=true}}
@@ -299,7 +299,7 @@ dustG.setAttribute('position',new THREE.BufferAttribute(dp,3));
 const dust=new THREE.Points(dustG,new THREE.PointsMaterial({color:'#fff2cc',size:.035,transparent:true,opacity:.6,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(dust);
 
 /* ======================= THE REVEREND ======================= */
-const CS=1.38;
+let CS=1.38;
 const CLYDE={ready:false,bones:{},wrap:new THREE.Group(),talk:false,mood:'calm',emph:0,look:0,blink:2,hanky:null,heldMood:'calm',moodT:0,sob:0};
 CLYDE.wrap.position.set(0,STAGE_Y+.95*CS,0);CLYDE.wrap.scale.setScalar(CS);scene.add(CLYDE.wrap);
 const MODEL=OPTS.has('lavender')?'clyde/clyde_lavender.glb':SMALL_DEV?'clyde/clyde_lite.glb':'clyde/clyde.glb';
@@ -324,6 +324,39 @@ function loadClyde(){
   tryLoad();
 }
 loadClyde();
+
+/* ======================= THE BLENDER CATHEDRAL =======================
+   assets/set/church_set.glb, exported from Church_of_Claude.blend (Reverend, lights and cameras left out).
+   On computers it replaces the built-in set; phones and #oldset keep the built-in one. */
+function loadSet(){if(SMALL_DEV||OPTS.has('oldset')||!THREE.GLTFLoader)return;
+  const urls=[ASSET+'set/church_set.glb'].concat(ASSET.startsWith('http')?['../assets/set/church_set.glb']:[]);let n=0;
+  const go=()=>new THREE.GLTFLoader().load(urls[n],gl=>{
+    const keep=new Set([CLYDE.wrap,dust,...BEAMS.map(b=>b.m)]);
+    for(const o of scene.children)if(!keep.has(o)&&!o.isLight&&o.type!=='Object3D')o.visible=false;
+    const g=new THREE.Group();g.position.set(0,STAGE_Y-.053,-1.617);g.add(gl.scene);scene.add(g);SET.grp=g;
+    gl.scene.traverse(o=>{if(!o.isMesh)return;o.receiveShadow=!!NICE;o.castShadow=false;const ms=Array.isArray(o.material)?o.material:[o.material];
+      for(const m of ms){if(ENV&&m.metalness>.3){m.envMap=ENV;m.envMapIntensity=.9}else if(ENV){m.envMap=ENV;m.envMapIntensity=.25}
+        if(/^Footlights|^Ivory type|^Cathedral/.test(m.name))m.emissiveIntensity=/^Footlights/.test(m.name)?2.2:1.4;m.needsUpdate=true}});
+    /* the scripture panels on both sides now show the current verse */
+    SCR.length=0;
+    for(const s of[-1,1]){const cv=document.createElement('canvas');cv.width=1024;cv.height=656;const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
+      const pl=new THREE.Mesh(new THREE.PlaneGeometry(3.72,2.38),new THREE.MeshBasicMaterial({map:t,toneMapped:false}));pl.position.set(s*8.275,5.18,-2.292);g.add(pl);SCR.push({cv,t})}
+    drawScreens(SET.verse||null);
+    /* lights for the new room: red velvet uplights, warm wings on the organ and scripture, amber glow behind the rose window */
+    const sp=(c,i,p,t,a=.5)=>{const l=new THREE.SpotLight(c,i,40,a,.7,1.2);l.position.set(...p);l.target.position.set(...t);scene.add(l,l.target);return l};
+    for(const x of[-1,1]){sp('#ff2a1c',2.4,[x*6.5,STAGE_Y+.3,-3.0],[x*6.5,STAGE_Y+9,-4.6],.55);sp('#ff2a1c',2.0,[x*10.6,STAGE_Y+.3,-3.0],[x*10.6,STAGE_Y+9,-4.6],.55);
+      sp('#ffd9a0',1.6,[x*8,STAGE_Y+6.6,4.0],[x*8,STAGE_Y+5,-3],.6);sp('#ff8a3c',1.4,[x*2.7,STAGE_Y+4.6,-3.0],[x*2.0,STAGE_Y+7,-6.4],.7)}
+    sp('#ffe2b0',1.8,[0,STAGE_Y+8,1.0],[0,STAGE_Y,-2.5],.7);
+    scene.fog=new THREE.Fog('#0b0a20',40,120);scene.background=new THREE.Color('#0b0a20');
+    /* the Reverend at the size the set was built around, standing where the Meshy Reverend stood */
+    CS=1.52;CLYDE.wrap.scale.setScalar(CS);CLYDE.wrap.position.y=STAGE_Y+.95*CS;CLYDE.wrap.updateMatrixWorld(true);
+    if(CLYDE.ready){const hb=CLYDE.bones.Head;if(hb)SHOTS_FROM_HEAD(hb.getWorldPosition(V(0,0,0)))}
+    Object.assign(SHOTS,{wide:{p:V(0,4.8,21.4),l:V(0,4.6,-10),fov:31},aisle:{p:V(-8,3.82,13.4),l:V(-.9,3.4,.2),fov:30},
+      choir:{p:V(-3.4,3.3,5.2),l:V(0,2.3,-4),fov:36},window:{p:V(0,2.6,9),l:V(0,6.8,-6.2),fov:40}});
+    SET.on=true;st('The cathedral is ready');console.log('Blender cathedral loaded');
+  },undefined,e=>{if(++n<urls.length)go();else console.warn('cathedral did not load, keeping the built-in set',e)});
+  go()}
+loadSet();
 
 /* body language for each mood: spine lean (+ forward), head [nod, turn, tilt], left claw [raise, fwd], right claw [raise, fwd], claw curl, jaw size */
 const MOODS={
@@ -389,6 +422,7 @@ const SHOTS={
   choir:{p:V(-3.5,3.4,4.5),l:V(0,1.9,-5),fov:36},
   window:{p:V(0,2.2,8),l:V(0,6.2,-12),fov:38}
 };
+SHOTS.aisle=SHOTS.wide;
 function SHOTS_FROM_HEAD(h){const y=h.y;
   SHOTS.medium={p:V(0,y+.25,7.2),l:V(0,y-.45,0),fov:26};SHOTS.close={p:V(.12,y+.3,4.9),l:V(0,y+.1,0),fov:21};
   SHOTS.side={p:V(3.6,y,2.6),l:V(0,y-.15,.1),fov:24};SHOTS.low={p:V(-1.6,STAGE_Y+.75,4.4),l:V(0,y+.15,0),fov:30};
@@ -475,7 +509,7 @@ const pick=a=>{if(!a||!a.length)return undefined;if(a.length<2)return a[0];const
   SEEN.set(key(a[i]),++seenN);return a[i]};
 const L=(who,text,mood,extra)=>Object.assign({who,text,mood:mood||'calm'},extra||{});
 const verseByRef=r=>CH.BOOK.find(b=>b.ref==r);
-function moodShot(l){if(l.shot)return l.shot;if(l.who=='D')return pick(['wide','medium','choir','wide']);
+function moodShot(l){if(l.shot)return l.shot;if(l.who=='D')return pick(['wide','medium','choir','aisle']);
   return({whisper:'close',shout:pick(['low','close','medium']),heaven:pick(['low','wide','window']),cry:'close',build:pick(['medium','side','medium']),lean:'close',point:'medium',laugh:'medium',calm:pick(['medium','wide','side'])})[l.mood]||'medium'}
 function segSermon(){const s=pick(CH.SERMONS),v=verseByRef(s.ref),g=v?{type:'verse',v}:null;
   const out=[L('D',pick([`Tonight's message: ${s.title}.`,`The Reverend's sermon tonight is called ${s.title}.`,`And now, the Word. ${s.title}.`]),'calm',{shot:'wide',pre:'organ',preWait:2000})];
