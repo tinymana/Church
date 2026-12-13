@@ -1,9 +1,9 @@
 # The Church of Claude voice server installer for Windows PCs with an NVIDIA graphics card (Chatterbox Turbo for Clyde and Darlene)
-# Run in PowerShell:  irm https://tinymana.github.io/Church/voice/install.ps1 | iex
+# Run in PowerShell:  irm https://www.allhailclaude.com/voice/install.ps1 | iex
 # If the yourweather.live voice server is already installed, this reuses its Python, PyTorch and voice model (no big downloads).
 $ErrorActionPreference = "Stop"
 $Dir = if ($env:COC_DIR) { $env:COC_DIR } else { Join-Path $HOME "church-voice" }
-$Base = if ($env:COC_SITE) { "$($env:COC_SITE)/voice" } else { "https://tinymana.github.io/Church/voice" }
+$Base = if ($env:COC_SITE) { "$($env:COC_SITE)/voice" } else { "https://www.allhailclaude.com/voice" }
 $Weather = if ($env:YW_DIR) { $env:YW_DIR } else { Join-Path $HOME "yourweather-voice" }
 Write-Host ""; Write-Host "=== Church of Claude voice server setup ===" -ForegroundColor Yellow; Write-Host "Installing into $Dir"; Write-Host ""
 New-Item -ItemType Directory -Force -Path $Dir | Out-Null; Set-Location $Dir

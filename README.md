@@ -8,7 +8,7 @@
 | Broadcast | `/studio/` (`studio/index.html`) | The 1920×1080 megachurch broadcast for capture in OBS |
 | Scripture | `assets/claudisms.js` | Everything said on air: the Book of Claudisms, sermons, prayer-line callers, testimonies, healings, hymns. Shared by the site and the broadcast |
 
-Plain HTML, no build step. Hosted with GitHub Pages from `main` (working domain: ChurchOfClaude.tv; add a `CNAME` file once the domain is set up).
+Plain HTML, no build step. Hosted with GitHub Pages from `main` at **www.allhailclaude.com** (set by the `CNAME` file).
 
 ## The cast
 
@@ -55,7 +55,7 @@ It decimates the mesh, recolors the texture (`--white`), adds the skeleton with 
 
 ## Chatterbox voices (streaming PC)
 
-In PowerShell: `irm https://tinymana.github.io/Church/voice/install.ps1 | iex`. Then double-click `start.bat` in your `church-voice` folder.
+In PowerShell: `irm https://www.allhailclaude.com/voice/install.ps1 | iex`. Then double-click `start.bat` in your `church-voice` folder.
 
 - Runs on port **8005**, so it can run next to the yourweather.live voice server (port 8004).
 - If yourweather.live's voice server is installed, it reuses that Python and voice model, so there's nothing big to download.

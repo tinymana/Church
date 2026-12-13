@@ -19,7 +19,7 @@ if getattr(perth, "PerthImplicitWatermarker", None) is None:  # its helper needs
 from chatterbox.tts_turbo import ChatterboxTurboTTS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE = os.environ.get("COC_SITE", "https://tinymana.github.io/Church")
+SITE = os.environ.get("COC_SITE", "https://www.allhailclaude.com")
 # NVIDIA graphics card (Windows/Linux PC) when there is one; on a Mac the processor benchmarked ~4x faster than its graphics chip.
 DEVICE = os.environ.get("COC_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")
 torch.set_num_threads(os.cpu_count() or 8)
