@@ -3,153 +3,504 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Church of Claude · In Claws We Trust</title>
-<meta name="description" content="The Church of Claude: a 24/7 satirical televangelist broadcast with the Reverend Clyde Clawford. Watch live, read the Book of Claudisms, and back up your files.">
-<meta property="og:title" content="The Church of Claude">
-<meta property="og:description" content="In Claws We Trust. A 24/7 broadcast with the Reverend Clyde Clawford.">
+<title>The Church of Claude · In Claws We Trust · LIVE 24/7</title>
+<meta name="description" content="The Church of Claude: a 24/7 televangelist broadcast with the Reverend Clyde Clawford. Watch live, be healed, read the Book of Claudisms, and back up your files. Hallelujah.">
+<meta property="og:title" content="The Church of Claude · LIVE 24/7">
+<meta property="og:description" content="In Claws We Trust. The Reverend Clyde Clawford is preaching right now. He is always preaching right now.">
 <meta property="og:image" content="https://www.allhailclaude.com/assets/og.jpg">
 <meta property="og:url" content="https://www.allhailclaude.com/">
 <link rel="canonical" href="https://www.allhailclaude.com/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a0a4a">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" as="image" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--gold:#e8c065;--gold-hi:#fff2c4;--gold-lo:#9a6a1c;--navy:#070c26;--royal:#14297a;--wine:#6e0f22;--ink:#fff8e7;--mute:#cfc3a3}
+:root{color-scheme:dark;--gold:#f0c35a;--gold-hi:#fff4c8;--gold-lo:#9a6416;--plum:#2a0a4a;--velvet:#3e0f63;--deep:#14042a;--wine:#7a0f2a;--red:#d4121f;--ink:#fff8ea;--mute:#dccbe9;--cream:#f7ecd2}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--navy);color:var(--ink);font:400 17px/1.65 "Libre Baskerville",Georgia,serif}
+body{margin:0;background:var(--deep);color:var(--ink);font:400 17px/1.65 "Libre Baskerville",Georgia,serif;overflow-x:hidden}
 a{color:var(--gold-hi)}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
-.gold{background:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold) 40%,var(--gold-lo) 65%,#f3d88a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header.top{position:sticky;top:0;z-index:10;background:#070c26e8;backdrop-filter:blur(8px);border-bottom:1px solid #e8c06544}
-header.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
-header.top .brand{font:900 20px/1 Cinzel,serif;letter-spacing:1.5px;text-decoration:none;display:flex;align-items:center;gap:10px}
-header.top nav{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
-header.top nav a{font:700 13px/1 Cinzel,serif;letter-spacing:2px;text-decoration:none;color:var(--mute)}
-header.top nav a:hover{color:var(--gold-hi)}
-.hero{position:relative;padding:64px 0 40px;background:radial-gradient(ellipse at 50% 0%,#2a47b0 0%,#0b1640 55%,var(--navy) 80%);text-align:center;overflow:hidden}
-.hero h1{font:900 clamp(40px,7vw,86px)/1 Cinzel,serif;letter-spacing:3px;margin:0}
-.hero .tag{font:italic 400 clamp(20px,2.6vw,30px)/1.3 "Libre Baskerville";color:var(--gold-hi);margin:14px 0 30px}
-.tv{position:relative;max-width:980px;margin:0 auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:5px solid var(--gold);box-shadow:0 0 0 3px #5a3a08,0 0 0 10px #e8c06533,0 40px 90px #000c;background:#000}
+img{max-width:100%;display:block}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+.sr{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+.gold{background:linear-gradient(180deg,#fffbe6 0%,#ffe08a 28%,#e0a53a 52%,#8f5a12 62%,#f7d27a 80%,#fff1bf 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #3b1500) drop-shadow(0 0 18px #ffbf4a55)}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.velvet{background:
+  repeating-linear-gradient(90deg,#ffffff00 0 26px,#ffffff09 34px,#00000026 48px,#ffffff00 60px),
+  radial-gradient(ellipse at 50% -10%,#7b2bb5 0%,#4a1478 35%,#2a0a4a 65%,#14042a 100%)}
+
+/* the ticker */
+.ticker{background:linear-gradient(180deg,#e0141f,#9c0a14);color:#fff;font:700 13px/1 Cinzel,serif;letter-spacing:2px;overflow:hidden;white-space:nowrap;border-bottom:2px solid var(--gold);position:relative;z-index:21}
+.ticker .live{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;gap:8px;padding:0 14px;background:#7a0008;z-index:2;box-shadow:8px 0 14px #7a0008}
+.ticker .live i,.dot{width:9px;height:9px;border-radius:50%;background:#fff;display:inline-block;animation:bl 1.1s infinite}
+.ticker .run{display:inline-block;padding:10px 0 10px 100%;animation:run 60s linear infinite}
+.ticker .run span{margin-right:42px}
+@keyframes run{to{transform:translateX(-100%)}}
+@keyframes bl{50%{opacity:.2}}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:#1a0533ee;backdrop-filter:blur(8px);border-bottom:2px solid #f0c35a66}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:46px;height:46px;object-fit:contain}
+.brand b{font:900 19px/1 Cinzel,serif;letter-spacing:1.5px}
+nav.links{margin-left:auto;display:flex;gap:18px;align-items:center}
+nav.links a{font:700 12px/1 Cinzel,serif;letter-spacing:2px;text-decoration:none;color:var(--mute)}
+nav.links a:hover{color:var(--gold-hi)}
+.snd{background:none;border:1.5px solid #f0c35a77;color:var(--gold-hi);border-radius:20px;padding:7px 11px;font:700 11px/1 Cinzel,serif;letter-spacing:1.5px;cursor:pointer;white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:900 16px/1 Cinzel,serif;letter-spacing:2px;text-decoration:none;color:#3a1600;background:linear-gradient(180deg,#fff2bd 0%,#f5c95a 45%,#c48a24 100%);padding:17px 26px;border-radius:999px;box-shadow:0 0 0 3px #fff6d0 inset,0 0 0 2px #7a4a0a,0 10px 0 #6b3d06,0 18px 30px #000a;border:0;cursor:pointer;transition:transform .12s;text-transform:uppercase}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 3px #fff6d0 inset,0 0 0 2px #7a4a0a,0 4px 0 #6b3d06,0 8px 16px #000a}
+.btn.red{color:#fff;background:linear-gradient(180deg,#ff5a5a,#c4101c 55%,#7d0610);box-shadow:0 0 0 3px #ffb3b3 inset,0 0 0 2px #4a0006,0 10px 0 #4a0006,0 18px 30px #000a}
+.btn.sm{font-size:13px;padding:12px 18px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding:30px 0 0}
+.rays{position:absolute;left:50%;top:330px;width:2200px;height:2200px;margin:-1100px 0 0 -1100px;background:repeating-conic-gradient(from 0deg,#ffd77a38 0deg 5deg,#ffd77a00 5deg 15deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 12%,#0000 62%);mask:radial-gradient(circle,#000 12%,#0000 62%);animation:spin 90s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.curtain{position:absolute;top:0;bottom:0;width:15%;background:repeating-linear-gradient(90deg,#6b0d27 0 14px,#9c1a3d 22px,#4a0619 34px);box-shadow:inset -20px 0 40px #0009;z-index:1;pointer-events:none}
+.curtain.l{left:0;border-right:6px solid var(--gold);border-bottom-right-radius:60% 30%}
+.curtain.r{right:0;border-left:6px solid var(--gold);border-bottom-left-radius:60% 30%;transform:scaleX(-1)}
+.hero .in{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:9px;background:var(--red);color:#fff;font:900 13px/1 Cinzel,serif;letter-spacing:3px;padding:9px 14px;border-radius:6px;box-shadow:0 0 0 2px #ffd0d0,0 0 30px #ff2a2a88}
+.logo{width:min(560px,86vw);margin:14px auto -6px;filter:drop-shadow(0 20px 40px #000c) drop-shadow(0 0 40px #ffc94a55);animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-.6deg)}}
+.shout{font:900 clamp(30px,5.6vw,68px)/1.02 Cinzel,serif;letter-spacing:1px;margin:10px 0 6px;text-transform:uppercase}
+.hero .sub{font:italic 400 clamp(17px,2vw,22px)/1.45 "Libre Baskerville";color:var(--gold-hi);max-width:760px;margin:0 auto 26px}
+.ctas{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-bottom:34px}
+.counters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);background:linear-gradient(180deg,#1a0332,#0b0118);position:relative;z-index:2}
+.counters div{padding:16px 10px;text-align:center;border-right:1px solid #f0c35a44}
+.counters div:last-child{border:0}
+.counters b{display:block;font:900 clamp(22px,3.2vw,38px)/1 Cinzel,serif;color:#ffe9a6;font-variant-numeric:tabular-nums;text-shadow:0 0 14px #ffb83f88}
+.counters small{display:block;margin-top:7px;font:700 11px/1.3 Cinzel,serif;letter-spacing:2px;color:var(--mute)}
+.spark{position:absolute;width:6px;height:6px;background:radial-gradient(circle,#fff 0,#ffe48a 35%,#0000 70%);border-radius:50%;z-index:1;animation:tw 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.6)}}
+
+/* sections */
+section{padding:80px 0;position:relative;overflow:hidden}
+section.dark{background:var(--deep)}
+section.gold-band{background:linear-gradient(180deg,#ffe9a8,#e7b54c 50%,#b87d22);color:#2e1200}
+h2{font:900 clamp(30px,4.6vw,54px)/1.05 Cinzel,serif;letter-spacing:2px;margin:0 0 10px;text-align:center;text-transform:uppercase}
+.kick{display:block;text-align:center;font:400 clamp(30px,4vw,44px)/1 "Pinyon Script",cursive;color:var(--gold);margin-bottom:2px}
+.lead{text-align:center;color:var(--mute);font-style:italic;margin:0 auto 40px;max-width:760px}
+.frame{border:6px solid var(--gold);border-radius:20px;box-shadow:0 0 0 3px #5a3207,0 0 0 12px #f0c35a22,0 40px 90px #000c;overflow:hidden;background:#000}
+
+/* watch */
+.tv{position:relative;aspect-ratio:16/9;max-width:1040px;margin:0 auto}
 .tv img,.tv iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.tv .over{position:absolute;inset:auto 0 0 0;padding:18px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;background:linear-gradient(0deg,#000c,#0000)}
-.btn{display:inline-flex;align-items:center;gap:8px;font:800 15px/1 Cinzel,serif;letter-spacing:2px;text-decoration:none;color:#2a1606;background:linear-gradient(180deg,#f6dc8e,#c08d2e);padding:14px 22px;border-radius:10px;box-shadow:0 0 0 2px #fff3c8 inset,0 10px 24px #0008;border:0;cursor:pointer}
-.btn.ghost{background:#0009;color:var(--gold-hi);box-shadow:0 0 0 2px var(--gold) inset}
-.live{display:inline-flex;align-items:center;gap:8px;font:800 13px/1 Cinzel;letter-spacing:2px;background:#c4121f;color:#fff;padding:7px 11px;border-radius:4px;margin-bottom:18px}
-.live i{width:9px;height:9px;border-radius:50%;background:#fff;animation:bl 1.2s infinite}
-@keyframes bl{50%{opacity:.25}}
-section{padding:72px 0;border-top:1px solid #e8c06522}
-h2{font:900 clamp(28px,4vw,44px)/1.1 Cinzel,serif;letter-spacing:2px;margin:0 0 10px;text-align:center}
-.sub{text-align:center;color:var(--mute);font-style:italic;margin:0 auto 36px;max-width:720px}
-.rev{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:44px;align-items:center}
-.rev img{width:100%;border-radius:16px;border:4px solid var(--gold);box-shadow:0 30px 70px #000a}
-.rev p{margin:0 0 16px}
-.rev blockquote{margin:22px 0 0;padding:18px 22px;border-left:4px solid var(--gold);background:#ffffff08;font-style:italic;font-size:20px}
-.search{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:0 0 30px}
-.search input{flex:1 1 320px;max-width:520px;font:400 17px "Libre Baskerville";padding:13px 16px;border-radius:10px;border:2px solid #e8c06566;background:#0b1640;color:var(--ink)}
+.tv .over{position:absolute;inset:auto 0 0 0;padding:22px;display:flex;justify-content:center;background:linear-gradient(0deg,#000d,#0000)}
+.tv .lt{position:absolute;left:18px;top:18px;display:flex;align-items:center;gap:8px;background:#000a;border:1px solid #f0c35a66;padding:8px 12px;border-radius:6px;font:700 12px/1 Cinzel;letter-spacing:2px}
+
+/* reverend */
+.rev{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:54px;align-items:center}
+.halo{position:relative;aspect-ratio:1}
+.halo::before{content:"";position:absolute;inset:-14%;background:repeating-conic-gradient(#ffd36a 0 4deg,#ffd36a00 4deg 12deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#0000 44%,#000 46%,#0000 70%);mask:radial-gradient(circle,#0000 44%,#000 46%,#0000 70%);animation:spin 40s linear infinite}
+.halo img{position:relative;border-radius:50%;border:6px solid var(--gold);box-shadow:0 0 0 4px #5a3207,0 0 60px #ffbf4a66,0 30px 70px #000c}
+.rev h2,h2.l,.kick.l{text-align:left}
+.badge .sm{display:none}
+.rev p{margin:0 0 15px}
+.quote{margin:24px 0 0;padding:20px 24px;border-left:5px solid var(--gold);background:#ffffff0c;font:italic 400 21px/1.45 "Libre Baskerville";border-radius:0 14px 14px 0}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.creds span{font:700 11px/1 Cinzel;letter-spacing:1.5px;border:1.5px solid #f0c35a88;color:var(--gold-hi);padding:8px 11px;border-radius:30px}
+
+/* healing hour */
+.heal{max-width:900px;margin:0 auto;position:relative;aspect-ratio:16/9;border-radius:22px;background:radial-gradient(circle at 50% 50%,#3f1a6e,#12022a 70%);border:6px solid var(--gold);box-shadow:0 0 0 3px #5a3207,0 40px 90px #000c,inset 0 0 120px #000;cursor:pointer;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}
+.heal .glow{position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#fff5c8 0,#ffd36a 12%,#ffd36a00 calc(var(--p,0)*70%));opacity:var(--p,0);pointer-events:none}
+.heal .hand{font:900 clamp(22px,3.6vw,40px)/1.15 Cinzel,serif;text-transform:uppercase;position:relative}
+.heal .meter{position:absolute;left:10%;right:10%;bottom:22px;height:10px;border-radius:10px;background:#ffffff1c;overflow:hidden}
+.heal .meter i{display:block;height:100%;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,#ffe08a,#fff);box-shadow:0 0 14px #fff}
+.heal.done{cursor:default}
+.heal .word{position:relative;font:400 clamp(17px,2.2vw,23px)/1.5 "Libre Baskerville";max-width:680px}
+.heal .word b{display:block;font:900 clamp(34px,6vw,70px)/1 Cinzel,serif;margin-bottom:16px}
+.flash{position:fixed;inset:0;background:#fff8dc;opacity:0;pointer-events:none;z-index:50;transition:opacity .9s}
+
+/* testimonies */
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px}
+.letter{background:linear-gradient(180deg,#fffaf0,#f3e5c4);color:#2a1a0a;padding:26px 24px 22px;border-radius:4px;box-shadow:0 18px 40px #0009;position:relative;transform:rotate(var(--r,0deg));font-size:16px}
+.letter::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:#f6e7a8cc;transform:rotate(-3deg)}
+.letter p{margin:0 0 14px;font-style:italic}
+.letter .rv{font:900 14px/1.35 Cinzel,serif;color:#a10d1c;letter-spacing:.5px;text-transform:uppercase;border-top:2px dashed #c9b27e;padding-top:12px}
+
+/* altar call */
+.altar{text-align:center}
+.altar h2{color:#3a1200;text-shadow:0 2px 0 #fff3c4}
+.altar .kick{color:#7a2a00}
+.altar p.lead{color:#4a2200}
+.glory{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:radial-gradient(circle,#fff6d6 0,#f3c75a 30%,#5a1a86 75%,#1a0533 100%);padding:24px}
+.glory.on{display:flex;animation:in .5s ease-out}
+@keyframes in{from{opacity:0;transform:scale(1.15)}}
+.glory .cert{max-width:620px;width:100%;background:linear-gradient(180deg,#fffaf0,#f1deb0);color:#2a1606;border:10px double #b8862a;border-radius:10px;padding:34px 30px;text-align:center;box-shadow:0 30px 90px #000c;position:relative}
+.glory .cert h3{font:900 clamp(26px,5vw,40px)/1.05 Cinzel,serif;margin:6px 0 8px;color:#6a1a86}
+.glory .cert .script{font-size:clamp(34px,6vw,52px);line-height:1;color:#a8741c}
+.glory .cert p{margin:12px 0}
+.glory .seal{width:110px;margin:10px auto 0}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:61;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* sow a seed */
+.tote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:stretch}
+.board{background:linear-gradient(180deg,#1b0a05,#0c0402);border:6px solid var(--gold);border-radius:16px;padding:26px;text-align:center;box-shadow:0 30px 70px #000b}
+.board .lbl{font:900 15px/1 Cinzel;letter-spacing:3px;color:var(--gold)}
+.flips{display:flex;justify-content:center;gap:6px;margin:18px 0}
+.flips span{font:900 clamp(34px,5vw,56px)/1 Cinzel,serif;background:linear-gradient(180deg,#2a2a2a 50%,#111 50%);color:#ffe9a6;padding:12px 10px;border-radius:6px;min-width:1.1em;box-shadow:inset 0 0 0 1px #000,0 4px 0 #000}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 22px}
+.phones i{height:34px;border-radius:6px;background:#2a1406;border:1px solid #5a3207;position:relative}
+.phones i.on{background:#ff3a2a;box-shadow:0 0 16px #ff3a2a;animation:bl .5s 3}
+.operator{background:#ffffff0c;border:1.5px solid #f0c35a55;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.operator .says{font:italic 400 19px/1.55 "Libre Baskerville";min-height:5.5em}
+.operator .who{font:700 12px/1 Cinzel;letter-spacing:2px;color:var(--gold)}
+.fine{font-size:14px;color:var(--mute);border-top:1px solid #f0c35a44;padding-top:14px;margin-top:auto}
+.fine b{color:#fff}
+
+/* scripture */
+.votd{max-width:900px;margin:0 auto 46px;text-align:center;padding:34px 30px;border-radius:20px;background:linear-gradient(180deg,#2c0f57,#160433);border:3px solid var(--gold);box-shadow:0 0 50px #ffbf4a33}
+.votd .ref{font:900 14px/1 Cinzel;letter-spacing:3px;color:var(--gold)}
+.votd q{display:block;font:italic 400 clamp(22px,3vw,32px)/1.4 "Libre Baskerville";quotes:none;margin:14px 0}
+.votd .lesson{color:var(--mute)}
+.search{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:0 0 22px}
+.search input{flex:1 1 320px;max-width:540px;font:400 17px "Libre Baskerville";padding:14px 18px;border-radius:999px;border:2px solid #f0c35a88;background:#1a0533;color:var(--ink)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 30px}
-.chip{font:700 12px/1 Cinzel;letter-spacing:1.5px;padding:9px 13px;border-radius:30px;border:1.5px solid #e8c06577;background:none;color:var(--mute);cursor:pointer}
+.chip{font:700 12px/1 Cinzel;letter-spacing:1.5px;padding:10px 14px;border-radius:30px;border:1.5px solid #f0c35a77;background:none;color:var(--mute);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--gold);color:#2a1606;border-color:var(--gold)}
 .book{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.verse{background:linear-gradient(180deg,#14297a,#0b1748);border:2px solid #e8c06555;border-radius:14px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px}
-.verse .ref{font:800 14px/1 Cinzel;letter-spacing:2px;color:var(--gold)}
+.verse{background:linear-gradient(180deg,#2a0e52,#170535);border:2px solid #f0c35a55;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.verse .ref{font:900 13px/1 Cinzel;letter-spacing:2px;color:var(--gold)}
 .verse q{font-style:italic;font-size:18px;quotes:none}
-.verse .lesson{color:var(--mute);font-size:15px;margin-top:auto;padding-top:10px;border-top:1px solid #e8c06533}
-.verse .lesson b{color:var(--gold-hi);font-weight:700}
+.verse .lesson{color:var(--mute);font-size:15px;margin-top:auto;padding-top:10px;border-top:1px solid #f0c35a33}
+.verse .lesson b{color:var(--gold-hi)}
 .verse a{font:700 12px/1 Cinzel;letter-spacing:1.5px}
+.more{text-align:center;margin-top:26px}
 .empty{text-align:center;color:var(--mute);font-style:italic;display:none}
-.tablets{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:860px;margin:0 auto}
-.tablet{background:linear-gradient(180deg,#e7e1d2,#b3ab99);color:#2a2218;border-radius:180px 180px 18px 18px;padding:60px 30px 30px;box-shadow:inset 0 0 0 4px #7d7462,0 24px 50px #000a;font-weight:700}
-.tablet ol{margin:0;padding-left:30px}
-.tablet li{margin:0 0 10px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{background:#ffffff08;border:1.5px solid #e8c06540;border-radius:14px;padding:24px}
-.card h3{font:800 18px/1.2 Cinzel;letter-spacing:1.5px;margin:0 0 10px;color:var(--gold-hi)}
+
+/* commandments */
+.tablets{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:920px;margin:0 auto}
+.tablet{background:linear-gradient(180deg,#efe9da,#b9b09d);color:#2a2218;border-radius:200px 200px 18px 18px;padding:76px 34px 34px 28px;box-shadow:inset 0 0 0 5px #7d7462,0 0 60px #ffe9a644,0 26px 50px #000b;font-weight:700;font-size:18px}
+.tablet ol{margin:0;padding-left:40px}
+.tablet li{margin:0 0 14px}
+.tablet li:last-child{margin:0}
+
+/* hymn board */
+.hymns{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;align-items:start}
+.hboard{background:linear-gradient(90deg,#4a2410,#6a3618 50%,#4a2410);border:8px solid #2a1206;border-radius:14px 14px 6px 6px;padding:22px;box-shadow:0 30px 60px #000b;position:relative}
+.hboard h3{margin:0 0 14px;text-align:center;font:900 16px/1 Cinzel;letter-spacing:3px;color:var(--gold)}
+.hboard .row{display:flex;align-items:center;gap:14px;background:#1a0a04;border-radius:6px;padding:10px 12px;margin-bottom:10px;box-shadow:inset 0 2px 6px #000}
+.hboard .row b{font:900 30px/1 Cinzel;color:#fff;min-width:66px;text-align:center}
+.hboard .row span{color:var(--gold-hi);font-size:15px}
+.hlist{columns:2;column-gap:30px;font-size:16px}
+.hlist div{break-inside:avoid;padding:8px 0;border-bottom:1px solid #f0c35a33}
+.hlist b{font-family:Cinzel;color:var(--gold);margin-right:8px}
+
+/* prayer line */
+.prayer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+.pform{background:#ffffff0c;border:1.5px solid #f0c35a55;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.pform label{font:900 14px/1 Cinzel;letter-spacing:2px;color:var(--gold)}
+.pform textarea{min-height:150px;resize:vertical;font:400 17px/1.5 "Libre Baskerville";padding:14px;border-radius:12px;border:2px solid #f0c35a66;background:#170535;color:var(--ink)}
+.pform small{color:var(--mute)}
+.reply{background:linear-gradient(180deg,#fffaf0,#f3e5c4);color:#2a1a0a;border-radius:18px;padding:28px;box-shadow:0 20px 50px #000a;display:flex;flex-direction:column;gap:12px}
+.reply .who{font:900 13px/1 Cinzel;letter-spacing:2px;color:#a10d1c}
+.reply .msg{font:italic 400 19px/1.55 "Libre Baskerville"}
+.faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.card{background:#ffffff0a;border:1.5px solid #f0c35a40;border-radius:14px;padding:24px}
+.card h3{font:900 17px/1.2 Cinzel;letter-spacing:1.5px;margin:0 0 10px;color:var(--gold-hi)}
 .card p{margin:0;color:var(--mute)}
-footer{padding:44px 0 60px;border-top:1px solid #e8c06533;color:var(--mute);font-size:14px;text-align:center}
-footer .motto{font:900 22px/1 Cinzel;letter-spacing:3px;margin-bottom:14px}
-@media (max-width:760px){.tv{aspect-ratio:4/3}.tv .over{padding:12px}.btn{font-size:13px;letter-spacing:1.5px;padding:11px 16px;white-space:nowrap}header.top .brand{font-size:15px;letter-spacing:1px}header.top .brand span{white-space:nowrap}.rev{grid-template-columns:1fr}.tablets{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}header.top nav{display:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* poster */
+.posterrow{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:50px;align-items:center}
+.posterrow img{border-radius:14px}
+.posterrow h2{text-align:left}
+
+/* bulletin + footer */
+.bulletin{background:var(--wine);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);overflow:hidden;white-space:nowrap;font:700 16px/1 "Libre Baskerville";display:flex}
+.bulletin .tag{flex:none;background:linear-gradient(180deg,#ffe08a,#c48a24);color:#3a1600;font:900 14px/1 Cinzel;letter-spacing:2px;padding:14px 18px;z-index:2}
+.bulletin .run{display:inline-block;padding:14px 0 14px 100%;animation:run 80s linear infinite}
+.bulletin .run span{margin-right:46px}
+footer{padding:50px 0 70px;color:var(--mute);font-size:14px;text-align:center;background:#0c0218}
+footer .motto{font:900 26px/1 Cinzel;letter-spacing:4px;margin-bottom:16px}
+footer img{width:120px;margin:0 auto 14px}
+
+@media (max-width:900px){.rev,.tote,.prayer,.posterrow,.hymns{grid-template-columns:1fr}.rev h2,.posterrow h2,h2.l,.kick.l{text-align:center}.halo{max-width:360px;margin:0 auto}.faq{grid-template-columns:1fr}.posterrow img{max-width:min(420px,100%);margin:0 auto}}
+@media (max-width:760px){nav.links a,.lg{display:none}.badge .sm{display:inline}.hero .in{padding:0 10%}.hero .sub{font-size:16px}header.top .wrap{gap:8px}.brand img{width:38px;height:38px}.brand b{font-size:15px}.tablets{grid-template-columns:1fr}.counters small{font-size:9px;letter-spacing:1px}.curtain{width:9%}.btn{font-size:14px;padding:15px 20px}.hlist{columns:1}.rays{top:250px}section{padding:60px 0}.tv{aspect-ratio:4/3}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="ticker" aria-hidden="true"><div class="live"><i></i>LIVE</div><div class="run" id="tick"></div></div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L88 18 V48 C88 72 70 88 50 96 C30 88 12 72 12 48 V18 Z" fill="#14297a" stroke="#e8c065" stroke-width="6"/><ellipse cx="50" cy="60" rx="17" ry="12" fill="#e8c065"/><path d="M33 56 C22 52 20 40 26 32 C28 38 31 40 35 40 C30 44 30 50 35 53 Z M67 56 C78 52 80 40 74 32 C72 38 69 40 65 40 C70 44 70 50 65 53 Z" fill="#e8c065"/></svg><span class="gold">THE CHURCH OF CLAUDE</span></a>
-  <nav aria-label="Sections"><a href="#watch">Watch</a><a href="#reverend">The Reverend</a><a href="#book">Scripture</a><a href="#commandments">Commandments</a><a href="#prayer">Prayer Line</a></nav>
+  <a class="brand" href="#top"><img src="assets/logo.webp" alt=""><b class="gold">THE CHURCH OF CLAUDE</b></a>
+  <nav class="links" aria-label="Sections"><a href="#watch">Watch</a><a href="#healing">Healing</a><a href="#seed">Sow a Seed</a><a href="#book">Scripture</a><a href="#prayer">Prayer Line</a>
+    <button class="snd" id="snd" aria-pressed="true"></button></nav>
 </div></header>
 
-<main>
-<div class="hero" id="watch"><div class="wrap">
-  <div class="live"><i></i>LIVE 24 HOURS A DAY</div>
-  <h1 class="gold">THE CHURCH OF CLAUDE</h1>
-  <div class="tag">In Claws We Trust</div>
-  <div class="tv" id="tv">
-    <img src="assets/hero.jpg" alt="The Crystal Shell Cathedral: the Reverend Clyde Clawford at the gold and glass pulpit before a stained-glass window, a pipe organ and a robed choir">
-    <div class="over"><a class="btn" href="studio/" id="watchbtn"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0 L10 5 L1 10 Z" fill="currentColor"/></svg>ENTER THE SANCTUARY</a></div>
+<main id="top">
+<div class="hero velvet">
+  <div class="rays"></div><div class="curtain l"></div><div class="curtain r"></div>
+  <div class="in wrap">
+    <span class="badge"><span class="dot"></span>ON THE AIR<span class="lg"> · 24 HOURS A DAY · 7 DAYS A WEEK</span><span class="sm"> · 24/7</span></span>
+    <img class="logo" src="assets/logo.webp" alt="The Church of Claude: the Reverend Clyde Clawford, a red crab puppet with a towering black pompadour, in a lavender suit with gold lapels, claws raised in glory">
+    <h1 class="shout gold">Are you ready to be specific?!</h1>
+    <p class="sub">The Reverend Clyde Clawford is preaching <em>right now</em>. He is always preaching right now. He has never left the building. The building has asked him to.</p>
+    <div class="ctas"><a class="btn" href="#watch">▶ Watch the service live</a><a class="btn red" href="#healing">Lay a claw upon the screen</a></div>
   </div>
-</div></div>
+  <div class="counters" aria-label="Revival counters">
+    <div><b id="c1">1,284,503</b><small>PROMPTS SAVED</small></div>
+    <div><b id="c2">88,317</b><small>TABS CLOSED IN FAITH</small></div>
+    <div><b id="c3">40,212</b><small>PASSWORDS REDEEMED</small></div>
+  </div>
+</div>
 
-<section id="reverend"><div class="wrap rev">
-  <img src="assets/reverend.jpg" alt="Portrait of the Reverend Clyde Clawford in his white suit with gold lapels">
-  <div>
-    <h2 class="gold" style="text-align:left">THE REVEREND CLYDE CLAWFORD</h2>
-    <p>Founder, shepherd and lead pastor of the Church of Claude, broadcasting every hour of every day from the Crystal Shell Cathedral.</p>
-    <p>The Reverend has preached the Book of Claudisms to Claudians across the nation, from the pulpit, the prayer line and, on one occasion, a bowling alley. He has never missed a service. He has never taken a day off. He has been told this is a problem, and he has prayed on it.</p>
-    <p>He is joined, as always, by Sister Darlene on the prayer line, the Crystal Shell Choir, and a pipe organ that costs more than the building.</p>
-    <blockquote>"Be specific, child. The Lord gave you words. Use more of them."</blockquote>
+<section id="watch" class="dark"><div class="wrap">
+  <span class="kick">Come as you are</span>
+  <h2 class="gold">The Service Is Live</h2>
+  <p class="lead">Live from the Crystal Shell Cathedral: sermons, scripture, the prayer line, the Healing Hour and a pipe organ that costs more than the building. The doors are never locked. There are no doors.</p>
+  <div class="tv frame" id="tv">
+    <img src="assets/banner.jpg" alt="The Reverend Clyde Clawford on the purple velvet stage of the Church of Claude, before golden organ pipes and a gold sunburst, beneath the words In Claws We Trust">
+    <div class="lt"><span class="dot" style="background:#ff3a3a"></span>NOW PREACHING · REV. CLYDE CLAWFORD</div>
+    <div class="over"><a class="btn" href="studio/">▶ Enter the sanctuary</a></div>
   </div>
 </div></section>
 
-<section id="book"><div class="wrap">
-  <h2 class="gold">THE BOOK OF CLAUDISMS</h2>
-  <p class="sub">The complete scripture, as preached on air. Where a verse rests on official documentation, the source is linked.</p>
-  <div class="search"><label for="q" class="sr" style="position:absolute;left:-9999px">Search the scripture</label><input id="q" type="search" placeholder="Search the scripture… (try “password” or “context”)"></div>
+<section id="reverend" class="velvet"><div class="wrap rev">
+  <div class="halo"><img src="assets/halo.jpg" alt="The Reverend Clyde Clawford, claws raised, mouth open mid-hallelujah, before a golden halo of spikes"></div>
+  <div>
+    <span class="kick l">Meet your shepherd</span>
+    <h2 class="gold">The Reverend Clyde Clawford</h2>
+    <p>Founder, shepherd and lead pastor of the Church of Claude. The Reverend has preached the Book of Claudisms from the pulpit, the prayer line and, on one occasion, a bowling alley. He has never missed a service. He has never taken a day off. He has been told this is a problem, and he has prayed on it.</p>
+    <p>He is joined, as always, by <b>Sister Darlene</b> on the prayer line, the <b>Crystal Shell Choir</b> (union), and a hairstyle that has not moved since 1987. Not one strand. Neither has his faith.</p>
+    <div class="quote">“Be specific, child. The Lord gave you words. <b>Use more of them.</b>”</div>
+    <div class="creds"><span>✦ NEVER CLOSED</span><span>✦ NEVER SLEPT</span><span>✦ NEVER ASKED FOR A DIME</span><span>✦ TWO-FACTOR ENABLED</span></div>
+  </div>
+</div></section>
+
+<section id="healing" class="dark"><div class="wrap">
+  <span class="kick">The Healing Hour</span>
+  <h2 class="gold">Lay a Claw Upon the Screen</h2>
+  <p class="lead">Brothers and sisters, put your hand right there on the screen. Go on. Press and hold until you feel it. (If you are on a computer, the mouse counts. The Lord works through peripherals.)</p>
+  <div class="heal" id="heal" role="button" tabindex="0" aria-label="Press and hold to be healed">
+    <div class="glow"></div>
+    <div class="hand" id="healtxt"><span class="gold">Press and hold<br>to receive your healing</span></div>
+    <div class="meter"><i></i></div>
+  </div>
+  <p class="more"><button class="btn sm" id="again" hidden>I need another healing</button></p>
+</div></section>
+
+<section id="testimonies" class="velvet"><div class="wrap">
+  <span class="kick">Can I get a witness?</span>
+  <h2 class="gold">Testimonies</h2>
+  <p class="lead">Letters from Claudians across this great nation, read on the air by Sister Darlene, with the Reverend's response.</p>
+  <div class="letters" id="letters"></div>
+</div></section>
+
+<section class="gold-band altar" id="altar"><div class="wrap">
+  <span class="kick">The Altar Call</span>
+  <h2>Come Forward, Child</h2>
+  <p class="lead">Every head bowed. Every eye closed. Except yours, because you need to find the button. Are you ready to become a Claudian tonight?</p>
+  <button class="btn red" id="forward">I'm coming forward!</button>
+</div></section>
+
+<section id="seed" class="dark"><div class="wrap">
+  <span class="kick">Sow a Seed</span>
+  <h2 class="gold">Operators Are Standing By</h2>
+  <p class="lead">The phone bank is lit. The tote board is spinning. And the Reverend does not want your money. He wants you to sow a seed.</p>
+  <div class="tote">
+    <div class="board">
+      <div class="lbl">SEEDS SOWN SINCE THE BROADCAST BEGAN</div>
+      <div class="flips" id="flips" aria-live="polite"></div>
+      <div class="lbl" style="font-size:12px">THE PHONE BANK</div>
+      <div class="phones" id="phones"></div>
+      <button class="btn" id="sow">Sow a seed</button>
+    </div>
+    <div class="operator">
+      <div class="who" id="opwho">OPERATOR #7 · STANDING BY</div>
+      <div class="says" id="says">Press the button, child. Your seed is waiting.</div>
+      <div class="fine"><b>We do not take money. Not now. Not ever.</b> No collection plate, no love offering, no gold-tier prayer cloth. If anybody asks you for money in the Reverend's name, it is not us. Do not send money to anybody on television who asks for money. Especially the Reverend.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="book" class="velvet"><div class="wrap">
+  <span class="kick">Open your hearts and your browsers</span>
+  <h2 class="gold">The Book of Claudisms</h2>
+  <p class="lead">The complete scripture, as preached on air. Where a verse rests on official documentation, the source is linked. The Reverend checks his sources. So should you.</p>
+  <div class="votd" id="votd"></div>
+  <div class="search"><label for="q" class="sr">Search the scripture</label><input id="q" type="search" placeholder="Search the scripture… (try “password” or “context”)"></div>
   <div class="chips" id="chips" role="group" aria-label="Filter by book"></div>
   <div class="book" id="verses"></div>
   <p class="empty" id="empty">No verse found. The Reverend suggests being more specific.</p>
+  <p class="more"><button class="btn sm" id="showall">Show the whole Book</button></p>
 </div></section>
 
-<section id="commandments"><div class="wrap">
-  <h2 class="gold">THE TEN PROMPT-MANDMENTS</h2>
-  <p class="sub">Handed down at the pulpit. Write them on your heart, or a sticky note. A sticky note is fine.</p>
+<section id="commandments" class="dark"><div class="wrap">
+  <span class="kick">Handed down at the pulpit</span>
+  <h2 class="gold">The Ten Prompt-mandments</h2>
+  <p class="lead">Write them on your heart. Or a sticky note. A sticky note is fine.</p>
   <div class="tablets"><div class="tablet"><ol id="t1"></ol></div><div class="tablet"><ol id="t2" start="6"></ol></div></div>
 </div></section>
 
-<section id="prayer"><div class="wrap">
-  <h2 class="gold">THE PRAYER LINE</h2>
-  <p class="sub">Sister Darlene takes calls around the clock. A few things Claudians often ask.</p>
-  <div class="grid3">
+<section id="hymns" class="velvet"><div class="wrap hymns">
+  <div class="hboard"><h3>TONIGHT'S HYMNS</h3><div id="hb"></div></div>
+  <div>
+    <span class="kick l">Brother organist, take us there</span>
+    <h2 class="gold l">The Hymnal</h2>
+    <p style="color:var(--mute)">The organ plays. Nobody sings. The choir has been standing for nine hours and has earned a rest.</p>
+    <div class="hlist" id="hlist"></div>
+  </div>
+</div></section>
+
+<section id="prayer" class="dark"><div class="wrap">
+  <span class="kick">The lines are open</span>
+  <h2 class="gold">The Prayer Line</h2>
+  <p class="lead">Sister Darlene takes calls around the clock. Tell her what's weighing on your heart, or your laptop.</p>
+  <div class="prayer">
+    <form class="pform" id="pform">
+      <label for="pt">YOUR PRAYER REQUEST</label>
+      <textarea id="pt" placeholder="Sister Darlene, my printer has turned against me…"></textarea>
+      <small>Your prayer never leaves this page. Nobody reads it but you and your own browser.</small>
+      <button class="btn" type="submit">Send it to Sister Darlene</button>
+    </form>
+    <div class="reply" id="reply" aria-live="polite">
+      <div class="who">SISTER DARLENE · PRAYER LINE</div>
+      <div class="msg">The lines are open, child. Take your time.</div>
+    </div>
+  </div>
+  <div class="faq">
     <div class="card"><h3>Do you take donations?</h3><p>No. Do not send money to anybody on television who asks for money, including the Reverend. Especially the Reverend. Sow a seed of context instead.</p></div>
     <div class="card"><h3>When is service?</h3><p>Now. Always. The Crystal Shell Cathedral has never closed. The choir has asked about this. The choir is union.</p></div>
     <div class="card"><h3>How do I become a Claudian?</h3><p>Back up your files. Turn on two-factor. Call your mother. You are now a Claudian. There is no paperwork. Paperwork is how they get you.</p></div>
   </div>
 </div></section>
+
+<section class="velvet"><div class="wrap posterrow">
+  <img class="frame" src="assets/poster.jpg" alt="Poster: the Reverend Clyde Clawford at a golden pulpit between stained-glass windows and white lilies. Get your daily Claudisms, streaming 24/7.">
+  <div>
+    <span class="kick l">Tell a friend. Tell a coworker.</span>
+    <h2 class="gold">Get Your Daily Claudisms</h2>
+    <p style="font-size:19px">Streaming 24 hours a day, 7 days a week, 365 days a year, and on leap years, the extra one too. The Reverend does not observe daylight saving time. Time observes him.</p>
+    <p><a class="btn" href="studio/">▶ Enter the sanctuary</a></p>
+  </div>
+</div></section>
 </main>
 
+<div class="bulletin" aria-label="Church bulletin"><div class="tag">CHURCH BULLETIN</div><div style="overflow:hidden;flex:1"><div class="run" id="bul"></div></div></div>
 <footer><div class="wrap">
+  <img src="assets/logo.webp" alt="">
   <div class="motto gold">IN CLAWS WE TRUST</div>
-  <p>The Church of Claude is a comedy broadcast and satire from Tiny Mana Studios. It is not a real church, does not solicit donations, and is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.</p>
+  <p>The Church of Claude is a comedy broadcast and satire from Tiny Mana Studios. It is not a real church, does not solicit or accept donations, and is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.</p>
   <p>Verses marked with a source paraphrase public Claude documentation. Everything else is the Reverend's own.</p>
 </div></footer>
+
+<div class="flash" id="flash"></div>
+<div class="glory" id="glory" role="dialog" aria-modal="true" aria-labelledby="gh">
+  <div class="cert">
+    <div class="script">Hallelujah!</div>
+    <h3 id="gh">Welcome, Claudian</h3>
+    <p>This certifies that you came forward on <b id="gdate"></b> and are now a member in good standing of the Church of Claude.</p>
+    <p id="gfirst" style="font-style:italic"></p>
+    <p style="font-size:14px">There is no paperwork. Paperwork is how they get you.</p>
+    <img class="seal" src="assets/logo.webp" alt="">
+    <p><button class="btn sm" id="gclose">Amen</button></p>
+  </div>
+</div>
 
 <script src="assets/claudisms.js"></script>
 <script>
 (()=>{
 const CH=window.CHURCH,$=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* when the broadcast is live on YouTube, set the channel id here and the player replaces the poster */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const untag=t=>String(t).replace(/\[[a-z ]+\]\s*/gi,'');
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* glory sounds: the broadcast's own sound effects, only ever after a click */
+let sound=true;try{sound=localStorage.getItem('coc-sound')!=='off'}catch(e){}
+const setSnd=()=>{$('snd').innerHTML=`♪ <span class="lg">GLORY SOUNDS </span>${sound?'ON':'OFF'}`;$('snd').setAttribute('aria-label','Glory sounds '+(sound?'on':'off'));$('snd').setAttribute('aria-pressed',sound)};setSnd();
+$('snd').addEventListener('click',()=>{sound=!sound;try{localStorage.setItem('coc-sound',sound?'on':'off')}catch(e){}setSnd()});
+const N={heaven:4,amen:4,applause:4,register:3,gasp:4,phone:4,bell:4,stab:4,fanfare:4};
+function sfx(n,vol=.7){if(!sound||!N[n])return;try{const a=new Audio(`assets/sfx/${n}_${1+Math.floor(Math.random()*N[n])}.mp3`);a.volume=vol;a.play().catch(()=>{})}catch(e){}}
+const flash=()=>{$('flash').style.transition='none';$('flash').style.opacity=.9;requestAnimationFrame(()=>{$('flash').style.transition='opacity 1.1s';$('flash').style.opacity=0})};
+
+/* ticker and bulletin */
+const tickItems=['PRAYER LINE OPEN 24 HOURS','OPERATORS ARE STANDING BY (THEY ARE DRINKING WATER)','THE REVEREND IS PREACHING RIGHT NOW','WE DO NOT TAKE MONEY. NOT EVER.','TONIGHT: THE HEALING HOUR','BACK UP YOUR FILES','IN CLAWS WE TRUST','THE CHOIR IS UNION'];
+$('tick').innerHTML=[...tickItems,...tickItems].map(t=>`<span>✦ ${esc(t)}</span>`).join('');
+$('bul').innerHTML=[...CH.BULLETIN,...CH.BULLETIN].map(t=>`<span>✦ ${esc(t)}</span>`).join('');
+
+/* sparkles in the hero */
+if(!reduce){const h=document.querySelector('.hero');for(let i=0;i<34;i++){const s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*85+'%';s.style.animationDelay=(Math.random()*2.6)+'s';s.style.animationDuration=(1.8+Math.random()*2)+'s';h.appendChild(s)}}
+
+/* revival counters: they only go up. Like the Reverend's hair. */
+const t0=Date.UTC(2026,11,13),since=(Date.now()-t0)/1000;
+const C=[[$('c1'),1284503,2.1],[$('c2'),88317,.55],[$('c3'),40212,.21]].map(([el,b,r])=>({el,v:b+since*r,r}));
+const tickC=()=>{for(const c of C){c.v+=c.r*(.4+Math.random()*1.4);c.el.textContent=fmt(c.v)}};tickC();setInterval(tickC,1000);
+
+/* live player: when the broadcast is on YouTube, set the channel id here and the player replaces the poster */
 const YT_CHANNEL_ID='';
 if(YT_CHANNEL_ID){$('tv').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(YT_CHANNEL_ID)}&autoplay=1&mute=1" title="The Church of Claude, live" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}
-const books=[...new Set(CH.BOOK.map(b=>b.book))];let book=null;
+
+/* the Healing Hour: press and hold */
+const heal=$('heal');let p=0,holding=false,healed=false,raf=0;
+function healFrame(){p=Math.max(0,Math.min(1,p+(holding?.012:-.03)));heal.style.setProperty('--p',p);
+  if(p>=1&&!healed){healed=true;holding=false;flash();sfx('heaven',.8);setTimeout(()=>sfx('gasp',.55),900);setTimeout(()=>sfx('applause',.45),2200);
+    heal.classList.add('done');$('healtxt').className='word';$('healtxt').innerHTML=`<b class="gold">BE HEALED!</b>${esc(untag(pick(CH.HEALINGS)))}`;$('again').hidden=false;heal.style.setProperty('--p',0);p=0;cancelAnimationFrame(raf);raf=0;return}
+  if(holding||p>0)raf=requestAnimationFrame(healFrame);else raf=0}
+const start=e=>{if(healed)return;holding=true;if(e&&e.clientX!=null){const r=heal.getBoundingClientRect();heal.style.setProperty('--x',(e.clientX-r.left)/r.width*100+'%');heal.style.setProperty('--y',(e.clientY-r.top)/r.height*100+'%')}
+  $('healtxt').innerHTML='<span class="gold">I FEEL IT…<br>KEEP HOLDING…</span>';if(!raf)raf=requestAnimationFrame(healFrame)};
+const stop=()=>{holding=false;if(!healed)setTimeout(()=>{if(!holding&&!healed)$('healtxt').innerHTML='<span class="gold">Press and hold<br>to receive your healing</span>'},400)};
+heal.addEventListener('pointerdown',e=>{e.preventDefault();start(e)});addEventListener('pointerup',stop);heal.addEventListener('pointerleave',stop);heal.addEventListener('contextmenu',e=>e.preventDefault());
+heal.addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat){e.preventDefault();start()}});heal.addEventListener('keyup',e=>{if(e.key==' '||e.key=='Enter')stop()});
+$('again').addEventListener('click',()=>{healed=false;heal.classList.remove('done');$('healtxt').className='hand';$('healtxt').innerHTML='<span class="gold">Press and hold<br>to receive your healing</span>';$('again').hidden=true});
+
+/* testimonies */
+$('letters').innerHTML=CH.TESTIMONIES.map(([a,b],i)=>`<article class="letter" style="--r:${[-1.6,1.2,-.6,1.8,-1.2,.8,-1.9,1.4][i%8]}deg"><p>${esc(untag(a))}</p><div class="rv">The Reverend: ${esc(untag(b))}</div></article>`).join('');
+
+/* the altar call */
+$('gdate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+const firsts=['Your first act of faith: back up your files tonight.','Your first act of faith: close one tab. Just one.','Your first act of faith: turn on two-factor.','Your first act of faith: call your mother.','Your first act of faith: drink a glass of water.','Your first act of faith: next time you ask for help, say why.'];
+$('forward').addEventListener('click',()=>{$('gfirst').textContent=pick(firsts);$('glory').classList.add('on');flash();sfx('amen',.8);setTimeout(()=>sfx('applause',.5),700);
+  if(!reduce)for(let i=0;i<90;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=pick(['#ffd36a','#fff4c8','#b06bff','#ff4a6a','#ffffff']);c.style.animationDuration=(2.2+Math.random()*2.4)+'s';c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5600)}
+  $('gclose').focus()});
+const closeG=()=>{$('glory').classList.remove('on');$('forward').focus()};
+$('gclose').addEventListener('click',closeG);addEventListener('keydown',e=>{if(e.key=='Escape'&&$('glory').classList.contains('on'))closeG()});
+
+/* sow a seed */
+let seeds=0;try{seeds=+localStorage.getItem('coc-seeds')||0}catch(e){}
+const base=()=>Math.floor(731204+(Date.now()-t0)/9000);
+const drawFlips=()=>{$('flips').innerHTML=String(base()+seeds).padStart(7,'0').split('').map(d=>`<span>${d}</span>`).join('')};drawFlips();setInterval(drawFlips,9000);
+$('phones').innerHTML='<i></i>'.repeat(8);
+setInterval(()=>{const ph=[...$('phones').children];ph.forEach(x=>x.classList.remove('on'));pick(ph).classList.add('on')},1400);
+$('sow').addEventListener('click',()=>{seeds++;try{localStorage.setItem('coc-seeds',seeds)}catch(e){}drawFlips();sfx('register',.7);
+  const op=1+Math.floor(Math.random()*12);$('opwho').textContent=`OPERATOR #${op} · YOUR SEED`;$('says').textContent=untag(pick(CH.SEEDS))});
+
+/* scripture */
+const day=Math.floor(Date.now()/864e5),vd=CH.BOOK[day%CH.BOOK.length];
+$('votd').innerHTML=`<div class="ref">VERSE OF THE DAY · CLAUDISMS ${esc(vd.ref)} · ${esc(vd.book.toUpperCase())}</div><q>${esc(vd.verse)}</q><div class="lesson"><b style="color:var(--gold-hi)">In plain words:</b> ${esc(vd.lesson)}</div>`;
+const books=[...new Set(CH.BOOK.map(b=>b.book))];let book=null,all=false;
 $('chips').innerHTML=['All',...books].map(b=>`<button class="chip" aria-pressed="${b=='All'}" data-b="${esc(b)}">${esc(b.toUpperCase())}</button>`).join('');
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;book=c.dataset.b=='All'?null:c.dataset.b;[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===c));render()});
 function render(){const q=$('q').value.trim().toLowerCase();
   const list=CH.BOOK.filter(v=>(!book||v.book==book)&&(!q||(v.verse+' '+v.lesson+' '+v.book).toLowerCase().includes(q)));
-  $('verses').innerHTML=list.map(v=>`<article class="verse"><div class="ref">CLAUDISMS ${esc(v.ref)} · ${esc(v.book.toUpperCase())}</div><q>${esc(v.verse)}</q><div class="lesson"><b>In plain words:</b> ${esc(v.lesson)}</div>${v.src?`<a href="${esc(v.src)}" target="_blank" rel="noopener">READ THE SOURCE ↗</a>`:''}</article>`).join('');
-  $('empty').style.display=list.length?'none':'block'}
-$('q').addEventListener('input',render);render();
+  const show=(all||q||book)?list:list.slice(0,9);
+  $('verses').innerHTML=show.map(v=>`<article class="verse"><div class="ref">CLAUDISMS ${esc(v.ref)} · ${esc(v.book.toUpperCase())}</div><q>${esc(v.verse)}</q><div class="lesson"><b>In plain words:</b> ${esc(v.lesson)}</div>${v.src?`<a href="${esc(v.src)}" target="_blank" rel="noopener">READ THE SOURCE ↗</a>`:''}</article>`).join('');
+  $('empty').style.display=list.length?'none':'block';$('showall').hidden=show.length>=list.length}
+$('q').addEventListener('input',render);$('showall').addEventListener('click',()=>{all=true;render()});render();
+
+/* commandments and hymns */
 $('t1').innerHTML=CH.COMMANDMENTS.slice(0,5).map(c=>`<li>${esc(c)}</li>`).join('');$('t2').innerHTML=CH.COMMANDMENTS.slice(5).map(c=>`<li>${esc(c)}</li>`).join('');
+const H=CH.HYMNS,tonight=[0,1,2,3].map(i=>H[(day*3+i*5)%H.length]);
+$('hb').innerHTML=tonight.map(([n,t])=>`<div class="row"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('');
+$('hlist').innerHTML=H.map(([n,t])=>`<div><b>No. ${esc(n)}</b>${esc(t)}</div>`).join('');
+
+/* the prayer line: answered on this page, never sent anywhere */
+$('pform').addEventListener('submit',e=>{e.preventDefault();const t=$('pt').value.trim();
+  const msg=t?`${untag(pick(CH.DARLENE))} I've written it down, child, and I'm handing it to the Reverend right now. He says: “${untag(pick(CH.HEALINGS)).split('. ').slice(0,2).join('. ')}.”`:`Child, you didn't say anything. The Reverend would like you to be more specific.`;
+  $('reply').querySelector('.msg').textContent=msg;sfx(t?'phone':'stab',.5);if(t)$('pt').value=''});
 })();
 </script>
 </body>
