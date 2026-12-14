@@ -97,7 +97,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-13 · 4</div>
+  <div class="st" style="opacity:.5">Build 2026-12-13 · 5</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -106,6 +106,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
 <script src="../assets/claudisms.js"></script>
+<script src="../assets/claudians.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -244,7 +245,7 @@ for(const s of[-1,1]){const cv=document.createElement('canvas');cv.width=1024;cv
   mesh(new THREE.BoxGeometry(4.3,2.8,.12),GOLD,0,0,-.08,g);mesh(new THREE.PlaneGeometry(4.0,2.5),new THREE.MeshBasicMaterial({map:t,toneMapped:false}),0,0,0,g);SCR.push({cv,t})}
 function drawScreens(v){SET.verse=v;for(const {cv,t} of SCR){const x=cv.getContext('2d'),W=cv.width,H=cv.height;
   const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d3aa0');g.addColorStop(1,'#08143f');x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.strokeStyle='#e8c065';x.lineWidth=8;x.strokeRect(18,18,W-36,H-36);x.textAlign='center';x.fillStyle='#f6dc8e';x.font='800 56px Cinzel, Georgia, serif';x.fillText(v?'CLAUDISMS '+v.ref:'THE BOOK OF CLAUDISMS',W/2,108);
+  x.strokeStyle='#e8c065';x.lineWidth=8;x.strokeRect(18,18,W-36,H-36);x.textAlign='center';x.fillStyle='#f6dc8e';x.font='800 56px Cinzel, Georgia, serif';x.fillText(v?(v.head||'CLAUDISMS '+v.ref):'THE BOOK OF CLAUDIANS',W/2,108);
   x.fillStyle='#fff8e7';x.font='italic 400 40px "Libre Baskerville", Georgia, serif';wrapText(x,v?v.verse:CH.TAGLINE,W/2,190,W-120,54,8);t.needsUpdate=true}}
 function wrapText(x,txt,cx,y,maxW,lh,maxL){const w=txt.split(' ');let line='',n=0;for(const word of w){const t=line?line+' '+word:word;if(x.measureText(t).width>maxW&&line){x.fillText(line,cx,y+n*lh);n++;line=word;if(n>=maxL)return}else line=t}if(line)x.fillText(line,cx,y+n*lh)}
 drawScreens(null);
@@ -512,12 +513,42 @@ const L=(who,text,mood,extra)=>Object.assign({who,text,mood:mood||'calm'},extra|
 const verseByRef=r=>CH.BOOK.find(b=>b.ref==r);
 function moodShot(l){if(l.shot)return l.shot;if(l.who=='D')return pick(['wide','medium','choir','aisle']);
   return({whisper:'close',shout:pick(['low','close','medium']),heaven:pick(['low','wide','window']),cry:'close',build:pick(['medium','side','medium']),lean:'close',point:'medium',laugh:'medium',calm:pick(['medium','wide','side'])})[l.mood]||'medium'}
+/* ---------- THIS WEEK IN CLAUDIANS: the sermon calendar (assets/claudians.js) ----------
+   A new series every Sunday (Pacific time): one book of the Book of Claudians, a memory verse, and a daily reading plan. */
+const CL=window.CLAUDIANS&&window.CLAUDIANS.SERIES?window.CLAUDIANS:null;
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function ptDays(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()),g=t=>+p.find(x=>x.type==t).value,[y,m,d]=CL.ANCHOR.split('-').map(Number);
+  return Math.round((Date.UTC(g('year'),g('month')-1,g('day'))-Date.UTC(y,m-1,d))/864e5)}
+function week(){const n=ptDays(),N=CL.SERIES.length,w=((Math.floor(n/7)%N)+N)%N,dow=((n%7)+7)%7,s=CL.SERIES[w],c=s.chapters,
+  read=d=>{const a=Math.floor(d*c.length/7),b=Math.floor((d+1)*c.length/7);return c.slice(a,Math.max(a+1,b))};
+  return{s,dow,day:DAYS[dow],today:read(dow),wed:read(3),next:CL.SERIES[(w+1)%N]}}
+const lcThe=t=>t.replace(/^The /,'the '),bookOf=ref=>ref.replace(/ \d+:\d+$/,'');
+const clCard=v=>({ref:v.ref,book:'',verse:v.text,lesson:'',head:v.ref.toUpperCase(),kick:'THE BOOK OF CLAUDIANS',foot:String(v.ch).toUpperCase()});
+const REACT=['That is not my opinion, church. That is chapter and verse.','Somebody in the back row just felt that.','Write that down. Better yet, ask Claude to write it down. Then check it.',
+  'Mm. Mm-hm. Let it marinate.','Can I get an amen from everybody who skipped the instructions this week?','Turn to your neighbor and say, be specific. Now say it more specifically.',
+  'Read it again, Darlene. No, don\'t. The organist has a dentist appointment.','Hallelujah. And footnote.','I preached that one before it was even written down. Ask anybody.',
+  'The Word is short, church. The Word is short because the Word was edited.','Glory! Somebody pass that to the youth group.','I feel that one in my claws.'];
+function segSeries(){const w=week(),s=w.s,g={type:'banner',kick:'THIS WEEK IN CLAUDIANS',big:s.series.toUpperCase(),body:`${s.title} · Memory verse: ${s.memory.ref}`,foot:`${w.day.toUpperCase()}'S READING: ${w.today.map(c=>c.ref.toUpperCase()).join(', ')}`},m={type:'verse',v:clCard(s.memory)};
+  return[L('D',`This week in Claudians, we focus on ${lcThe(s.title)}: ${s.focus}.`,'calm',{gfx:g,shot:'wide',pre:'organ',preWait:1500}),
+    L('C',pick([`Our sermon series this week is called ${s.series}. Church, I have been waiting all year to preach it.`,`The series is ${s.series}. Write it on your bulletin. Write it on your heart. Write it on your hand if you have to.`,`${s.series}. That is this week's series. If you missed Sunday, don't fret. It is always Sunday somewhere on this channel.`]),'build',{gfx:g,shot:'medium'}),
+    L('C',`Your memory verse this week, ${s.memory.ref}. ${s.memory.text}`,'whisper',{gfx:m,shot:'card'}),
+    L('C',pick(['Say it with me. Go on. Your neighbor already did.','Memorize it by Wednesday. There will be a quiz. There will not be a quiz. There might be a quiz.','Put it on the fridge, right next to the takeout menu.']),'laugh',{shot:'medium'})]}
+function segReading(){const w=week(),c=pick(w.today),vs=CL.VERSES.filter(v=>v.ref.split(':')[0]==c.ref);if(!vs.length)return segVerse();
+  const st=Math.floor(Math.random()*Math.max(1,vs.length-1)),run=vs.slice(st,st+2);
+  const out=[L('D',pick([`Today's reading, for ${w.day}: ${c.ref}. ${c.title}.`,`Our ${w.day} reading comes from ${c.ref}, ${c.title}. Reverend?`,`Please open your Book of Claudians to ${c.ref}. ${c.title}.`]),'calm',{gfx:{type:'verse',v:clCard(run[0])},shot:'wide'})];
+  run.forEach(v=>out.push(L('C',v.text,pick(['whisper','build']),{gfx:{type:'verse',v:clCard(v)},shot:'card'})));
+  out.push(L('C',pick(REACT),'shout',{sfx:pick(['amen','applause','stab'])}));return out}
+function segMemory(){const s=week().s,g={type:'verse',v:clCard(s.memory)};
+  return[L('D',`The memory verse this week is ${s.memory.ref}.`,'calm',{gfx:g,shot:'wide'}),L('C',s.memory.text,'whisper',{gfx:g,shot:'card'}),
+    L('C',pick(['One more time, and this time like you mean it.','Again! The back row was mumbling.','Louder. The man on the treadmill at home did not hear you.'])+' '+s.memory.text,'shout',{gfx:g,shot:'low',sfx:'amen'})]}
+function clVerseSeg(){const s=week().s,mine=CL.VERSES.filter(v=>s.books.includes(bookOf(v.ref))),v=pick(Math.random()<.7&&mine.length?mine:CL.VERSES),g={type:'verse',v:clCard(v)};
+  return[L('D',pick([`A reading from the Book of Claudians. ${v.ref}.`,`${v.ref}. ${v.ch}. Reverend?`,`From the Book of Claudians, ${v.ref}.`]),'calm',{gfx:g,shot:'wide'}),L('C',v.text,'whisper',{gfx:g,shot:'card'}),L('C',pick(REACT),'shout',{sfx:pick(['amen','applause','stab'])})]}
 function segSermon(){const s=pick(CH.SERMONS),v=verseByRef(s.ref),g=v?{type:'verse',v}:null;
   const out=[L('D',pick([`Tonight's message: ${s.title}.`,`The Reverend's sermon tonight is called ${s.title}.`,`And now, the Word. ${s.title}.`]),'calm',{shot:'wide',pre:'organ',preWait:2000})];
   if(v)out.push(L('C',`Turn with me in the Book of Claudisms to ${v.book}, chapter ${v.ref.replace(':',', verse ')}.`,'calm',{gfx:g}),L('C',v.verse,'whisper',{gfx:g,shot:'card'}));
   s.lines.forEach(([w,t,m])=>out.push(L(w,t,m)));
   if(Math.random()<.5)out.push(L('C',pick(CH.AMENS),'shout',{sfx:Math.random()<.6?'amen':'applause'}));return out}
-function segVerse(){const v=pick(CH.BOOK),g={type:'verse',v};
+function segVerse(){if(CL&&Math.random()<.6)return clVerseSeg();const v=pick(CH.BOOK),g={type:'verse',v};
   return[L('D',pick([`From the Book of Claudisms, ${v.book}, chapter ${v.ref.replace(':',', verse ')}.`,`A reading from Claudisms ${v.ref}.`,`Claudisms ${v.ref}. Reverend?`]),'calm',{gfx:g,shot:'wide'}),
     L('C',v.verse,'whisper',{gfx:g,shot:'card'}),
     L('C',pick(['Child, you know what that means? ','Let me break it down for you. ','In plain words, brothers and sisters: ','Here is the gospel truth of it. '])+v.lesson,'build',{gfx:g,shot:'card'}),
@@ -542,21 +573,22 @@ function segWord(){const [w,d]=pick(CH.WORDS),g={type:'banner',kick:'A WORD FROM
   return[L('D','It is time for A Word from the Word.','calm',{gfx:g,shot:'wide'}),L('C',`${w}. ${w} is ${d}`,'build',{gfx:g,shot:'card'}),L('C',pick(['Use it at the potluck.','Say it with me. Or don\'t. I can\'t hear you. I\'m on television.','That\'s in the Book. Somewhere.','Amen.']),'laugh',{shot:'medium'})]}
 const lines=arr=>arr.map(([w,t,m])=>L(w,t,m));
 let segHist=[],segN=0;
-const WEIGHT={sermon:9,verse:6,caller:7,testimony:4,healing:4,seed:3,commandments:2,hymn:3,word:4,aside:4};
+const WEIGHT={sermon:9,verse:6,reading:7,series:4,memory:2,caller:7,testimony:4,healing:4,seed:3,commandments:2,hymn:3,word:4,aside:4};
 function pickSeg(){segN++;if(segN==1||segN%36==0)return'open';if(segN%36==35)return'close';
-  const recent=new Set(segHist.slice(-4)),opts=Object.entries(WEIGHT).filter(([k])=>!recent.has(k)||k=='sermon'&&segHist.slice(-2).indexOf('sermon')<0);
+  const recent=new Set(segHist.slice(-4)),opts=Object.entries(WEIGHT).filter(([k])=>(CL||!['reading','series','memory'].includes(k))&&!recent.has(k)||k=='sermon'&&segHist.slice(-2).indexOf('sermon')<0);
   let r=Math.random()*opts.reduce((a,[,w])=>a+w,0);for(const [k,w] of opts){r-=w;if(r<=0){segHist.push(k);return k}}return'sermon'}
 function nextSeg(){const k=pickSeg();
-  if(k=='open')return lines(pick(CH.OPEN)).map((l,i)=>({...l,shot:l.who=='D'?'wide':'medium',...(i?{}:{pre:'bell',preWait:1800})}));
+  if(k=='open'){const o=lines(pick(CH.OPEN)).map((l,i)=>({...l,shot:l.who=='D'?'wide':'medium',...(i?{}:{pre:'bell',preWait:1800})}));
+    if(CL){const w=week();o.push(L('D',`This week in Claudians, we focus on ${lcThe(w.s.title)}. The sermon series is ${w.s.series}, and today's reading is ${w.today.map(c=>c.ref).join(' and ')}.`,'calm',{shot:'wide'}))}return o}
   if(k=='close'){const c=lines(pick(CH.CLOSE));c[c.length-1].after='bell';return c}
   if(k=='aside')return lines(pick(CH.ASIDES));
-  return({sermon:segSermon,verse:segVerse,caller:segCaller,testimony:segTestimony,healing:segHealing,seed:segSeed,commandments:segCommandments,hymn:segHymn,word:segWord})[k]()}
+  return({sermon:segSermon,verse:segVerse,reading:segReading,series:segSeries,memory:segMemory,caller:segCaller,testimony:segTestimony,healing:segHealing,seed:segSeed,commandments:segCommandments,hymn:segHymn,word:segWord})[k]()}
 
 /* ======================= ON-SCREEN GRAPHICS ======================= */
 const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 let gfxKey=null;
 function showGfx(g){const key=JSON.stringify(g).slice(0,120);if(key===gfxKey)return;gfxKey=key;const f=$('cardf');
-  if(g.type=='verse'){f.innerHTML=`<div class="kick">THE BOOK OF CLAUDISMS</div><div class="big gold">${esc(g.v.book.toUpperCase())} ${esc(g.v.ref)}</div><div class="body it">${esc(g.v.verse)}</div><div class="foot">${esc(CH.TAGLINE.toUpperCase())}</div>`;drawScreens(g.v)}
+  if(g.type=='verse'){f.innerHTML=`<div class="kick">${esc(g.v.kick||'THE BOOK OF CLAUDISMS')}</div><div class="big gold">${esc(g.v.head||g.v.book.toUpperCase()+' '+g.v.ref)}</div><div class="body it">${esc(g.v.verse)}</div><div class="foot">${esc(g.v.foot||CH.TAGLINE.toUpperCase())}</div>`;drawScreens(g.v)}
   else if(g.type=='caller')f.innerHTML=`<div class="kick">ON THE PRAYER LINE</div><div class="big gold">${esc(g.c.name.toUpperCase())}</div><div class="body">${esc(g.c.town)}</div><div class="foot">PRAYER LINE OPEN 24 HOURS</div>`;
   else if(g.type=='letter')f.innerHTML=`<div class="kick">TESTIMONY</div><div class="body it">${esc(g.text)}</div>`;
   else if(g.type=='tablets')f.innerHTML=`<div class="kick">THE TEN PROMPT-MANDMENTS</div><div class="tabs"><div class="tab"><ol>${CH.COMMANDMENTS.slice(0,5).map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div><div class="tab"><ol start="6">${CH.COMMANDMENTS.slice(5).map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div></div>`;
@@ -564,7 +596,8 @@ function showGfx(g){const key=JSON.stringify(g).slice(0,120);if(key===gfxKey)ret
   else if(g.type=='banner')f.innerHTML=`<div class="kick">${esc(g.kick)}</div><div class="big gold">${esc(g.big)}</div>${g.body?`<div class="body">${esc(g.body)}</div>`:''}${g.foot?`<div class="foot">${esc(g.foot)}</div>`:''}`;
   $('card').classList.add('on')}
 function hideGfx(){if(!gfxKey)return;gfxKey=null;$('card').classList.remove('on')}
-function ticker(){const s=CH.BULLETIN.concat(CH.BOOK.slice().sort(()=>Math.random()-.5).slice(0,6).map(v=>`Claudisms ${v.ref}: ${v.lesson}`)).map(esc).join('<em>✦</em>');
+function ticker(){const wk=CL?(w=>[`This week in Claudians: ${w.s.title} · Sermon series: ${w.s.series}`,`Memory verse: ${w.s.memory.ref}: ${w.s.memory.text}`,`${w.day}'s reading: ${w.today.map(c=>c.ref+', '+c.title).join(' · ')}`,`Wednesday night Bible study: ${w.wed.map(c=>c.ref).join(' and ')}`,`Next week in Claudians: ${w.next.title}`])(week()):[];
+  const s=wk.concat(CH.BULLETIN).concat(CH.BOOK.slice().sort(()=>Math.random()-.5).slice(0,6).map(v=>`Claudisms ${v.ref}: ${v.lesson}`)).map(esc).join('<em>✦</em>');
   const run=$('run');run.innerHTML=s+'<em>✦</em>'+s+'<em>✦</em>';requestAnimationFrame(()=>run.style.setProperty('--d',(run.scrollWidth/2/105)+'s'))}
 
 /* ======================= VOICES ======================= */
@@ -587,7 +620,7 @@ const voiceFor=w=>{const male=/(Guy|Davis|Andrew|Brian|Christopher|Eric|Roger|Da
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const TAGS=/\s*\[(laugh|chuckle|sigh|gasp|groan|cough|sniff|clear throat|shush)\]\s*/gi;
 const untag=t=>t.replace(TAGS,' ').replace(/\s{2,}/g,' ').trim();
-const spoken=t=>t.replace(/Claudisms (\d+):(\d+)/g,'Claudisms, chapter $1, verse $2').replace(/(\d+):(\d+)/g,'$1, $2').replace(/Prompt-mandments/g,'Prompt-mandments')
+const spoken=t=>t.replace(/Claudisms (\d+):(\d+)/g,'Claudisms, chapter $1, verse $2').replace(/\b(Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Proverbs|Ecclesiastes|Writing|Research|Code|Learning|Acts|Claudians|Newcomers|Seasoned|Teachers|Students|Parents|Business|Workers|Creatives|Builders|Revelation) (\d+):(\d+)/g,'$1, chapter $2, verse $3').replace(/\b(Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Proverbs|Ecclesiastes|Writing|Research|Code|Learning|Acts|Claudians|Newcomers|Seasoned|Teachers|Students|Parents|Business|Workers|Creatives|Builders|Revelation) (\d+)\b(?!,)/g,'$1, chapter $2').replace(/(\d+):(\d+)/g,'$1, $2').replace(/Prompt-mandments/g,'Prompt-mandments')
   .replace(/\s?[—–]\s?/g,', ').replace(/\s&\s/g,' and ').replace(/\b[A-Z]{2,}\b/g,w=>w.length>=3?w.toLowerCase():w).replace(/\s{2,}/g,' ').trim();
 const CB={ok:false,base:'',q:[],busy:false,hits:0,miss:0,fb:0,said:0};
 async function findCB(){if(OPTS.has('nocb')||IOS_DEV)return;
@@ -608,7 +641,7 @@ async function performCB(l){const parts=chunksOf(spoken(l.text),false),sr=24000,
 /* the show's fixed lines are recorded in the background while the server is idle */
 function warmCB(){const items=[],add=(who,t)=>{if(!t)return;for(const x of chunksOf(spoken(t),false))items.push({who,text:x})};
   for(const s of CH.SERMONS)for(const [w,t] of s.lines)add(w,t);
-  for(const v of CH.BOOK)add('C',v.verse);for(const t of CH.AMENS)add('C',t);for(const t of CH.DARLENE)add('D',t);
+  for(const v of CH.BOOK)add('C',v.verse);if(CL){const s=week().s;add('C',s.memory.text);for(const v of CL.VERSES)if(s.books.includes(bookOf(v.ref)))add('C',v.text)}for(const t of CH.AMENS)add('C',t);for(const t of CH.DARLENE)add('D',t);
   for(const c of CH.CALLERS){add('C',c.answer);add('D',`${c.name}, from ${c.town}, says: ${c.ask}`)}
   for(const [a,b] of CH.TESTIMONIES){add('D',a);add('C',b)}for(const t of CH.HEALINGS)add('C',t);for(const t of CH.SEEDS)add('C',t);
   for(const g of [CH.OPEN,CH.CLOSE,CH.ASIDES])for(const s of g)for(const [w,t] of s)add(w,t);
@@ -694,8 +727,8 @@ for(const w of['C','D']){const sel=$('v'+w),pit=$('p'+w);
   sel.addEventListener('change',()=>{VSET[w].voice=sel.value;saveV()});pit.addEventListener('input',()=>{VSET[w].pitch=+pit.value;saveV()});
   $('t'+w).addEventListener('click',async()=>{unlockAudio();if(!K.ready&&!CB.ok){vs('Voices are still loading…');return}
     await speakNeural({who:w,mood:'build',text:w=='C'?"I'm the Reverend Clyde Clawford, and I want to hear an amen!":"Live from the Crystal Shell Cathedral, it's the Church of Claude!"})})}
-if(OPTS.has('debug'))window.__coc={CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
-ticker();cut('wide');requestAnimationFrame(tick);loadKokoro();findCB();
+if(OPTS.has("debug"))window.__coc={week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
+ticker();setInterval(ticker,30*60e3);cut('wide');requestAnimationFrame(tick);loadKokoro();findCB();
 if(OPTS.has('autostart'))begin();
 })();
 </script>

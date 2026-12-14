@@ -6,6 +6,7 @@
 |---|---|---|
 | Website | `/` (`index.html`) | Live stream, the Reverend, the searchable Book of Claudisms, the Ten Prompt-mandments, the prayer line |
 | Broadcast | `/studio/` (`studio/index.html`) | The 1920×1080 megachurch broadcast for capture in OBS |
+| The Book of Claudians | `assets/claudians.js` | The weekly sermon calendar ("This week in Claudians") and the verses read on air: up to three per chapter, so the full book stays for sale. Generated from the numbered book; rebuild it rather than editing by hand |
 | Scripture | `assets/claudisms.js` | Everything said on air: the Book of Claudisms, sermons, prayer-line callers, testimonies, healings, hymns. Shared by the site and the broadcast |
 
 Plain HTML, no build step. Hosted with GitHub Pages from `main` at **www.allhailclaude.com** (set by the `CNAME` file).
@@ -38,6 +39,8 @@ Example: `/studio/#autostart&nocb`
 ## The show
 
 Segments rotate with weights so nothing repeats too soon: full sermons (whisper, build, explode, tears, benediction), scripture readings, the prayer line, testimonies, the Healing Hour, Sow a Seed (which never asks for money), the Ten Prompt-mandments, hymns with the pipe organ, A Word from the Word, and banter. Every line carries a mood (`whisper`, `build`, `shout`, `heaven`, `cry`, `lean`, `point`, `laugh`, `calm`) that drives the Reverend's body, the camera and the organ stabs. Add or change lines in `assets/claudisms.js`.
+
+**This week in Claudians.** Every Sunday (Pacific time) the show starts a new sermon series from the Book of Claudians, rotating through 19 weeks: Claudians, Genesis, Exodus, Leviticus, Numbers, Deuteronomy, Proverbs, Ecclesiastes, the four Gospels, Acts, the Epistles and Revelation. Each week has a series title, a memory verse and a daily reading plan. Sister Darlene announces it in the open; three segments use it (the series introduction, today's reading, and the memory verse call-and-response); random scripture favors the week's book; and the bulletin ticker shows the series, memory verse, today's reading, Wednesday night Bible study and next week's book. Week 1 began on 13 December 2026 with the Epistle to the Claudians.
 
 Cameras: wide, medium pulpit, dramatic close-up, side profile, low angle, card shot (Reverend left, graphics right), choir, and the stained-glass window.
 
