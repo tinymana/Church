@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 17</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 18</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -326,6 +326,7 @@ const dust=new THREE.Points(dustG,new THREE.PointsMaterial({color:'#fff2cc',size
 /* ======================= THE REVEREND ======================= */
 let CS=1.38;
 const CLYDE={ready:false,bones:{},wrap:new THREE.Group(),talk:false,mood:'calm',emph:0,look:0,blink:2,hanky:null,heldMood:'calm',moodT:0,sob:0};
+Object.assign(CLYDE,{who:'C',cur:null,stalkV:[0,0],stalkA:[0,0],prevHead:0,scale:()=>CS,rot0:0,ph:0});
 CLYDE.wrap.position.set(0,STAGE_Y+.95*CS,0);CLYDE.wrap.scale.setScalar(CS);scene.add(CLYDE.wrap);
 const MODEL=(OPTS.has('lavender')?'clyde/clyde_lavender.glb':SMALL_DEV?'clyde/clyde_lite.glb':'clyde/clyde.glb')+'?v=8';
 const st=t=>{const e=$('setstatus');if(e)e.textContent=t};
@@ -350,6 +351,25 @@ function loadClyde(){
 }
 loadClyde();
 
+/* ======================= SISTER CLAWDIA =======================
+   assets/clawdia/clawdia.glb (same rig as Clyde: Root, Spine, Head, Jaw, Stalk/Eye L+R, Arm/Claw L+R).
+   She stands at the prayer-line desk on the Reverend's left (camera right), turned a little toward him. Preview only for now: she appears with #clawdia. */
+const CLAWDIA={who:'D',ready:false,bones:{},wrap:new THREE.Group(),talk:false,mood:'calm',heldMood:'calm',look:0,blink:3,hanky:null,cur:null,stalkV:[0,0],stalkA:[0,0],prevHead:0,
+  scale:()=>CS*.98,rot0:-.38,ph:1.7,x:2.75,z:.35};
+CLAWDIA.wrap.position.set(CLAWDIA.x,STAGE_Y+.95*CLAWDIA.scale(),CLAWDIA.z);CLAWDIA.wrap.scale.setScalar(CLAWDIA.scale());scene.add(CLAWDIA.wrap);
+function loadClawdia(){if(!OPTS.has('clawdia')||!THREE.GLTFLoader)return;
+  const file=(SMALL_DEV?'clawdia/clawdia_lite.glb':'clawdia/clawdia.glb')+'?v=2',urls=[ASSET+file].concat(ASSET.startsWith('http')?['../assets/'+file]:[]);let n=0;
+  const go=()=>new THREE.GLTFLoader().load(urls[n],gl=>{const m=gl.scene;CLAWDIA.wrap.add(m);
+    m.traverse(o=>{if(o.isBone){CLAWDIA.bones[o.name]=o;o.userData.q0=o.quaternion.clone();o.userData.s0=o.scale.clone()}
+      if(o.isMesh){o.frustumCulled=false;if(NICE){o.castShadow=true;o.receiveShadow=true}const ms=Array.isArray(o.material)?o.material:[o.material];
+        for(const mm of ms)if(mm){mm.envMap=ENV;mm.envMapIntensity=/Gold|Crystal|Gloss/.test(mm.name)?.8:.3;mm.needsUpdate=true}}});
+    CLAWDIA.ready=true;m.updateMatrixWorld(true);clawdiaShots();console.log('Clawdia loaded',Object.keys(CLAWDIA.bones))},
+    undefined,e=>{console.warn('Clawdia failed',urls[n],e);if(++n<urls.length)go()});go()}
+function clawdiaShots(){CLAWDIA.wrap.updateMatrixWorld(true);const hb=CLAWDIA.bones.Head;if(!hb)return;const h=hb.getWorldPosition(V(0,0,0)),y=h.y;
+  SHOTS.clawdia={p:V(h.x-1.3,y+.2,h.z+5.4),l:V(h.x,y-.35,h.z),fov:25};
+  SHOTS.two={p:V(h.x*.45,y+.35,9.2),l:V(h.x*.45,y-.55,0),fov:30}}
+loadClawdia();
+
 /* ======================= THE BLENDER CATHEDRAL =======================
    assets/set/church_set.glb, exported from Church_of_Claude.blend (Reverend, lights and cameras left out).
    It replaces the built-in set everywhere; phones and tablets get church_set_lite.glb (160k faces), and #oldset keeps the built-in set. */
@@ -357,7 +377,7 @@ function loadSet(){if(OPTS.has('oldset')||!THREE.GLTFLoader)return;
   const file=SMALL_DEV?'set/church_set_lite.glb':'set/church_set.glb';
   const urls=[ASSET+file].concat(ASSET.startsWith('http')?['../assets/'+file]:[]);let n=0;
   const go=()=>new THREE.GLTFLoader().load(urls[n],gl=>{
-    const keep=new Set([CLYDE.wrap,dust,...BEAMS.map(b=>b.m)]);
+    const keep=new Set([CLYDE.wrap,CLAWDIA.wrap,dust,...BEAMS.map(b=>b.m)]);
     for(const o of scene.children)if(!keep.has(o)&&!o.isLight&&o.type!=='Object3D')o.visible=false;
     const g=new THREE.Group();g.position.set(0,STAGE_Y-.053,-1.617);g.add(gl.scene);scene.add(g);SET.grp=g;
     gl.scene.traverse(o=>{if(!o.isMesh)return;o.receiveShadow=!!NICE;o.castShadow=false;const ms=Array.isArray(o.material)?o.material:[o.material];
@@ -375,7 +395,7 @@ function loadSet(){if(OPTS.has('oldset')||!THREE.GLTFLoader)return;
     sp('#ffe2b0',1.8,[0,STAGE_Y+8,1.0],[0,STAGE_Y,-2.5],.7);
     scene.fog=new THREE.Fog('#0b0a20',40,120);scene.background=new THREE.Color('#0b0a20');
     /* the Reverend at the size the set was built around, standing where the Meshy Reverend stood */
-    CS=1.52;CLYDE.wrap.scale.setScalar(CS);CLYDE.wrap.position.y=STAGE_Y+.95*CS;CLYDE.wrap.updateMatrixWorld(true);
+    CS=1.52;CLYDE.wrap.scale.setScalar(CS);CLYDE.wrap.position.y=STAGE_Y+.95*CS;CLYDE.wrap.updateMatrixWorld(true);CLAWDIA.wrap.scale.setScalar(CLAWDIA.scale());CLAWDIA.wrap.position.y=STAGE_Y+.95*CLAWDIA.scale();if(CLAWDIA.ready)clawdiaShots();
     if(CLYDE.ready){const hb=CLYDE.bones.Head;if(hb)SHOTS_FROM_HEAD(hb.getWorldPosition(V(0,0,0)))}
     Object.assign(SHOTS,{wide:{p:V(0,4.8,21.4),l:V(0,4.6,-10),fov:31},aisle:{p:V(-8,3.82,13.4),l:V(-.9,3.4,.2),fov:30},
       choir:{p:V(-3.4,3.3,5.2),l:V(0,2.3,-4),fov:36},window:{p:V(0,2.6,9),l:V(0,6.8,-6.2),fov:40}});
@@ -397,19 +417,21 @@ const MOODS={
   laugh:  {sp:-.08,hd:[-.22,0,0],   L:[-.1,0,0],   R:[0,0,0],      cL:0,  cR:0,  jaw:1.25,bounce:1},
   listen: {sp:.02, hd:[.04,.32,.06],L:[-.6,0,0],   R:[.45,0,0],    cL:.1, cR:.1, jaw:1}
 };
-const cur={sp:0,hd:[0,0,0],L:[-.6,0,0],R:[.45,0,0],cL:0,cR:0,jaw:1,up:0,hanky:0,bounce:0};
+CLYDE.listenMood=MOODS.listen;
+const newCur=()=>({sp:0,hd:[0,0,0],L:[-.6,0,0],R:[.45,0,0],cL:0,cR:0,jaw:1,up:0,hanky:0,bounce:0});
 const QE=new THREE.Euler(),QQ=new THREE.Quaternion();
+CLYDE.cur=newCur();CLAWDIA.cur=newCur();CLAWDIA.listenMood={...MOODS.listen,hd:[.05,-.5,-.05],L:[-.5,0,0],R:[-.2,0,.2],cR:.3};
 const turn=(b,x,y,z)=>{if(!b)return;QE.set(x,y,z);b.quaternion.copy(b.userData.q0).multiply(QQ.setFromEuler(QE))};
 const lerp=(a,b,k)=>a+(b-a)*k;
-let stalkV=[0,0],stalkA=[0,0],prevHead=0;
-function driveClyde(t,dt){
-  if(!CLYDE.ready)return;
-  const B=CLYDE.bones,tg=MOODS[CLYDE.talk?CLYDE.mood:(CLYDE.listening?'listen':CLYDE.heldMood)]||MOODS.calm,k=Math.min(1,dt*3.2);
+/* one driver for both puppets: ch is CLYDE or CLAWDIA, each with its own pose state */
+function drive(ch,t,dt){
+  if(!ch.ready)return;
+  const CLYDE=ch,cur=ch.cur,B=ch.bones,tg=(CLYDE.talk?MOODS[CLYDE.mood]:CLYDE.listening?ch.listenMood:MOODS[CLYDE.heldMood])||MOODS.calm,k=Math.min(1,dt*3.2);
   cur.sp=lerp(cur.sp,tg.sp,k);for(let i=0;i<3;i++)cur.hd[i]=lerp(cur.hd[i],tg.hd[i],k);
   for(const s of['L','R'])for(let i=0;i<3;i++)cur[s][i]=lerp(cur[s][i],tg[s][i],k);
   cur.cL=lerp(cur.cL,tg.cL,k);cur.cR=lerp(cur.cR,tg.cR,k);cur.jaw=lerp(cur.jaw,tg.jaw,k);cur.up=lerp(cur.up,tg.up||0,k);cur.hanky=lerp(cur.hanky,tg.hanky||0,Math.min(1,dt*4));cur.bounce=lerp(cur.bounce,tg.bounce||0,k);
   /* mouth: driven by the voice's own audio, frame by frame */
-  const tr=trackAt('C'),basic=CLYDE.talk&&K.basicWho=='C';
+  const tr=trackAt(ch.who),basic=CLYDE.talk&&K.basicWho==ch.who;
   const open=tr?tr.o:basic?.25+.6*Math.abs(Math.sin(t*12))*(.5+.5*Math.max(CLYDE.pulse||0,Math.abs(Math.sin(t*3.1)))):0;
   CLYDE.open=lerp(CLYDE.open||0,open,Math.min(1,dt*(open>(CLYDE.open||0)?28:16)));CLYDE.pulse=(CLYDE.pulse||0)*Math.pow(.02,dt);
   const o=CLYDE.open,talk=CLYDE.talk;
@@ -428,14 +450,15 @@ function driveClyde(t,dt){
   turn(B.Claw_L,cur.cL+(talk?Math.sin(t*7)*.08*o:0),0,0);turn(B.Claw_R,cur.cR+(talk?Math.sin(t*7+1)*.08*o:0)+sob*4,0,0);
   if(CLYDE.hanky)CLYDE.hanky.scale.setScalar(Math.max(.001,cur.hanky));
   /* eye stalks: springy, they lag behind the head, and look up toward heaven */
-  const hv=(hy-prevHead)/Math.max(dt,1e-3);prevHead=hy;
+  const hv=(hy-ch.prevHead)/Math.max(dt,1e-3);ch.prevHead=hy;const stalkV=ch.stalkV,stalkA=ch.stalkA;
   for(let i=0;i<2;i++){const f=-stalkA[i]*60-stalkV[i]*7-hv*(i?.9:1.1);stalkV[i]+=f*dt;stalkA[i]+=stalkV[i]*dt;stalkA[i]=Math.max(-.5,Math.min(.5,stalkA[i]))}
   turn(B.Stalk_L,-cur.up*.35+Math.sin(t*1.3)*.03,0,stalkA[0]);turn(B.Stalk_R,-cur.up*.35+Math.sin(t*1.1+1)*.03,0,stalkA[1]);
   /* blinks */
   CLYDE.blink-=dt;const bl=CLYDE.blink<0;if(CLYDE.blink<-.13)CLYDE.blink=1.8+Math.random()*3.5;
   for(const e of['Eye_L','Eye_R'])if(B[e])B[e].scale.set(1,bl?.12:1,1);
-  CLYDE.wrap.rotation.y=Math.sin(t*.31)*.04;CLYDE.wrap.position.y=STAGE_Y+.95*CS+breathe*.6;
+  CLYDE.wrap.rotation.y=(ch.rot0||0)+Math.sin(t*.31+(ch.ph||0))*.04;CLYDE.wrap.position.y=STAGE_Y+.95*ch.scale()+breathe*.6;
 }
+const driveClyde=(t,dt)=>{drive(CLYDE,t,dt);drive(CLAWDIA,t,dt)};
 
 /* ======================= CAMERAS ======================= */
 const SHOTS={
@@ -535,7 +558,7 @@ const pick=a=>{if(!a||!a.length)return undefined;if(a.length<2)return a[0];const
   SEEN.set(key(a[i]),++seenN);return a[i]};
 const L=(who,text,mood,extra)=>Object.assign({who,text,mood:mood||'calm'},extra||{});
 const verseByRef=r=>CH.BOOK.find(b=>b.ref==r);
-function moodShot(l){if(l.shot)return l.shot;if(l.who=='D')return pick(['wide','medium','choir','aisle']);
+function moodShot(l){if(l.who=='D'&&CLAWDIA.ready&&(!l.shot||l.shot=='wide'))return pick(['clawdia','clawdia','two','wide']);if(l.shot)return l.shot;if(l.who=='D')return pick(['wide','medium','choir','aisle']);
   return({whisper:'close',shout:pick(['low','close','medium']),heaven:pick(['low','wide','window']),cry:'close',build:pick(['medium','side','medium']),lean:'close',point:'medium',laugh:'medium',calm:pick(['medium','wide','side'])})[l.mood]||'medium'}
 /* ---------- THIS WEEK IN CLAUDIANS: the sermon calendar (assets/claudians.js) ----------
    A new series every Sunday (Pacific time): one book of the Book of Claudian, a memory verse, and a daily reading plan. */
@@ -769,7 +792,7 @@ function speakBasic(l){const words=l.text.split(/\s+/).length,est=Math.max(1800,
   return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;clearTimeout(w);res()}};
     const u=new SpeechSynthesisUtterance(untag(spoken(l.text)));const v=voices.length?voiceFor(l.who):null;if(v)u.voice=v;u.lang='en-US';ENGINE='built-in';
     u.pitch=l.who=='C'?.85:1.1;u.rate=(l.who=='C'?1:1.04)*(MOODSPEED[l.mood]||1);u.volume=GAIN[l.mood]?Math.min(1,GAIN[l.mood]):1;
-    u.onboundary=()=>{if(l.who=='C')CLYDE.pulse=1};u.onstart=()=>{K.basicWho=l.who};u.onend=()=>{K.basicWho=null;fin()};u.onerror=()=>{K.basicWho=null;fin()};
+    u.onboundary=()=>{(l.who=='C'?CLYDE:CLAWDIA).pulse=1};u.onstart=()=>{K.basicWho=l.who};u.onend=()=>{K.basicWho=null;fin()};u.onerror=()=>{K.basicWho=null;fin()};
     const w=setTimeout(()=>{speechSynthesis.cancel();fin()},words*650+5000);speechSynthesis.speak(u)})}
 async function speak(l){if((K.ready||CB.ok)&&sound){if(await speakNeural(l))return}await speakBasic(l)}
 
@@ -781,20 +804,21 @@ async function show(){
     for(let i=0;i<seg.length;i++){const l=seg[i];
       if(CB.ok){for(const x of seg)synthC(x);for(const x of next)synthC(x)}else{synthK(l);synthK(seg[i+1]||next[0])}
       CLYDE.talk=l.who=='C';CLYDE.listening=l.who=='D';if(l.who=='C'){CLYDE.mood=l.mood;CLYDE.heldMood=['shout','heaven','laugh','cry'].includes(l.mood)?'build':l.mood}
+      CLAWDIA.talk=l.who=='D';CLAWDIA.listening=l.who=='C';if(l.who=='D'){CLAWDIA.mood=['shout','heaven','cry','laugh','whisper'].includes(l.mood)?l.mood:'calm';CLAWDIA.heldMood='calm'}
       if(l.ad){hideGfx();showAd()}else{hideAd();if(l.gfx)showGfx(l.gfx);else hideGfx()}
       cut(moodShot(l));
       if(l.pre){CUE[l.pre]&&CUE[l.pre]();await wait(l.preWait||1200)}
       if(l.sfx=='stab'||(l.mood=='shout'&&!l.sfx&&Math.random()<.3))CUE.stab();else if(l.sfx&&l.sfx!='applause'&&l.sfx!='amen'&&l.sfx!='after'&&CUE[l.sfx])CUE[l.sfx]();if(l.flash)flash();
       bedLevel(FX_GAIN.murmur*.55);
       $('who').innerHTML=esc(CH.NAMES[l.who].tag)+(l.who=='D'?'<small>PRAYER LINE</small>':'');$('cap').textContent=untag(l.text);$('lt').classList.remove('off');
-      await speak(l);CLYDE.talk=false;
+      await speak(l);CLYDE.talk=false;CLAWDIA.talk=false;
       bedLevel(FX_GAIN.murmur);
       if(l.after&&CUE[l.after])CUE[l.after]();
       if(l.sfx=='amen'||(l.sfx!='applause'&&CH.AMENS.includes(l.text)&&Math.random()<.6))CUE.amen();else if(l.sfx=='applause'||(l.mood=='shout'&&Math.random()<.4))CUE.applause();
       if(l.organ){ORGAN.on=true;$('lt').classList.add('off');organ(pick(PROG),11,.12);CUE.choir();cut('choir');await wait(5500);cut('window');await wait(5800);ORGAN.on=false}
       await wait(gapAfter(l,seg[i+1]));
     }
-    $('lt').classList.add('off');CLYDE.listening=false;await wait(800);seg=next}
+    $('lt').classList.add('off');CLYDE.listening=false;CLAWDIA.listening=false;await wait(800);seg=next}
 }
 
 /* ======================= START ======================= */
@@ -810,7 +834,7 @@ for(const w of['C','D']){const sel=$('v'+w),pit=$('p'+w);
   sel.addEventListener('change',()=>{VSET[w].voice=sel.value;saveV()});pit.addEventListener('input',()=>{VSET[w].pitch=+pit.value;saveV()});
   $('t'+w).addEventListener('click',async()=>{unlockAudio();if(!K.ready&&!CB.ok){vs('Voices are still loading…');return}
     await speakNeural({who:w,mood:'build',text:w=='C'?"I'm the Reverend Clyde Clawford, and I want to hear an amen!":"Live from the Crystal Shell Cathedral, it's the Church of Claude!"})})}
-if(OPTS.has("debug"))window.__coc={showAd,hideAd,segPlug,segLaunch,LAUNCH,week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
+if(OPTS.has("debug"))window.__coc={CLAWDIA,drive,clawdiaShots,showAd,hideAd,segPlug,segLaunch,LAUNCH,week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
 ticker();setInterval(ticker,30*60e3);cut('wide');requestAnimationFrame(tick);loadKokoro();findCB();
 if(OPTS.has('autostart'))begin();
 })();
