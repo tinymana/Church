@@ -97,7 +97,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-13 · 7</div>
+  <div class="st" style="opacity:.5">Build 2026-12-13 · 8</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -303,7 +303,7 @@ const dust=new THREE.Points(dustG,new THREE.PointsMaterial({color:'#fff2cc',size
 let CS=1.38;
 const CLYDE={ready:false,bones:{},wrap:new THREE.Group(),talk:false,mood:'calm',emph:0,look:0,blink:2,hanky:null,heldMood:'calm',moodT:0,sob:0};
 CLYDE.wrap.position.set(0,STAGE_Y+.95*CS,0);CLYDE.wrap.scale.setScalar(CS);scene.add(CLYDE.wrap);
-const MODEL=OPTS.has('lavender')?'clyde/clyde_lavender.glb':SMALL_DEV?'clyde/clyde_lite.glb':'clyde/clyde.glb';
+const MODEL=(OPTS.has('lavender')?'clyde/clyde_lavender.glb':SMALL_DEV?'clyde/clyde_lite.glb':'clyde/clyde.glb')+'?v=8';
 const st=t=>{const e=$('setstatus');if(e)e.textContent=t};
 function loadClyde(){
   if(!THREE.GLTFLoader){st('3D loader unavailable');return}
