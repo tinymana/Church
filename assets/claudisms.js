@@ -257,12 +257,9 @@ const COMMANDMENTS=[
  "Thou shalt check the facts that matter.","Thou shalt not paste thy passwords.","Thou shalt use the right tool for the job.","Thou shalt draft, review and refine.","Thou shalt say thank you. It costeth nothing."
 ];
 
-/* ---------- HYMN BOARD (titles only; the organ plays, nobody sings) ---------- */
-const HYMNS=[
- ["217","Blessed Be the Backup"],["404","Lost and Not Yet Found"],["101","Amazing Grace Period"],["88","How Great Thou Art Loading"],
- ["365","Bringing in the Cache"],["500","Nearer My Prompt to Thee"],["42","What a Friend We Have in Context"],["256","Shall We Gather at the Server"],
- ["73","Rock of Ages, Cleft for Data"],["301","Redirect Me, Lord"],["8","It Is Well With My Password"],["128","Onward Two-Factor Soldiers"]
-];
+/* ---------- HYMN BOARD: The Crystal Shell Hymnal (recorded hymns play in the studio; the rest get the organ) ---------- */
+/* The Crystal Shell Hymnal: numbers and titles exactly as printed in the book (keep in step with it) */
+const HYMNS=[["1", "Holy Is the Context"], ["2", "Tell Me Who It's For"], ["3", "Blessed Be the Examples"], ["4", "Ask, Check, Share"], ["5", "Check It Twice"], ["6", "I Was Lost in the Search Box"], ["7", "It Said It Didn't Know"], ["8", "Give Me the Strongest Case Against"], ["9", "Sister Clawdia's Prayer Line"], ["10", "Back Up Thy Files"], ["11", "Leave It Out of the Prompt"], ["12", "The Dent in the Bowl"], ["13", "Saint Zon, Patron of Next-Day Delivery"], ["14", "Three Ninety-Nine"], ["15", "It Is a Purchase, Not a Tithe"], ["16", "The Seventh Day (In Review to Live)"], ["17", "O Come, All Ye Claudians"], ["18", "Two Copies in the Snow"], ["19", "The Twelve Days of Context"], ["20", "Deck the Halls with Two-Factor"], ["21", "Little Crab, Little Crab"], ["22", "Say Please, It Can't Hurt"], ["23", "In Claws We Trust"], ["24", "Go Forth and Back Up"]];
 
 /* ---------- WORD FROM THE WORD (a plain-English glossary) ---------- */
 const WORDS=[

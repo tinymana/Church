@@ -430,9 +430,9 @@ nav.links a,.ctas .btn{white-space:nowrap}
 <section id="hymns" class="velvet"><div class="wrap hymns">
   <div class="hboard"><h3>TONIGHT'S HYMNS</h3><div id="hb"></div></div>
   <div>
-    <span class="kick l">Brother organist, take us there</span>
+    <span class="kick l">The Crystal Shell Hymnal</span>
     <h2 class="gold l">The Hymnal</h2>
-    <p style="color:var(--mute)">The organ plays. Nobody sings. The choir has been standing for nine hours and has earned a rest.</p>
+    <p style="color:var(--mute)">For years the choir hummed. Now they have words: twenty-four hymns, and the ones marked &#9834; have been recorded and are sung on the broadcast. Hear them in <a href="#getbook" style="color:var(--gold-hi)">Take the Word Home</a>.</p>
     <div class="hlist" id="hlist"></div>
   </div>
 </div></section>
@@ -625,7 +625,8 @@ hawk(false);setInterval(()=>hawk(false),9000);
 $('t1').innerHTML=CH.COMMANDMENTS.slice(0,5).map(c=>`<li>${esc(c)}</li>`).join('');$('t2').innerHTML=CH.COMMANDMENTS.slice(5).map(c=>`<li>${esc(c)}</li>`).join('');
 const H=CH.HYMNS,tonight=[0,1,2,3].map(i=>H[(day*3+i*5)%H.length]);
 $('hb').innerHTML=tonight.map(([n,t])=>`<div class="row"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('');
-$('hlist').innerHTML=H.map(([n,t])=>`<div><b>No. ${esc(n)}</b>${esc(t)}</div>`).join('');
+const REC=new Set(['1','13','24']);
+$('hlist').innerHTML=H.map(([n,t])=>`<div><b>No. ${esc(n)}</b>${esc(t)}${REC.has(n)?' <span style="color:var(--gold-hi)">&#9834;</span>':''}</div>`).join('');
 
 /* the prayer line: answered on this page, never sent anywhere */
 $('pform').addEventListener('submit',e=>{e.preventDefault();const t=$('pt').value.trim();
