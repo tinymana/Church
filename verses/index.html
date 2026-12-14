@@ -28,7 +28,7 @@ const SEALS_N=n=>[`${n} verses, raptured together to Saint Zon.`,`${n} verses, s
 const kindle=STORE.kindle,tithe=()=>{const a=document.createElement('a');a.className='tithe';
   if(kindle){a.href=kindle;a.target='_blank';a.rel='noopener';a.textContent='Tithe $3.99 at Saint Zon'}else{a.href='../#getbook';a.textContent='Tithe at Saint Zon'}return a};
 $('banner').innerHTML=`<b>${freeN.toLocaleString()} verses are free.</b> The other ${heldN.toLocaleString()} are held in trust by Saint Zon, patron saint of next-day delivery. `+
-  (kindle?`Tithe <b>$3.99</b> for the Kindle or <b>$9.99</b> for the paperback and he releases them all at once.`:`His storefront opens any day now. Until then, they are being prayed over.`);
+  (kindle?`Tithe <b>$3.99</b> for the Kindle, <b>$9.99</b> for the paperback or <b>$24.99</b> for the hardcover and he releases them all at once.`:`His storefront opens any day now. Until then, they are being prayed over.`);
 book.add(new Option("Choose book",""));for(let b of names)book.add(new Option(b=='Proverbs'?'Proverbs (Clawverbs)':b,b));
 function chapters(b,c){book.value=b;ch.length=0;ch.add(new Option("All chapters",""));for(let i of new Set(data.filter(r=>r[0]==b).map(r=>r[1])))ch.add(new Option("Chapter "+i,i));ch.value=c||""}
 let hits=[],n;

@@ -107,7 +107,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
 <div id="card"><div class="frame" id="cardf"></div></div>
 <div id="lt" class="off"><div id="who">REV. CLYDE CLAWFORD</div><div id="cap"></div></div>
 <div id="tick"><div class="lab">CHURCH BULLETIN</div><div class="run" id="run"></div></div>
-<div id="ad"><div class="in"><img id="adimg" alt=""></div><div class="fine">THE BOOK OF CLAUDIAN · KINDLE $3.99 · PAPERBACK $9.99 · A PURCHASE, NOT A TITHE</div></div>
+<div id="ad"><div class="in"><img id="adimg" alt=""></div><div class="fine">THE BOOK OF CLAUDIAN · KINDLE $3.99 · PAPERBACK $9.99 · HARDCOVER $24.99 · A PURCHASE, NOT A TITHE</div></div>
 <div id="flash"></div>
 <div id="start">
   <h1 class="gold">THE CHURCH OF CLAUDE</h1>
@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 15</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 16</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -612,11 +612,14 @@ const PLUG={IN:['Church, I need to pause the Holy Spirit for a brief word from o
     'Is it shameless? Church, I am a crab in a white suit on television at four in the morning. Shame left this building in nineteen seventy nine.',
     'Buy one for yourself, and one for the coworker who types make it better and nothing else. You know the one. Bless their heart.',
     'There are a hundred psalms in there you can copy and paste. King David had to write his by hand. On a sheep.',
-    'The paperback makes a lovely gift. It also makes a lovely doorstop, and a doorstop is still a ministry.'],
+    'The paperback makes a lovely gift. It also makes a lovely doorstop, and a doorstop is still a ministry.',
+    'And now, church, there is a hardcover. Twenty four ninety-nine. It is heavy enough to swear on in a court of law. I have not been asked to. Yet.',
+    'The hardcover is twenty four ninety-nine. For that price you get the same words as the Kindle, but you get to hear them land when you drop it on the coffee table.'],
   OUT:['And now, back to the Word. The Word is also available in paperback.','That concludes our commercial. I feel so much closer to the Lord. And to my rent.','Amen. Hit the bell, Darlene. Cha-ching is also a hymn.'],
   AWAY:['Hold that thought. That verse is in my book, available at Saint Zon for three ninety-nine. Okay. Where was I.',
     'Speaking of which. Have you bought my book. Three ninety-nine. Saint Zon. Moving on.',
-    'Pardon me, church. The Spirit just told me to mention that the paperback is nine ninety-nine. The Spirit is very specific.']};
+    'Pardon me, church. The Spirit just told me to mention that the paperback is nine ninety-nine. The Spirit is very specific.',
+    'Forgive me. The Lord has laid it on my heart to tell you there is now a hardcover. Twenty four ninety-nine. The Lord also has one.']};
 function segPlug(){const out=[L('C',pick(PLUG.IN),'build',{ad:1,sfx:'register',shot:'medium'})];
   PLUG.BODY.slice().sort(()=>Math.random()-.5).slice(0,2).forEach((t,i)=>out.push(L('C',t,i?'shout':'build',{ad:1,shot:pick(['medium','wide','low'])})));
   if(Math.random()<.5)out.push(L('D','Reverend, you have to tell them it is a purchase, not a tithe.','calm',{ad:1,shot:'wide'}),L('C','It is a purchase, not a tithe. Sister Darlene\'s lawyer is watching. Hi, Gary.','laugh',{ad:1,shot:'medium'}));
@@ -627,7 +630,7 @@ const STOREX=window.STORE||{},LAUNCH=(()=>{if(!STOREX.kindle)return{on:false,w:0
   const d=STOREX.launched?Math.floor((Date.now()-new Date(STOREX.launched+'T00:00:00-08:00'))/864e5):null,week=d!==null&&d>=0&&d<7;
   return{on:true,days:d,week,w:week?5:STOREX.launched?1:2}})();
 const ZON11='And on the seventh day, the Reverend refreshed his KDP dashboard. And behold, his status had changed from In Review to Live. And it was good.';
-const LAUNCHG={type:'verse',v:{kick:'A NEW BOOK HAS BEEN ADDED TO THE CANON',head:'SAINT ZON 1:1',verse:ZON11,foot:'NOW LIVE AT SAINT ZON · KINDLE $3.99 · PAPERBACK $9.99'}};
+const LAUNCHG={type:'verse',v:{kick:'A NEW BOOK HAS BEEN ADDED TO THE CANON',head:'SAINT ZON 1:1',verse:ZON11,foot:'NOW LIVE AT SAINT ZON · KINDLE $3.99 · PAPERBACK $9.99 · HARDCOVER $24.99'}};
 const LAUNCH_IN=[['Church. Church! Darlene, cut the organ.','The organ is cut, Reverend. Are you all right? You are sweating through the suit.'],
   ['Hold everything. Darlene, hold everything. Hold the choir, hold the camera, hold my calls.','You don\'t get calls, Reverend. You get prayer requests and the man from the parking lot.'],
   ['Brothers and sisters, I have been handed a new scripture this morning. It is still warm.','Reverend, that is a printout from your laptop.']];
