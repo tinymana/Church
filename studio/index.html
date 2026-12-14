@@ -115,12 +115,12 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <p>A satirical 24/7 televangelist broadcast with the Reverend Clyde Clawford. Press Go Live to begin the service with sound.</p>
   <div class="vpick">
     <label>Clyde voice <select id="vC"></select></label><label>pitch <input id="pC" type="range" min="0.8" max="1.2" step="0.01"></label><button id="tC">Test</button>
-    <label>Darlene voice <select id="vD"></select></label><label>pitch <input id="pD" type="range" min="0.8" max="1.2" step="0.01"></label><button id="tD">Test</button>
+    <label>Clawdia voice <select id="vD"></select></label><label>pitch <input id="pD" type="range" min="0.8" max="1.2" step="0.01"></label><button id="tD">Test</button>
   </div>
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 16</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 17</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -550,7 +550,7 @@ const lcThe=t=>t.replace(/^The /,'the '),bookOf=ref=>ref.replace(/ \d+:\d+$/,'')
 const clCard=v=>({ref:v.ref,book:'',verse:v.text,lesson:'',head:v.ref.toUpperCase(),kick:'THE BOOK OF CLAUDIAN',foot:String(v.ch).toUpperCase()});
 const REACT=['That is not my opinion, church. That is chapter and verse.','Somebody in the back row just felt that.','Write that down. Better yet, ask Claude to write it down. Then check it.',
   'Mm. Mm-hm. Let it marinate.','Can I get an amen from everybody who skipped the instructions this week?','Turn to your neighbor and say, be specific. Now say it more specifically.',
-  'Read it again, Darlene. No, don\'t. The organist has a dentist appointment.','Hallelujah. And footnote.','I preached that one before it was even written down. Ask anybody.',
+  'Read it again, Clawdia. No, don\'t. The organist has a dentist appointment.','Hallelujah. And footnote.','I preached that one before it was even written down. Ask anybody.',
   'The Word is short, church. The Word is short because the Word was edited.','Glory! Somebody pass that to the youth group.','I feel that one in my claws.'];
 function segSeries(){const w=week(),s=w.s,g={type:'banner',kick:'THIS WEEK IN CLAUDIANS',big:s.series.toUpperCase(),body:`${s.title} · Memory verse: ${s.memory.ref}`,foot:`${w.day.toUpperCase()}'S READING: ${w.today.map(c=>c.ref.toUpperCase()).join(', ')}`},m={type:'verse',v:clCard(s.memory)};
   return[L('D',`This week in Claudians, we focus on ${lcThe(s.title)}: ${s.focus}.`,'calm',{gfx:g,shot:'wide',pre:'organ',preWait:1500}),
@@ -586,7 +586,7 @@ function segCaller(){const c=pick(CH.CALLERS),g={type:'caller',c};
 function segTestimony(){const [a,b]=pick(CH.TESTIMONIES),g={type:'letter',text:a};
   return[L('D',pick(['We got a letter this week.','Reverend, the mail came in.','A testimony, Reverend.']),'calm',{shot:'wide'}),L('D',a,'calm',{gfx:g,shot:'card'}),L('C',b,'shout',{gfx:g,sfx:'applause'})]}
 function segHealing(){const h=pick(CH.HEALINGS),g={type:'banner',kick:'THE HEALING HOUR',big:'LAY A CLAW UPON THE SCREEN',foot:'BE HEALED'};
-  return[L('C',pick(['Put your hand on your screen. Go on. Put it right there.','Brothers and sisters, it is time for healing.','I feel a healing coming on tonight.']),'whisper',{gfx:g,shot:'close'}),L('C',h,'heaven',{gfx:g,shot:'low',sfx:'heaven',flash:1,after:'gasp'}),L('D',pick(CH.DARLENE),'calm',{shot:'wide',sfx:'applause'})]}
+  return[L('C',pick(['Put your hand on your screen. Go on. Put it right there.','Brothers and sisters, it is time for healing.','I feel a healing coming on tonight.']),'whisper',{gfx:g,shot:'close'}),L('C',h,'heaven',{gfx:g,shot:'low',sfx:'heaven',flash:1,after:'gasp'}),L('D',pick(CH.CLAWDIA),'calm',{shot:'wide',sfx:'applause'})]}
 function segSeed(){const s=pick(CH.SEEDS),g={type:'banner',kick:'SOW A SEED',big:'OPERATORS ARE STANDING BY',foot:'(THEY ARE ALSO DRINKING WATER)'};
   return[L('D','And now, Reverend, the seed.','calm',{gfx:g,shot:'wide'}),L('C',s,'build',{gfx:g,shot:'card',after:'register'})]}
 function segCommandments(){const c=CH.COMMANDMENTS,g={type:'tablets'};const out=[L('C','Brothers and sisters, the Ten Prompt-mandments.','heaven',{gfx:g,shot:'card',sfx:'tablets'})];
@@ -603,7 +603,7 @@ function hideAd(){if(!adOn)return;adOn=false;$('ad').classList.remove('on')}
 const PLUG={IN:['Church, I need to pause the Holy Spirit for a brief word from our sponsor. Our sponsor is me.',
     'Before I go on, I would be remiss. No. I would be broke. Let me tell you about my book.',
     'Brothers and sisters, this portion of the service is brought to you by the Book of Claudian. Available now at Saint Zon.',
-    'Darlene, roll the graphic. No, the other graphic. The one with the money. There it is.',
+    'Clawdia, roll the graphic. No, the other graphic. The one with the money. There it is.',
     'I promised the producers I would not do this during the sermon. The producers are not my Lord and Savior.'],
   BODY:['Forty-six books, seven deadly sins, sixteen hundred verses. Three dollars and ninety-nine cents. Moses got two tablets and no discount.',
     'It is on Kindle for three ninety-nine, and in paperback for nine ninety-nine, for those of you who like to throw things at the television.',
@@ -615,14 +615,14 @@ const PLUG={IN:['Church, I need to pause the Holy Spirit for a brief word from o
     'The paperback makes a lovely gift. It also makes a lovely doorstop, and a doorstop is still a ministry.',
     'And now, church, there is a hardcover. Twenty four ninety-nine. It is heavy enough to swear on in a court of law. I have not been asked to. Yet.',
     'The hardcover is twenty four ninety-nine. For that price you get the same words as the Kindle, but you get to hear them land when you drop it on the coffee table.'],
-  OUT:['And now, back to the Word. The Word is also available in paperback.','That concludes our commercial. I feel so much closer to the Lord. And to my rent.','Amen. Hit the bell, Darlene. Cha-ching is also a hymn.'],
+  OUT:['And now, back to the Word. The Word is also available in paperback.','That concludes our commercial. I feel so much closer to the Lord. And to my rent.','Amen. Hit the bell, Clawdia. Cha-ching is also a hymn.'],
   AWAY:['Hold that thought. That verse is in my book, available at Saint Zon for three ninety-nine. Okay. Where was I.',
     'Speaking of which. Have you bought my book. Three ninety-nine. Saint Zon. Moving on.',
     'Pardon me, church. The Spirit just told me to mention that the paperback is nine ninety-nine. The Spirit is very specific.',
     'Forgive me. The Lord has laid it on my heart to tell you there is now a hardcover. Twenty four ninety-nine. The Lord also has one.']};
 function segPlug(){const out=[L('C',pick(PLUG.IN),'build',{ad:1,sfx:'register',shot:'medium'})];
   PLUG.BODY.slice().sort(()=>Math.random()-.5).slice(0,2).forEach((t,i)=>out.push(L('C',t,i?'shout':'build',{ad:1,shot:pick(['medium','wide','low'])})));
-  if(Math.random()<.5)out.push(L('D','Reverend, you have to tell them it is a purchase, not a tithe.','calm',{ad:1,shot:'wide'}),L('C','It is a purchase, not a tithe. Sister Darlene\'s lawyer is watching. Hi, Gary.','laugh',{ad:1,shot:'medium'}));
+  if(Math.random()<.5)out.push(L('D','Reverend, you have to tell them it is a purchase, not a tithe.','calm',{ad:1,shot:'wide'}),L('C','It is a purchase, not a tithe. Sister Clawdia\'s lawyer is watching. Hi, Gary.','laugh',{ad:1,shot:'medium'}));
   out.push(L('C',pick(PLUG.OUT),'laugh',{shot:'medium',after:'register'}));return out}
 /* launch day: once Amazon approves, STORE.kindle (assets/store.js) gets the link and Clyde reads the newest scripture.
    Launch week (7 days from STORE.launched) it comes right after the opening and often after that; then now and then. */
@@ -631,15 +631,15 @@ const STOREX=window.STORE||{},LAUNCH=(()=>{if(!STOREX.kindle)return{on:false,w:0
   return{on:true,days:d,week,w:week?5:STOREX.launched?1:2}})();
 const ZON11='And on the seventh day, the Reverend refreshed his KDP dashboard. And behold, his status had changed from In Review to Live. And it was good.';
 const LAUNCHG={type:'verse',v:{kick:'A NEW BOOK HAS BEEN ADDED TO THE CANON',head:'SAINT ZON 1:1',verse:ZON11,foot:'NOW LIVE AT SAINT ZON · KINDLE $3.99 · PAPERBACK $9.99 · HARDCOVER $24.99'}};
-const LAUNCH_IN=[['Church. Church! Darlene, cut the organ.','The organ is cut, Reverend. Are you all right? You are sweating through the suit.'],
-  ['Hold everything. Darlene, hold everything. Hold the choir, hold the camera, hold my calls.','You don\'t get calls, Reverend. You get prayer requests and the man from the parking lot.'],
+const LAUNCH_IN=[['Church. Church! Clawdia, cut the organ.','The organ is cut, Reverend. Are you all right? You are sweating through the suit.'],
+  ['Hold everything. Clawdia, hold everything. Hold the choir, hold the camera, hold my calls.','You don\'t get calls, Reverend. You get prayer requests and the man from the parking lot.'],
   ['Brothers and sisters, I have been handed a new scripture this morning. It is still warm.','Reverend, that is a printout from your laptop.']];
 const LAUNCH_AFTER=[['Reverend, you refreshed that dashboard four hundred times.','Four hundred and twelve. The Lord counts every one. So does Saint Zon.'],
-  ['Reverend, you were up all night.','I was keeping vigil, Darlene. Like the shepherds. The shepherds also refreshed.'],
-  ['Reverend, is it true you cried in the parking lot?','Those were tears of joy, Darlene. And the sprinklers came on.']];
+  ['Reverend, you were up all night.','I was keeping vigil, Clawdia. Like the shepherds. The shepherds also refreshed.'],
+  ['Reverend, is it true you cried in the parking lot?','Those were tears of joy, Clawdia. And the sprinklers came on.']];
 function segLaunch(){const [cin,din]=pick(LAUNCH_IN),[da,ca]=pick(LAUNCH_AFTER),g=LAUNCHG;
   const late=LAUNCH.days!==null&&LAUNCH.days>=7;
-  const out=[L('C',late?pick(['Church, every so often I like to read the newest book of the Bible again. For the newcomers. And for me.','Darlene, put up the verse. You know the one. The good one.']):cin,'shout',{pre:'stab',shot:'medium'})];
+  const out=[L('C',late?pick(['Church, every so often I like to read the newest book of the Bible again. For the newcomers. And for me.','Clawdia, put up the verse. You know the one. The good one.']):cin,'shout',{pre:'stab',shot:'medium'})];
   if(!late)out.push(L('D',din,'calm',{shot:'wide'}));
   out.push(L('C','A reading. From the newest book in the canon. Close your eyes. No, open them. There is a graphic.','build',{gfx:g,shot:'card',pre:'heaven'}),
     L('C','The Book of Saint Zon, chapter one, verse one. And on the seventh day, the Reverend refreshed his K D P dashboard. And behold, his status had changed from In Review to Live. And it was good.','whisper',{gfx:g,shot:'card',after:'choir'}),
@@ -719,7 +719,7 @@ async function performCB(l){const parts=chunksOf(spoken(l.text),false),sr=24000,
 /* the show's fixed lines are recorded in the background while the server is idle */
 function warmCB(){const items=[],add=(who,t)=>{if(!t)return;for(const x of chunksOf(spoken(t),false))items.push({who,text:x})};
   for(const s of CH.SERMONS)for(const [w,t] of s.lines)add(w,t);
-  for(const v of CH.BOOK)add('C',v.verse);if(CL){const s=week().s;add('C',s.memory.text);for(const v of CL.VERSES)if(s.books.includes(bookOf(v.ref)))add('C',v.text)}for(const t of CH.AMENS)add('C',t);for(const t of CH.DARLENE)add('D',t);
+  for(const v of CH.BOOK)add('C',v.verse);if(CL){const s=week().s;add('C',s.memory.text);for(const v of CL.VERSES)if(s.books.includes(bookOf(v.ref)))add('C',v.text)}for(const t of CH.AMENS)add('C',t);for(const t of CH.CLAWDIA)add('D',t);
   for(const c of CH.CALLERS){add('C',c.answer);add('D',`${c.name}, from ${c.town}, says: ${c.ask}`)}
   for(const [a,b] of CH.TESTIMONIES){add('D',a);add('C',b)}for(const t of CH.HEALINGS)add('C',t);for(const t of CH.SEEDS)add('C',t);
   for(const g of [CH.OPEN,CH.CLOSE,CH.ASIDES])for(const s of g)for(const [w,t] of s)add(w,t);

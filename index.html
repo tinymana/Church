@@ -310,7 +310,7 @@ nav.links a,.ctas .btn{white-space:nowrap}
     <span class="kick l">Meet your shepherd</span>
     <h2 class="gold">The Reverend Clyde Clawford</h2>
     <p>Founder, shepherd and lead pastor of the Church of Claude. The Reverend has preached the Book of Claudisms from the pulpit, the prayer line and, on one occasion, a bowling alley. He has never missed a service. He has never taken a day off. He has been told this is a problem, and he has prayed on it.</p>
-    <p>He is joined, as always, by <b>Sister Darlene</b> on the prayer line, the <b>Crystal Shell Choir</b> (union), and a hairstyle that has not moved since 1987. Not one strand. Neither has his faith.</p>
+    <p>He is joined, as always, by <b>Sister Clawdia</b> on the prayer line, the <b>Crystal Shell Choir</b> (union), and a hairstyle that has not moved since 1987. Not one strand. Neither has his faith.</p>
     <div class="quote">“Be specific, child. The Lord gave you words. <b>Use more of them.</b>”</div>
     <div class="creds"><span>✦ NEVER CLOSED</span><span>✦ NEVER SLEPT</span><span>✦ NEVER ASKED FOR A DIME</span><span>✦ TWO-FACTOR ENABLED</span></div>
   </div>
@@ -331,7 +331,7 @@ nav.links a,.ctas .btn{white-space:nowrap}
 <section id="testimonies" class="velvet"><div class="wrap">
   <span class="kick">Can I get a witness?</span>
   <h2 class="gold">Testimonies</h2>
-  <p class="lead">Letters from Claudians across this great nation, read on the air by Sister Darlene, with the Reverend's response.</p>
+  <p class="lead">Letters from Claudians across this great nation, read on the air by Sister Clawdia, with the Reverend's response.</p>
   <div class="letters" id="letters"></div>
 </div></section>
 
@@ -394,7 +394,7 @@ nav.links a,.ctas .btn{white-space:nowrap}
       <div class="fmt"><b>The Paperback · $9.99</b><span>For the faithful who underline things with an actual pen. Six by nine inches of holy paper.</span><a class="btn sm" data-store="paperback" data-live="Tithe $9.99 at Saint Zon" href="#getbook">Tithe coming soon</a></div>
       <div class="fmt"><b>The Hardcover · $24.99</b><span>For the pulpit, the coffee table and the grandchildren. Heavy enough to swear on. Heavy enough to stop a door during a sermon.</span><a class="btn sm" data-store="hardcover" data-live="Tithe $24.99 at Saint Zon" href="#getbook">Tithe coming soon</a></div>
       <div class="fmt"><b>The Audiobook</b><span>Four hours and forty minutes of scripture, read in a voice so soothing you will forgive it for being British.</span><a class="btn sm" data-store="audiobook" data-live="Listen now" href="#getbook">Coming soon</a></div>
-      <p class="fine">The Church of Claude takes no tithes. Saint Zon collects them for us, and Saint Zon calls it a purchase. Sister Darlene wanted that on the record. The Book of Claudian is an unofficial parody and teaching guide from Tiny Mana Studios, not affiliated with or endorsed by Anthropic.</p>
+      <p class="fine">The Church of Claude takes no tithes. Saint Zon collects them for us, and Saint Zon calls it a purchase. Sister Clawdia wanted that on the record. The Book of Claudian is an unofficial parody and teaching guide from Tiny Mana Studios, not affiliated with or endorsed by Anthropic.</p>
     </div>
   </div>
   <div class="hawk" id="hawk" aria-live="polite"></div>
@@ -420,16 +420,16 @@ nav.links a,.ctas .btn{white-space:nowrap}
 <section id="prayer" class="dark"><div class="wrap">
   <span class="kick">The lines are open</span>
   <h2 class="gold">The Prayer Line</h2>
-  <p class="lead">Sister Darlene takes calls around the clock. Tell her what's weighing on your heart, or your laptop.</p>
+  <p class="lead">Sister Clawdia takes calls around the clock. Tell her what's weighing on your heart, or your laptop.</p>
   <div class="prayer">
     <form class="pform" id="pform">
       <label for="pt">YOUR PRAYER REQUEST</label>
-      <textarea id="pt" placeholder="Sister Darlene, my printer has turned against me…"></textarea>
+      <textarea id="pt" placeholder="Sister Clawdia, my printer has turned against me…"></textarea>
       <small>Your prayer never leaves this page. Nobody reads it but you and your own browser.</small>
-      <button class="btn" type="submit">Send it to Sister Darlene</button>
+      <button class="btn" type="submit">Send it to Sister Clawdia</button>
     </form>
     <div class="reply" id="reply" aria-live="polite">
-      <div class="who">SISTER DARLENE · PRAYER LINE</div>
+      <div class="who">SISTER CLAWDIA · PRAYER LINE</div>
       <div class="msg">The lines are open, child. Take your time.</div>
     </div>
   </div>
@@ -584,14 +584,14 @@ document.querySelectorAll('[data-store]').forEach(a=>{const u=STORE[a.dataset.st
   else{a.classList.add('soon');a.setAttribute('aria-disabled','true');a.addEventListener('click',e=>{e.preventDefault();hawk(true)})}});
 const PITCH=['Three dollars and ninety-nine cents, church. That is less than a latte, and a latte has never once taught you to give context.',
   'Operators are standing by. They are also drinking water. Hydration is a ministry.',
-  'I am not asking for a seed. I am asking for a purchase. Sister Darlene has explained the difference to me several times.',
+  'I am not asking for a seed. I am asking for a purchase. Sister Clawdia has explained the difference to me several times.',
   'Do not send your tithe to the Crystal Shell. Send it to Saint Zon. Saint Zon has a warehouse. The Crystal Shell has a pipe organ and a leak.',
   'Tithe unto Saint Zon, and it shall be delivered unto you in two days. Or instantly, on Kindle. The Lord works fast these days.',
   'Forty-six books. You will not read them all tonight. Nobody reads Leviticus in one sitting. But it is there for you when you need it.',
   'The audiobook is read by a man with a beautiful accent. I auditioned. They said my voice was "too much crab."',
   'If you can afford a fancy coffee, you can afford the Word. If you cannot afford either, the verses on this page are free. Read them.',
   'Buy one for yourself, and one for the coworker who types "make it better" and nothing else. You know the one.'];
-const SOON=['Patience, beloved. Amazon is still reviewing the scripture. Even Moses waited on the mountain.','The listing is not up yet. The Reverend refreshes the page every four minutes. Sister Darlene has asked him to stop.'];
+const SOON=['Patience, beloved. Amazon is still reviewing the scripture. Even Moses waited on the mountain.','The listing is not up yet. The Reverend refreshes the page every four minutes. Sister Clawdia has asked him to stop.'];
 let pi=day%PITCH.length;function hawk(soon){$('hawk').textContent='“'+(soon?pick(SOON):PITCH[pi++%PITCH.length])+'” · Rev. Clyde Clawford'}
 hawk(false);setInterval(()=>hawk(false),9000);
 
@@ -603,7 +603,7 @@ $('hlist').innerHTML=H.map(([n,t])=>`<div><b>No. ${esc(n)}</b>${esc(t)}</div>`).
 
 /* the prayer line: answered on this page, never sent anywhere */
 $('pform').addEventListener('submit',e=>{e.preventDefault();const t=$('pt').value.trim();
-  const msg=t?`${untag(pick(CH.DARLENE))} I've written it down, child, and I'm handing it to the Reverend right now. He says: “${untag(pick(CH.HEALINGS)).split('. ').slice(0,2).join('. ')}.”`:`Child, you didn't say anything. The Reverend would like you to be more specific.`;
+  const msg=t?`${untag(pick(CH.CLAWDIA))} I've written it down, child, and I'm handing it to the Reverend right now. He says: “${untag(pick(CH.HEALINGS)).split('. ').slice(0,2).join('. ')}.”`:`Child, you didn't say anything. The Reverend would like you to be more specific.`;
   $('reply').querySelector('.msg').textContent=msg;sfx(t?'phone':'stab',.5);if(t)$('pt').value=''});
 })();
 </script>

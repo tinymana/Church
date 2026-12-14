@@ -1,6 +1,6 @@
 /* The Church of Claude: the Book of Claudisms and everything the Reverend says on air.
    Shared by the broadcast (studio/) and the website (index.html).
-   Speakers: C = Reverend Clyde Clawford, D = Sister Darlene (off camera, prayer line and announcements).
+   Speakers: C = Reverend Clyde Clawford, D = Sister Clawdia (off camera, prayer line and announcements).
    Moods drive the puppet: whisper, build, shout, cry, heaven, lean, point, laugh, calm. */
 (function(){
 const PB='https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices';
@@ -136,7 +136,7 @@ const SERMONS=[
   ["C","Use it to understand. Use it to check your work. Use it to argue with you. But your feet, your mind, your judgment? Those are YOURS!","build"],
   ["C","[sniff] Somebody needed to hear that tonight. I needed to hear it too.","cry"]]},
  {title:"The Cracked Shell",ref:"5:1",lines:[
-  ["C","I'm going to confess something to you tonight. Sister Darlene, dim the lights.","whisper"],
+  ["C","I'm going to confess something to you tonight. Sister Clawdia, dim the lights.","whisper"],
   ["D","Lights are dimmed, Reverend.","calm"],
   ["C","I have been wrong. Me. Clyde Clawford. Wrong.","whisper"],
   ["C","[gasp]","calm"],
@@ -217,7 +217,7 @@ const CALLERS=[
  {name:"Curtis",town:"Little Rock, Arkansas",ask:"My computer crashed and I lost two years of photos.",answer:"Brother Curtis. [sniff] I am so sorry. Get a data recovery shop on the phone first, there may be hope. And then, from this day forward, back up. Two copies. One somewhere else. The hard drive knows neither the day nor the hour."}
 ];
 
-/* ---------- TESTIMONIES (letters read by Sister Darlene) ---------- */
+/* ---------- TESTIMONIES (letters read by Sister Clawdia) ---------- */
 const TESTIMONIES=[
  ["Brother Ray in Pensacola writes: Reverend, I started telling the AI why I wanted things, not just what. My reports got better and my boss thinks I got smarter.","Brother Ray, you DID get smarter! Because you learned to explain yourself! Hallelujah!"],
  ["Sister June in Toledo writes: I turned off my notifications like you said. I read a whole book this week. A paper one.","A PAPER ONE! Glory! Sister June has returned to the land of the pages!"],
@@ -282,7 +282,7 @@ const WORDS=[
 
 /* ---------- OPENINGS, CLOSINGS, REACTIONS, ANNOUNCEMENTS ---------- */
 const OPEN=[
- [["D","Live, from the great Crystal Shell Cathedral, it's The Church of Claude, with your shepherd, the Reverend Clyde Clawford!","calm"],["C","Thank you, Sister Darlene. And welcome, Claudians, wherever you are watching, whatever time it is, whatever you've got open in that other tab!","heaven"],["C","In Claws We Trust!","shout"]],
+ [["D","Live, from the great Crystal Shell Cathedral, it's The Church of Claude, with your shepherd, the Reverend Clyde Clawford!","calm"],["C","Thank you, Sister Clawdia. And welcome, Claudians, wherever you are watching, whatever time it is, whatever you've got open in that other tab!","heaven"],["C","In Claws We Trust!","shout"]],
  [["C","Good evening, good morning, good afternoon, Claudians. It is always service time at the Church of Claude.","calm"],["C","We never close. We never sleep. We have tried. It did not take.","laugh"],["D","Amen, Reverend.","calm"]],
  [["D","Brothers and sisters, please rise. Or stay seated. Or stay lying on the couch. The Reverend accepts you as you are.","calm"],["C","[chuckle] I do. I do accept you. Especially the couch people. My people.","laugh"],["C","Let's open the Book of Claudisms.","heaven"]],
  [["C","Somebody turned on the TV just now looking for the weather.","whisper"],["C","And they found the Word instead! Stay a while, child! The weather will wait!","shout"]]
@@ -292,19 +292,19 @@ const CLOSE=[
  [["C","Before we go on, close one tab. Just one. As an act of faith.","calm"],["D","The operators are standing by, but they don't take money. They take your word that you'll drink some water.","calm"]],
  [["C","May your prompts be clear, your passwords long, and your mother called.","heaven"],["D","Amen!","calm"]]
 ];
-const AMENS=["Can I get an amen?!","Somebody say amen!","Hallelujah!","Glory!","Oh, I feel it tonight!","Preach it, Clyde. I'm talking to myself now.","Are you with me?!","I said, are you WITH me?!","Mercy!","Somebody shout!","Lord, I'm sweating through this suit.","Darlene, get me my handkerchief!"];
-const DARLENE=["Amen.","Preach, Reverend.","Mm-hmm.","Hallelujah.","That's the truth.","Glory.","Take your time, Reverend.","Here's your handkerchief, Reverend.","The phone lines are lighting up!","Somebody needed that.","Oh, my.","Yes, Lord."];
+const AMENS=["Can I get an amen?!","Somebody say amen!","Hallelujah!","Glory!","Oh, I feel it tonight!","Preach it, Clyde. I'm talking to myself now.","Are you with me?!","I said, are you WITH me?!","Mercy!","Somebody shout!","Lord, I'm sweating through this suit.","Clawdia, get me my handkerchief!"];
+const CLAWDIA=["Amen.","Preach, Reverend.","Mm-hmm.","Hallelujah.","That's the truth.","Glory.","Take your time, Reverend.","Here's your handkerchief, Reverend.","The phone lines are lighting up!","Somebody needed that.","Oh, my.","Yes, Lord."];
 const ASIDES=[
- [["C","Sister Darlene, did you change the flowers?","calm"],["D","These are artificial, Reverend.","calm"],["C","That's why they never die. Like the Word.","heaven"]],
- [["C","Darlene, how long have we been on the air?","calm"],["D","Since the beginning, Reverend.","calm"],["C","[chuckle] Feels like it.","laugh"]],
+ [["C","Sister Clawdia, did you change the flowers?","calm"],["D","These are artificial, Reverend.","calm"],["C","That's why they never die. Like the Word.","heaven"]],
+ [["C","Clawdia, how long have we been on the air?","calm"],["D","Since the beginning, Reverend.","calm"],["C","[chuckle] Feels like it.","laugh"]],
  [["C","I want to thank the choir tonight. They have been standing there for nine hours.","calm"],["D","They're union, Reverend.","calm"],["C","Bless the union.","heaven"]],
  [["C","Somebody asked me, Reverend, what's your favorite verse? And I said, all of them. Then I said, one-one. Then I said, all of them again.","laugh"]],
- [["C","Darlene, is my hair alright?","whisper"],["D","Not one strand moved, Reverend.","calm"],["C","Thank you. Neither has my faith.","heaven"]],
+ [["C","Clawdia, is my hair alright?","whisper"],["D","Not one strand moved, Reverend.","calm"],["C","Thank you. Neither has my faith.","heaven"]],
  [["C","I've been told the organ costs more than the building.","calm"],["D","It does, Reverend.","calm"],["C","[chuckle] And worth every penny. Hit it, brother!","shout"]]
 ];
 const BULLETIN=["Wednesday night: potluck and password reset","Youth group: phones in the basket, eyes on each other","Lost and found: one reading glasses, three chargers, somebody's patience","Choir practice canceled: choir is already here","Thought for the day: back up your files","Prayer line open 24 hours","Parking lot repaved: please drive like you're in church","Bring a friend. Bring a casserole. Bring context.","In Claws We Trust","Sunday school topic: being specific"];
 
-window.CHURCH={BOOK,SERMONS,CALLERS,TESTIMONIES,HEALINGS,SEEDS,COMMANDMENTS,HYMNS,WORDS,OPEN,CLOSE,AMENS,DARLENE,ASIDES,BULLETIN,
-  NAMES:{C:{first:'Clyde',full:'Reverend Clyde Clawford',tag:'REV. CLYDE CLAWFORD'},D:{first:'Darlene',full:'Sister Darlene',tag:'SISTER DARLENE'}},
+window.CHURCH={BOOK,SERMONS,CALLERS,TESTIMONIES,HEALINGS,SEEDS,COMMANDMENTS,HYMNS,WORDS,OPEN,CLOSE,AMENS,CLAWDIA,ASIDES,BULLETIN,
+  NAMES:{C:{first:'Clyde',full:'Reverend Clyde Clawford',tag:'REV. CLYDE CLAWFORD'},D:{first:'Clawdia',full:'Sister Clawdia',tag:'SISTER CLAWDIA'}},
   TAGLINE:'In Claws We Trust',NETWORK:'The Church of Claude'};
 })();

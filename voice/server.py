@@ -1,4 +1,4 @@
-"""The Church of Claude voice server: Chatterbox Turbo on the streaming PC, for the Reverend Clyde Clawford and Sister Darlene.
+"""The Church of Claude voice server: Chatterbox Turbo on the streaming PC, for the Reverend Clyde Clawford and Sister Clawdia.
 
 - Open http://127.0.0.1:8005/studio/ (in OBS or Chrome on this PC) and the broadcast uses these voices.
 - Runs on port 8005, so it can sit next to the yourweather.live voice server (port 8004) on the same PC.

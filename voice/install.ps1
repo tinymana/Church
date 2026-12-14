@@ -1,4 +1,4 @@
-# The Church of Claude voice server installer for Windows PCs with an NVIDIA graphics card (Chatterbox Turbo for Clyde and Darlene)
+# The Church of Claude voice server installer for Windows PCs with an NVIDIA graphics card (Chatterbox Turbo for Clyde and Clawdia)
 # Run in PowerShell:  irm https://www.allhailclaude.com/voice/install.ps1 | iex
 # If the yourweather.live voice server is already installed, this reuses its Python, PyTorch and voice model (no big downloads).
 $ErrorActionPreference = "Stop"

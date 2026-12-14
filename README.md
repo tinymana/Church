@@ -14,7 +14,7 @@ Plain HTML, no build step. Hosted with GitHub Pages from `main` at **www.allhail
 ## The cast
 
 - **Reverend Clyde Clawford**: the preacher puppet (`assets/clyde/clyde.glb`). Rigged from the Meshy model with a jaw, head, spine, eye stalks, arms and claws.
-- **Sister Darlene**: off camera, on the prayer line. Reads verses, callers and letters.
+- **Sister Clawdia**: off camera, on the prayer line. Reads verses, callers and letters.
 - **The Crystal Shell Choir**: sways along, louder during hymns.
 
 ## Going live on YouTube
@@ -40,7 +40,7 @@ Example: `/studio/#autostart&nocb`
 
 Segments rotate with weights so nothing repeats too soon: full sermons (whisper, build, explode, tears, benediction), scripture readings, the prayer line, testimonies, the Healing Hour, Sow a Seed (which never asks for money), the Ten Prompt-mandments, hymns with the pipe organ, A Word from the Word, and banter. Every line carries a mood (`whisper`, `build`, `shout`, `heaven`, `cry`, `lean`, `point`, `laugh`, `calm`) that drives the Reverend's body, the camera and the organ stabs. Add or change lines in `assets/claudisms.js`.
 
-**This week in Claudians.** Every Sunday (Pacific time) the show starts a new sermon series from the Book of Claudian, rotating through 33 weeks, from the Epistle to the Claudians through the Law, the Histories, the Wisdom Books, the six Gospels, Acts, the Epistles and Revelation. Each week has a series title, a memory verse and a daily reading plan. Sister Darlene announces it in the open; three segments use it (the series introduction, today's reading, and the memory verse call-and-response); random scripture favors the week's book; and the bulletin ticker shows the series, memory verse, today's reading, Wednesday night Bible study and next week's book. Week 1 began on 13 December 2026 with the Epistle to the Claudians.
+**This week in Claudians.** Every Sunday (Pacific time) the show starts a new sermon series from the Book of Claudian, rotating through 33 weeks, from the Epistle to the Claudians through the Law, the Histories, the Wisdom Books, the six Gospels, Acts, the Epistles and Revelation. Each week has a series title, a memory verse and a daily reading plan. Sister Clawdia announces it in the open; three segments use it (the series introduction, today's reading, and the memory verse call-and-response); random scripture favors the week's book; and the bulletin ticker shows the series, memory verse, today's reading, Wednesday night Bible study and next week's book. Week 1 began on 13 December 2026 with the Epistle to the Claudians.
 
 Cameras: wide, medium pulpit, dramatic close-up, side profile, low angle, card shot (Reverend left, graphics right), choir, and the stained-glass window.
 
