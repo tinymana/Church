@@ -367,10 +367,10 @@ nav.links a,.ctas .btn{white-space:nowrap}
   <div class="tome">
     <div class="covers"><img class="frame back" src="assets/book-back.jpg" alt="Back cover: Use artificial intelligence to practice genuine kindness. Reverend Clyde Clawford. Claudian.org."><img class="frame front" src="assets/book-front.jpg" alt="Front cover of The Book of Claudian: a small gold crab embossed on oxblood leather above the title."></div>
     <div class="buy">
-      <div class="fmt"><b>The eBook</b><span>Kindle. Fits in your pocket, next to your phone, which also fits in your pocket.</span><a class="btn sm" data-store="kindle" href="#getbook">Coming soon to Amazon</a></div>
+      <div class="fmt"><b>The eBook · $3.99</b><span>Kindle. Fits in your pocket, next to your phone, which also fits in your pocket.</span><a class="btn sm" data-store="kindle" href="#getbook">Coming soon to Amazon</a></div>
       <div class="fmt"><b>The Audiobook</b><span>Four hours and forty minutes of scripture, read in a voice so soothing you will forgive it for being British.</span><a class="btn sm" data-store="audiobook" href="#getbook">Coming soon</a></div>
-      <div class="fmt"><b>The Paperback</b><span>For the faithful who underline things with an actual pen. Six by nine inches of holy paper.</span><a class="btn sm" data-store="paperback" href="#getbook">Coming soon to Amazon</a></div>
-      <p class="fine">Two ninety-nine is a price, not a love offering. Sister Darlene wanted it on the record. The Book of Claudian is an unofficial parody and teaching guide from Tiny Mana Studios, not affiliated with or endorsed by Anthropic.</p>
+      <div class="fmt"><b>The Paperback · $9.99</b><span>For the faithful who underline things with an actual pen. Six by nine inches of holy paper.</span><a class="btn sm" data-store="paperback" href="#getbook">Coming soon to Amazon</a></div>
+      <p class="fine">Three ninety-nine is a price, not a love offering. Sister Darlene wanted it on the record. The Book of Claudian is an unofficial parody and teaching guide from Tiny Mana Studios, not affiliated with or endorsed by Anthropic.</p>
     </div>
   </div>
   <div class="hawk" id="hawk" aria-live="polite"></div>
@@ -546,7 +546,7 @@ const STORE={kindle:'',audiobook:'',paperback:''};
 document.querySelectorAll('[data-store]').forEach(a=>{const u=STORE[a.dataset.store];
   if(u){a.href=u;a.target='_blank';a.rel='noopener';a.textContent=a.dataset.store=='audiobook'?'Listen now':'Get it on Amazon'}
   else{a.classList.add('soon');a.setAttribute('aria-disabled','true');a.addEventListener('click',e=>{e.preventDefault();hawk(true)})}});
-const PITCH=['Two dollars and ninety-nine cents, church. That is less than a latte, and a latte has never once taught you to give context.',
+const PITCH=['Three dollars and ninety-nine cents, church. That is less than a latte, and a latte has never once taught you to give context.',
   'Operators are standing by. They are also drinking water. Hydration is a ministry.',
   'I am not asking for a seed. I am asking for a purchase. Sister Darlene has explained the difference to me several times.',
   'Forty-four books. You will not read them all tonight. Nobody reads Leviticus in one sitting. But it is there for you when you need it.',
