@@ -117,7 +117,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-13 · 11</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 12</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -127,6 +127,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
 <script src="../assets/claudisms.js"></script>
 <script src="../assets/claudians.js"></script>
+<script src="../assets/store.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -617,10 +618,35 @@ function segPlug(){const out=[L('C',pick(PLUG.IN),'build',{ad:1,sfx:'register',s
   PLUG.BODY.slice().sort(()=>Math.random()-.5).slice(0,2).forEach((t,i)=>out.push(L('C',t,i?'shout':'build',{ad:1,shot:pick(['medium','wide','low'])})));
   if(Math.random()<.5)out.push(L('D','Reverend, you have to tell them it is a purchase, not a tithe.','calm',{ad:1,shot:'wide'}),L('C','It is a purchase, not a tithe. Sister Darlene\'s lawyer is watching. Hi, Gary.','laugh',{ad:1,shot:'medium'}));
   out.push(L('C',pick(PLUG.OUT),'laugh',{shot:'medium',after:'register'}));return out}
+/* launch day: once Amazon approves, STORE.kindle (assets/store.js) gets the link and Clyde reads the newest scripture.
+   Launch week (7 days from STORE.launched) it comes right after the opening and often after that; then now and then. */
+const STOREX=window.STORE||{},LAUNCH=(()=>{if(!STOREX.kindle)return{on:false,w:0};
+  const d=STOREX.launched?Math.floor((Date.now()-new Date(STOREX.launched+'T00:00:00-08:00'))/864e5):null,week=d!==null&&d>=0&&d<7;
+  return{on:true,days:d,week,w:week?5:STOREX.launched?1:2}})();
+const ZON11='And on the seventh day, the Reverend refreshed his KDP dashboard. And behold, his status had changed from In Review to Live. And it was good.';
+const LAUNCHG={type:'verse',v:{kick:'A NEW BOOK HAS BEEN ADDED TO THE CANON',head:'SAINT ZON 1:1',verse:ZON11,foot:'NOW LIVE AT SAINT ZON · KINDLE $3.99 · PAPERBACK $9.99'}};
+const LAUNCH_IN=[['Church. Church! Darlene, cut the organ.','The organ is cut, Reverend. Are you all right? You are sweating through the suit.'],
+  ['Hold everything. Darlene, hold everything. Hold the choir, hold the camera, hold my calls.','You don\'t get calls, Reverend. You get prayer requests and the man from the parking lot.'],
+  ['Brothers and sisters, I have been handed a new scripture this morning. It is still warm.','Reverend, that is a printout from your laptop.']];
+const LAUNCH_AFTER=[['Reverend, you refreshed that dashboard four hundred times.','Four hundred and twelve. The Lord counts every one. So does Saint Zon.'],
+  ['Reverend, you were up all night.','I was keeping vigil, Darlene. Like the shepherds. The shepherds also refreshed.'],
+  ['Reverend, is it true you cried in the parking lot?','Those were tears of joy, Darlene. And the sprinklers came on.']];
+function segLaunch(){const [cin,din]=pick(LAUNCH_IN),[da,ca]=pick(LAUNCH_AFTER),g=LAUNCHG;
+  const late=LAUNCH.days!==null&&LAUNCH.days>=7;
+  const out=[L('C',late?pick(['Church, every so often I like to read the newest book of the Bible again. For the newcomers. And for me.','Darlene, put up the verse. You know the one. The good one.']):cin,'shout',{pre:'stab',shot:'medium'})];
+  if(!late)out.push(L('D',din,'calm',{shot:'wide'}));
+  out.push(L('C','A reading. From the newest book in the canon. Close your eyes. No, open them. There is a graphic.','build',{gfx:g,shot:'card',pre:'heaven'}),
+    L('C','The Book of Saint Zon, chapter one, verse one. And on the seventh day, the Reverend refreshed his K D P dashboard. And behold, his status had changed from In Review to Live. And it was good.','whisper',{gfx:g,shot:'card',after:'choir'}),
+    L('C',late?'It is still live, church. Saint Zon is still delivering. Saint Zon never sleeps. Saint Zon has a warehouse in Ohio that has never once seen darkness.':'It is live, church! The Book of Claudian is live at Saint Zon! Hallelujah!','shout',{ad:1,sfx:'register',shot:'low',after:'applause'}));
+  PLUG.BODY.slice().sort(()=>Math.random()-.5).slice(0,1).forEach(t=>out.push(L('C',t,'build',{ad:1,shot:'medium'})));
+  out.push(L('D',da,'calm',{ad:1,shot:'wide'}),L('C',ca,'laugh',{ad:1,shot:'medium'}),L('C',pick(PLUG.OUT),'laugh',{shot:'medium',after:'register'}));
+  return out}
 const lines=arr=>arr.map(([w,t,m])=>L(w,t,m));
 let segHist=[],segN=0;
 const WEIGHT={sermon:9,verse:6,reading:7,series:4,memory:2,caller:7,testimony:4,healing:4,seed:3,commandments:2,hymn:3,word:4,aside:4,plug:3};
+if(LAUNCH.on)WEIGHT.launch=LAUNCH.w;
 function pickSeg(){segN++;if(segN==1||segN%36==0)return'open';if(segN%36==35)return'close';
+  if(LAUNCH.week&&segN==2){segHist.push('launch');return'launch'}
   const recent=new Set(segHist.slice(-4)),opts=Object.entries(WEIGHT).filter(([k])=>(CL||!['reading','series','memory'].includes(k))&&!recent.has(k)||k=='sermon'&&segHist.slice(-2).indexOf('sermon')<0);
   let r=Math.random()*opts.reduce((a,[,w])=>a+w,0);for(const [k,w] of opts){r-=w;if(r<=0){segHist.push(k);return k}}return'sermon'}
 function nextSeg(){const k=pickSeg();
@@ -628,7 +654,7 @@ function nextSeg(){const k=pickSeg();
     if(CL){const w=week();o.push(L('D',`This week in Claudians, we focus on ${lcThe(w.s.title)}. The sermon series is ${w.s.series}, and today's reading is ${w.today.map(c=>c.ref).join(' and ')}.`,'calm',{shot:'wide'}))}return o}
   if(k=='close'){const c=lines(pick(CH.CLOSE));c[c.length-1].after='bell';return c}
   if(k=='aside')return lines(pick(CH.ASIDES));
-  return({sermon:segSermon,verse:segVerse,reading:segReading,series:segSeries,memory:segMemory,caller:segCaller,testimony:segTestimony,healing:segHealing,seed:segSeed,commandments:segCommandments,hymn:segHymn,word:segWord,plug:segPlug})[k]()}
+  return({sermon:segSermon,verse:segVerse,reading:segReading,series:segSeries,memory:segMemory,caller:segCaller,testimony:segTestimony,healing:segHealing,seed:segSeed,commandments:segCommandments,hymn:segHymn,word:segWord,plug:segPlug,launch:segLaunch})[k]()}
 
 /* ======================= ON-SCREEN GRAPHICS ======================= */
 const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -773,7 +799,7 @@ for(const w of['C','D']){const sel=$('v'+w),pit=$('p'+w);
   sel.addEventListener('change',()=>{VSET[w].voice=sel.value;saveV()});pit.addEventListener('input',()=>{VSET[w].pitch=+pit.value;saveV()});
   $('t'+w).addEventListener('click',async()=>{unlockAudio();if(!K.ready&&!CB.ok){vs('Voices are still loading…');return}
     await speakNeural({who:w,mood:'build',text:w=='C'?"I'm the Reverend Clyde Clawford, and I want to hear an amen!":"Live from the Crystal Shell Cathedral, it's the Church of Claude!"})})}
-if(OPTS.has("debug"))window.__coc={showAd,hideAd,segPlug,week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
+if(OPTS.has("debug"))window.__coc={showAd,hideAd,segPlug,segLaunch,LAUNCH,week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
 ticker();setInterval(ticker,30*60e3);cut('wide');requestAnimationFrame(tick);loadKokoro();findCB();
 if(OPTS.has('autostart'))begin();
 })();

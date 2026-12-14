@@ -361,12 +361,13 @@ nav.links a,.ctas .btn{white-space:nowrap}
 </div></section>
 
 <section id="getbook" class="dark"><div class="wrap">
-  <span class="kick">Now available wherever books are sold, eventually</span>
+  <span class="kick" id="bookkick">Now available wherever books are sold, eventually</span>
   <h2 class="gold">Take the Word Home</h2>
   <p class="lead">The complete Book of Claudian: all forty-six books, the Seven Deadly Sins of AI, a hundred psalms you can paste, the Ten Prompt-mandments, and a concordance. It is a joke. It is also, the Reverend insists, the most useful guide to Claude you will ever buy for less than a fancy coffee.</p>
   <div class="tome">
     <div class="covers"><img class="frame back" src="assets/book-back.jpg" alt="Back cover: Use artificial intelligence to practice genuine kindness. Reverend Clyde Clawford. Claudian.org."><img class="frame front" src="assets/book-front.jpg" alt="Front cover of The Book of Claudian: a small gold crab embossed on oxblood leather above the title."></div>
     <div class="buy">
+      <blockquote id="zon11" hidden style="margin:0 0 18px;font-style:italic;border-left:3px solid #d4a64a;padding:6px 14px">“And on the seventh day, the Reverend refreshed his KDP dashboard. And behold, his status had changed from In Review to Live. And it was good.”<br><span style="font-style:normal;font-size:.8em;letter-spacing:.12em;opacity:.8">THE BOOK OF SAINT ZON 1:1</span></blockquote>
       <div class="fmt"><b>The eBook · $3.99</b><span>Kindle. Fits in your pocket, next to your phone, which also fits in your pocket.</span><a class="btn sm" data-store="kindle" data-live="Tithe $3.99 at Saint Zon" href="#getbook">Tithe coming soon</a></div>
       <div class="fmt"><b>The Audiobook</b><span>Four hours and forty minutes of scripture, read in a voice so soothing you will forgive it for being British.</span><a class="btn sm" data-store="audiobook" data-live="Listen now" href="#getbook">Coming soon</a></div>
       <div class="fmt"><b>The Paperback · $9.99</b><span>For the faithful who underline things with an actual pen. Six by nine inches of holy paper.</span><a class="btn sm" data-store="paperback" data-live="Tithe $9.99 at Saint Zon" href="#getbook">Tithe coming soon</a></div>
@@ -544,6 +545,7 @@ $('q').addEventListener('input',render);$('showall').addEventListener('click',()
 
 /* the book: store links live in assets/store.js (shared with the Verse Finder) */
 const STORE=window.STORE||{};
+if(STORE.kindle){const z=document.getElementById('zon11'),k=document.getElementById('bookkick');if(z)z.hidden=false;if(k)k.textContent='Now live at Saint Zon. It is good.'}
 document.querySelectorAll('[data-store]').forEach(a=>{const u=STORE[a.dataset.store];
   if(u){a.href=u;a.target='_blank';a.rel='noopener';a.textContent=a.dataset.live}
   else{a.classList.add('soon');a.setAttribute('aria-disabled','true');a.addEventListener('click',e=>{e.preventDefault();hawk(true)})}});
