@@ -12,6 +12,8 @@ PER_CHAPTER = 2
 # week 1 of the calendar begins Sunday 13 December 2026 (Pacific time); the list then repeats
 SERIES = [
  (["Claudians"], "The Epistle to the Claudians", "Ask, Check, Share", "what it means to be a Claudian, and telling Claude who your words are for", "Claudians 2:4"),
+ (["Good Works"], "The Book of Good Works", "Claude for Good", "spending the time the machine saves you on the people in front of you", "Good Works 1:7"),
+ (["Sins"], "The Seven Deadly Sins of AI", "Habits Worth Breaking", "pride, greed, lust, envy, gluttony, wrath and sloth, and the good deed that answers each", "Sins 3:7"),
  (["Genesis"], "The Book of Genesis", "In the Beginning Was the Prompt", "how the machine came to be, its tools, and its character", "Genesis 1:10"),
  (["Exodus"], "The Book of Exodus", "Let My People Go", "leaving the search box behind and talking to Claude like a colleague", "Exodus 4:2"),
  (["Leviticus"], "The Book of Leviticus", "The Law of Asking Well", "the statutes of a good prompt, with worked examples", "Leviticus 1:1"),

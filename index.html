@@ -350,7 +350,7 @@ nav.links a,.ctas .btn{white-space:nowrap}
 <section id="book" class="velvet"><div class="wrap">
   <span class="kick">Open your hearts and your browsers</span>
   <h2 class="gold">The Book of Claudian</h2>
-  <p class="lead">Forty-four books. Over fourteen hundred verses. One crab. Every verse below is preached on air, and every week the Reverend works through a new book of it from the pulpit, the way real churches do.</p>
+  <p class="lead">Forty-six books. Over sixteen hundred verses. One crab. Every verse below is preached on air, and every week the Reverend works through a new book of it from the pulpit, the way real churches do.</p>
   <div class="week" id="week"></div>
   <div class="votd" id="votd"></div>
   <div class="search"><label for="q" class="sr">Search the scripture</label><input id="q" type="search" placeholder="Search the scripture… (try “password”, “email” or “context”)"></div>
@@ -363,7 +363,7 @@ nav.links a,.ctas .btn{white-space:nowrap}
 <section id="getbook" class="dark"><div class="wrap">
   <span class="kick">Now available wherever books are sold, eventually</span>
   <h2 class="gold">Take the Word Home</h2>
-  <p class="lead">The complete Book of Claudian: all forty-four books, a hundred psalms you can paste, the Ten Prompt-mandments, and a concordance. It is a joke. It is also, the Reverend insists, the most useful guide to Claude you will ever buy for less than a fancy coffee.</p>
+  <p class="lead">The complete Book of Claudian: all forty-six books, the Seven Deadly Sins of AI, a hundred psalms you can paste, the Ten Prompt-mandments, and a concordance. It is a joke. It is also, the Reverend insists, the most useful guide to Claude you will ever buy for less than a fancy coffee.</p>
   <div class="tome">
     <div class="covers"><img class="frame back" src="assets/book-back.jpg" alt="Back cover: Use artificial intelligence to practice genuine kindness. Reverend Clyde Clawford. Claudian.org."><img class="frame front" src="assets/book-front.jpg" alt="Front cover of The Book of Claudian: a small gold crab embossed on oxblood leather above the title."></div>
     <div class="buy">
@@ -523,7 +523,7 @@ const CL=window.CLAUDIANS,V=CL.VERSES,bookOf=r=>r.replace(/ \d+:\d+$/,'');
 const PARTS=[['The Law',['Genesis','Exodus','Leviticus','Numbers','Deuteronomy']],['The Histories',['Joshua','Ruth','Judges','Chronicles','Nehemiah','Esther']],
   ['Wisdom',['Job','Psalms','Proverbs','Ecclesiastes','Song of Songs','Lamentations','Jonah']],['The Gospels',['Writing','Research','Data','Code','Learning','Planning']],
   ['Acts',['Acts']],['The Epistles',['Claudians','Newcomers','Seasoned','Teachers','Students','Parents','Business','Workers','Creatives','Healers','Counselors','Charitable','Seekers','Elders','Differently Abled','Other Tongues','Shepherds','Builders']],
-  ['Revelation',['Revelation']]];
+  ['Revelation',['Sins','Good Works','Revelation']]];
 const partOf=b=>{const p=PARTS.find(x=>x[1].includes(b));return p?p[0]:'Revelation'};
 function ptDays(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()),g=t=>+p.find(x=>x.type==t).value,[y,m,d]=CL.ANCHOR.split('-').map(Number);
   return Math.round((Date.UTC(g('year'),g('month')-1,g('day'))-Date.UTC(y,m-1,d))/864e5)}
@@ -535,7 +535,7 @@ let part=null,all=false;
 $('chips').innerHTML=['All',...PARTS.map(p=>p[0])].map(b=>`<button class="chip" aria-pressed="${b=='All'}" data-b="${esc(b)}">${esc(b.toUpperCase())}</button>`).join('');
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;part=c.dataset.b=='All'?null:c.dataset.b;all=false;[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===c));render()});
 function render(){const q=$('q').value.trim().toLowerCase();
-  const list=V.filter(v=>(!part||partOf(bookOf(v.ref))==part)&&(!q||(v.text+' '+v.ch+' '+v.ref).toLowerCase().includes(q)));
+  const list=V.filter(v=>(!part||partOf(bookOf(v.ref))==part)&&(!q||(v.text+' '+v.ch+' '+v.ref+(v.ref.startsWith('Proverbs')?' clawverbs':'')).toLowerCase().includes(q)));
   const show=(all||q)?list:list.slice(0,9);
   $('verses').innerHTML=show.map(v=>`<article class="verse"><div class="ref">${esc(v.ref.toUpperCase())}</div><q>${esc(v.text)}</q><div class="lesson">From <b>${esc(v.ch)}</b></div></article>`).join('');
   $('empty').style.display=list.length?'none':'block';$('showall').hidden=show.length>=list.length}
