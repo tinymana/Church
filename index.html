@@ -226,6 +226,14 @@ footer{padding:50px 0 70px;color:var(--mute);font-size:14px;text-align:center;ba
 footer .motto{font:900 26px/1 Cinzel;letter-spacing:4px;margin-bottom:16px}
 footer img{width:120px;margin:0 auto 14px}
 
+/* spacing: the hero text and buttons stay between the curtains, and the menu never wraps */
+nav.links a,.ctas .btn{white-space:nowrap}
+.hero .in{max-width:none;padding:0 calc(15vw + 18px)}
+.hero .sub{max-width:680px}
+.shout{font-size:clamp(28px,4.6vw,62px)}
+.logo{width:min(500px,60vw)}
+@media (max-width:1240px){header.top .wrap{gap:12px}.brand b{font-size:16px;letter-spacing:1px}nav.links{gap:14px}nav.links a{font-size:11px;letter-spacing:1.5px}.snd .lg{display:none}}
+@media (min-width:761px) and (max-width:1000px){.brand b{display:none}}
 @media (max-width:900px){.rev,.tote,.prayer,.posterrow,.hymns{grid-template-columns:1fr}.rev h2,.posterrow h2,h2.l,.kick.l{text-align:center}.halo{max-width:360px;margin:0 auto}.faq{grid-template-columns:1fr}.posterrow img{max-width:min(420px,100%);margin:0 auto}}
 @media (max-width:760px){nav.links a,.lg{display:none}.badge .sm{display:inline}.hero .in{padding:0 10%}.hero .sub{font-size:16px}header.top .wrap{gap:8px}.brand img{width:38px;height:38px}.brand b{font-size:15px}.tablets{grid-template-columns:1fr}.counters small{font-size:9px;letter-spacing:1px}.curtain{width:9%}.btn{font-size:14px;padding:15px 20px}.hlist{columns:1}.rays{top:250px}section{padding:60px 0}.tv{aspect-ratio:4/3}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
