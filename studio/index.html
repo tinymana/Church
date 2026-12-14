@@ -327,9 +327,10 @@ loadClyde();
 
 /* ======================= THE BLENDER CATHEDRAL =======================
    assets/set/church_set.glb, exported from Church_of_Claude.blend (Reverend, lights and cameras left out).
-   On computers it replaces the built-in set; phones and #oldset keep the built-in one. */
-function loadSet(){if(SMALL_DEV||OPTS.has('oldset')||!THREE.GLTFLoader)return;
-  const urls=[ASSET+'set/church_set.glb'].concat(ASSET.startsWith('http')?['../assets/set/church_set.glb']:[]);let n=0;
+   It replaces the built-in set everywhere; phones and tablets get church_set_lite.glb (160k faces), and #oldset keeps the built-in set. */
+function loadSet(){if(OPTS.has('oldset')||!THREE.GLTFLoader)return;
+  const file=SMALL_DEV?'set/church_set_lite.glb':'set/church_set.glb';
+  const urls=[ASSET+file].concat(ASSET.startsWith('http')?['../assets/'+file]:[]);let n=0;
   const go=()=>new THREE.GLTFLoader().load(urls[n],gl=>{
     const keep=new Set([CLYDE.wrap,dust,...BEAMS.map(b=>b.m)]);
     for(const o of scene.children)if(!keep.has(o)&&!o.isLight&&o.type!=='Object3D')o.visible=false;
