@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 31</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 32</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -915,13 +915,16 @@ async function perform(l){const parts=chunksOf(untag(spoken(l.text))),takes=[];l
     takes.push([d.subarray(s0,s1),i<parts.length-1?Math.round(sr*pauseAfter(parts[i])):Math.round(sr*.04)])}
   const lead=Math.round(sr*.03),n=takes.reduce((t,[d,p])=>t+d.length+p,lead),out=new Float32Array(n);let o=lead;for(const [d,p] of takes){out.set(d,o);o+=d.length+p}return{audio:out,sampling_rate:sr}}
 const GAIN={whisper:.62,shout:1.15,heaven:1.05};
+/* even out the voices: every line is brought to the same speech loudness (RMS of the voiced samples), so Clyde and Clawdia match
+   whichever engine or reference clip made them; the mood gains above still apply on top. Peaks are kept under full scale. */
+const VOICE_RMS=.085;function levelOf(x){let e=0,n=0,pk=0;for(let i=0;i<x.length;i+=2){const v=Math.abs(x[i]);if(v>pk)pk=v;if(v>.01){e+=v*v;n++}}if(n<200)return 1;const r=Math.sqrt(e/n);return Math.max(.3,Math.min(3,VOICE_RMS/r,.97/Math.max(pk,1e-4)))}
 let ENGINE='none';
 async function speakNeural(l){let a=null;
-  if(CB.ok){const c=synthC(l);a=await Promise.race([c,wait(l._wait||1400).then(()=>'late')]);if(a==='late'||!a){l._dead=true;CB.fb++;a=null}else{ENGINE='chatterbox';CB.said++}}
+  if(CB.ok){const c=synthC(l);a=await Promise.race([c,wait(l._wait||(l.who=='D'?6000:1400)).then(()=>'late')]);if(a==='late'||!a){l._dead=true;CB.fb++;a=null}else{ENGINE='chatterbox';CB.said++}}
   if(!a){a=await synthK(l);if(a)ENGINE='neural'}
   const ctx=audioCtx();if(!a||!a.audio||!ctx||!sound)return false;
   const b=ctx.createBuffer(1,a.audio.length,a.sampling_rate);b.copyToChannel(a.audio,0);const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=b;
-  src.playbackRate.value=a.cb?1:VSET[l.who].pitch;g.gain.value=GAIN[l.mood]||1;src.connect(g);g.connect(K.an);
+  src.playbackRate.value=a.cb?1:VSET[l.who].pitch;g.gain.value=(GAIN[l.mood]||1)*levelOf(a.audio);src.connect(g);g.connect(K.an);
   const rate=src.playbackRate.value,t0=ctx.currentTime+.06;K.who=l.who;K.track={who:l.who,t0,rate,m:mouthTrack(a.audio,a.sampling_rate)};
   await new Promise(r=>{src.onended=r;src.start(t0);setTimeout(r,b.duration/rate*1000+1500)});K.who=null;K.track=null;return true}
 function speakBasic(l){const words=l.text.split(/\s+/).length,est=Math.max(1800,words*380);if(!sound||!tts)return wait(est);if(!voices.length)loadV();
