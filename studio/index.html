@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 24</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 26</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -354,7 +354,9 @@ loadClyde();
 /* ======================= SISTER CLAWDIA'S PRAYER LINE ROOM =======================
    assets/clawdia/clawdia.glb (same rig as Clyde). She is not on the Reverend's stage: she works the phones in her own
    little 1980s call room, built off to the side of the cathedral, and the broadcast cuts there whenever she talks. #noclawdia leaves her off. */
-const ROOM=new THREE.Group(),RX=70,RZ=0;ROOM.position.set(RX,0,RZ);scene.add(ROOM);
+/* her room is its own scene, drawn only when the camera is in it, so its lights cost the cathedral nothing */
+const RSCENE=new THREE.Scene();RSCENE.background=new THREE.Color('#1a0d10');RSCENE.add(new THREE.HemisphereLight('#ffe9d6','#3a1424',.55));
+const ROOM=new THREE.Group(),RX=70,RZ=0;ROOM.position.set(RX,0,RZ);RSCENE.add(ROOM);
 {const wood=canvasTex(512,256,(x,W,H)=>{x.fillStyle='#5a3418';x.fillRect(0,0,W,H);for(let i=0;i<W;i+=32){x.fillStyle=i%64?'#6b3f1f':'#4e2c13';x.fillRect(i,0,30,H);x.fillStyle='#2e1808';x.fillRect(i+30,0,2,H)}
     for(let k=0;k<400;k++){x.fillStyle='rgba(30,12,4,.12)';x.fillRect(Math.random()*W,Math.random()*H,1,6+Math.random()*30)}});
   wood.wrapS=wood.wrapT=THREE.RepeatWrapping;wood.repeat.set(3,1);
@@ -391,12 +393,12 @@ const ROOM=new THREE.Group(),RX=70,RZ=0;ROOM.position.set(RX,0,RZ);scene.add(ROO
   for(let i=0;i<5;i++)mesh(new THREE.BoxGeometry(.5,.02,.32),STD(['#fff8e7','#ffe3f1','#e7f6ff'][i%3]),-.65+i*.02,.91+i*.021,1.25,ROOM).rotation.y=(Math.random()-.5)*.3;
   /* warm lamp light, a soft key from the camera side, and a pink glow from the sign */
   const pl=new THREE.PointLight('#ffd49a',1.6,9,1.6);pl.position.set(-1.55,1.7,.6);ROOM.add(pl);
-  const key=new THREE.SpotLight('#fff1e0',1.5,16,.7,.6,1.2);key.position.set(1.6,3.8,6.2);key.target.position.set(RX,1.6,RZ+.3);ROOM.add(key);scene.add(key.target);
+  const key=new THREE.SpotLight('#fff1e0',1.5,16,.7,.6,1.2);key.position.set(1.6,3.8,6.2);key.target.position.set(RX,1.6,RZ+.3);ROOM.add(key);RSCENE.add(key.target);
   const pk=new THREE.PointLight('#ff6fb8',.9,7,1.6);pk.position.set(0,3.4,-1.1);ROOM.add(pk);
   const fill=new THREE.PointLight('#9fd8ff',.35,10,1.6);fill.position.set(-3,2.5,4);ROOM.add(fill)}
 const CLAWDIA={who:'D',ready:false,bones:{},wrap:new THREE.Group(),talk:false,mood:'calm',heldMood:'calm',look:0,blink:3,hanky:null,cur:null,stalkV:[0,0],stalkA:[0,0],prevHead:0,
   scale:()=>CS*.92,floor:.3,rot0:0,ph:1.7};
-CLAWDIA.wrap.position.set(RX,CLAWDIA.floor+.95*CLAWDIA.scale(),RZ+.05);CLAWDIA.wrap.scale.setScalar(CLAWDIA.scale());scene.add(CLAWDIA.wrap);
+CLAWDIA.wrap.position.set(RX,CLAWDIA.floor+.95*CLAWDIA.scale(),RZ+.05);CLAWDIA.wrap.scale.setScalar(CLAWDIA.scale());RSCENE.add(CLAWDIA.wrap);
 function loadClawdia(){if(OPTS.has('noclawdia')||!THREE.GLTFLoader)return;
   const file=(SMALL_DEV?'clawdia/clawdia_lite.glb':'clawdia/clawdia.glb')+'?v=2',urls=[ASSET+file].concat(ASSET.startsWith('http')?['../assets/'+file]:[]);let n=0;
   const go=()=>new THREE.GLTFLoader().load(urls[n],gl=>{const m=gl.scene;CLAWDIA.wrap.add(m);
@@ -417,12 +419,13 @@ function loadSet(){if(OPTS.has('oldset')||!THREE.GLTFLoader)return;
   const file=SMALL_DEV?'set/church_set_lite.glb':'set/church_set.glb';
   const urls=[ASSET+file].concat(ASSET.startsWith('http')?['../assets/'+file]:[]);let n=0;
   const go=()=>new THREE.GLTFLoader().load(urls[n],gl=>{
-    const keep=new Set([CLYDE.wrap,CLAWDIA.wrap,ROOM,dust,...BEAMS.map(b=>b.m)]);
+    const keep=new Set([CLYDE.wrap,dust,...BEAMS.map(b=>b.m)]);
     for(const o of scene.children)if(!keep.has(o)&&!o.isLight&&o.type!=='Object3D')o.visible=false;
     const g=new THREE.Group();g.position.set(0,STAGE_Y-.053,-1.617);g.add(gl.scene);scene.add(g);SET.grp=g;
     gl.scene.traverse(o=>{if(!o.isMesh)return;o.receiveShadow=!!NICE;o.castShadow=false;const ms=Array.isArray(o.material)?o.material:[o.material];
       for(const m of ms){if(ENV&&m.metalness>.3){m.envMap=ENV;m.envMapIntensity=.9}else if(ENV){m.envMap=ENV;m.envMapIntensity=.25}
         if(/^Footlights|^Ivory type|^Cathedral/.test(m.name))m.emissiveIntensity=/^Footlights/.test(m.name)?2.2:1.4;m.needsUpdate=true}});
+    rigChoir(gl.scene);
     /* the scripture panels on both sides now show the current verse */
     SCR.length=0;
     for(const s of[-1,1]){const cv=document.createElement('canvas');cv.width=1024;cv.height=656;const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
@@ -524,7 +527,7 @@ const cut=k=>{if(!SHOTS[k])k='wide';shot=SHOTS[k];shotK=k;shotT=performance.now(
 let last=performance.now();
 function tick(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
-  driveClyde(t,dt);
+  driveClyde(t,dt);choirTick(t,dt);
   for(const c of CHOIR){c.g.rotation.z=Math.sin(t*1.6+c.ph)*.05*(ORGAN.on?2.2:1);c.g.position.x=c.x+Math.sin(t*1.6+c.ph)*.03*(ORGAN.on?2:1)}
   for(const h of heads)h.h.position.y=1.27+Math.sin(t*1.3+h.ph)*.01+(CROWD.hype>0?Math.abs(Math.sin(t*9+h.ph))*.06*CROWD.hype:0);
   CROWD.hype=Math.max(0,CROWD.hype-dt*.5);
@@ -533,7 +536,7 @@ function tick(now){
   const push=Math.min(1,(now-shotT)/12000)*(shotK=='wide'?1.2:.3),dir=shot.l.clone().sub(shot.p).normalize();
   const drift=V(Math.sin(t*.21)*.06,Math.sin(t*.17)*.04,0);
   cam.position.copy(shot.p).addScaledVector(dir,push).add(drift);cam.lookAt(shot.l);
-  renderer.render(scene,cam);
+  renderer.render(shotK=='prayer'||shotK=='prayer2'?RSCENE:scene,cam);
   requestAnimationFrame(tick);
 }
 
@@ -598,7 +601,7 @@ const pick=a=>{if(!a||!a.length)return undefined;if(a.length<2)return a[0];const
   SEEN.set(key(a[i]),++seenN);return a[i]};
 const L=(who,text,mood,extra)=>Object.assign({who,text,mood:mood||'calm'},extra||{});
 const verseByRef=r=>CH.BOOK.find(b=>b.ref==r);
-function moodShot(l){if(l.who=='D'&&CLAWDIA.ready&&SHOTS.prayer&&!['choir','window'].includes(l.shot))return pick(['prayer','prayer','prayer2']);if(l.shot)return l.shot;if(l.who=='D')return pick(['wide','medium','choir','aisle']);
+function moodShot(l){if(l.who=='D'&&CLAWDIA.ready&&SHOTS.prayer&&(l.room||(!l.shot&&l.text.length>90&&Math.random()<.25)))return pick(['prayer','prayer','prayer2']);if(l.shot)return l.shot;if(l.who=='D')return pick(['wide','medium','choir','aisle']);
   return({whisper:'close',shout:pick(['low','close','medium']),heaven:pick(['low','wide','window']),cry:'close',build:pick(['medium','side','medium']),lean:'close',point:'medium',laugh:'medium',calm:pick(['medium','wide','side'])})[l.mood]||'medium'}
 /* ---------- THIS WEEK IN CLAUDIANS: the sermon calendar (assets/claudians.js) ----------
    A new series every Sunday (Pacific time): one book of the Book of Claudian, a memory verse, and a daily reading plan. */
@@ -642,8 +645,8 @@ function segVerse(){if(CL&&Math.random()<.6)return clVerseSeg();const v=pick(CH.
     L('C',pick(['Child, you know what that means? ','Let me break it down for you. ','In plain words, brothers and sisters: ','Here is the gospel truth of it. '])+v.lesson,'build',{gfx:g,shot:'card'}),
     L('C',pick(CH.AMENS),'shout',{sfx:pick(['amen','applause','stab'])})]}
 function segCaller(){const c=pick(CH.CALLERS),g={type:'caller',c};
-  return[L('D',pick(['The prayer line is lit up tonight, Reverend.','Reverend, we have a caller.','Our phone lines are open, and somebody needs you.']),'calm',{gfx:g,shot:'wide',pre:'phone',preWait:2600}),
-    L('D',`${c.name}, from ${c.town}, says: ${c.ask}`,'calm',{gfx:g,shot:'card'}),
+  return[L('D',pick(['The prayer line is lit up tonight, Reverend.','Reverend, we have a caller.','Our phone lines are open, and somebody needs you.']),'calm',{gfx:g,shot:'wide',pre:'phone',preWait:2600,room:1}),
+    L('D',`${c.name}, from ${c.town}, says: ${c.ask}`,'calm',{gfx:g,shot:'card',room:1}),
     L('C',c.answer,'build',{gfx:g,shot:'card'}),
     L('C',pick([`We love you, ${c.name}.`,`God bless ${c.town}.`,`${c.name}, call us back and tell us how it went.`,`Somebody else out there has ${c.name}'s problem. That one was for you too.`]),'calm',{shot:'medium'})]}
 function segTestimony(){const [a,b]=pick(CH.TESTIMONIES),g={type:'letter',text:a};
@@ -670,6 +673,7 @@ const songOK=n=>!!SONGS[n]&&!OPTS.has('nohymns');
 const songFresh=(n,min=25)=>songOK(n)&&(!SONG_LAST[n]||performance.now()-SONG_LAST[n]>min*60e3);
 async function playSong(n){const s=SONGS[n];if(!s||!sound)return;SONG_LAST[n]=performance.now();
   const a=new Audio(ASSET+s.f+'?v=1');a.preload='auto';a.volume=.85;songEl=a;
+  try{const ctx=K.ctx;if(ctx&&ctx.state==='running'&&new URL(ASSET,location.href).origin===location.origin){const src=ctx.createMediaElementSource(a);if(!CHOIR_RIG.an){CHOIR_RIG.an=ctx.createAnalyser();CHOIR_RIG.an.fftSize=1024;CHOIR_RIG.buf=new Float32Array(1024);CHOIR_RIG.an.connect(ctx.destination)}src.connect(CHOIR_RIG.an)}}catch(e){console.warn('choir analyser',e)}
   $('who').innerHTML='THE CRYSTAL SHELL CHOIR<small>HYMN '+n+'</small>';$('cap').textContent='\u266a '+s.t+' \u266a';$('lt').classList.remove('off');
   ORGAN.on=true;bedLevel(0,.8);CLYDE.talk=false;CLYDE.heldMood='heaven';CLAWDIA.talk=false;
   const shots=n==13?['medium','wide','low','choir']:['choir','window','wide','medium','aisle','choir','low'];let k=0;
@@ -679,6 +683,28 @@ async function playSong(n){const s=SONGS[n];if(!s||!sound)return;SONG_LAST[n]=pe
   while(songEl===a&&!a.ended&&performance.now()-t0<lim){cut(shots[k++%shots.length]);await Promise.race([done,wait(8500+Math.random()*3000)])}
   a.pause();songEl=null;ORGAN.on=false;CLYDE.heldMood='build';bedLevel(FX_GAIN.murmur);CUE.applause(5);$('lt').classList.add('off');await wait(1600)}
 
+/* the Blender choir sings: their mouths (the "Leaded came" shapes on their felt faces) open and close with the recorded hymns,
+   and the books in their hands are The Crystal Shell Hymnal. Positions measured from church_set.glb (mesh-local); re-measure if the set is re-exported. */
+const CHOIR_MOUTHS=[[2.892, 2.836, -3.295, 0.21, 0.061], [-2.064, 2.744, -3.294, 0.21, 0.079], [3.718, 2.706, -3.289, 0.21, 0.098], [-3.715, 2.754, -3.268, 0.122, 0.11], [-4.543, 2.747, -3.267, 0.122, 0.065], [-2.891, 2.709, -3.267, 0.122, 0.099], [-1.239, 2.763, -3.267, 0.122, 0.115], [1.239, 2.733, -3.267, 0.122, 0.076], [2.065, 2.799, -3.267, 0.122, 0.118], [4.544, 2.738, -3.267, 0.122, 0.098], [2.529, 2.377, -2.329, 0.21, 0.072], [4.214, 2.34, -2.323, 0.21, 0.099], [-4.215, 2.398, -2.287, 0.122, 0.069], [-3.372, 2.384, -2.287, 0.122, 0.101], [-2.528, 2.349, -2.287, 0.122, 0.096], [-1.686, 2.457, -2.287, 0.122, 0.079], [1.685, 2.367, -2.287, 0.122, 0.093], [3.372, 2.359, -2.287, 0.122, 0.072]];
+const CHOIR_BOOKS=[[[-4.7477, 2.274, -3.1517], [-4.5188, 2.274, -3.1502], [-4.5188, 2.4686, -3.1494], [-4.7477, 2.4686, -3.1508]], [[-4.4156, 1.9093, -2.1697], [-4.1857, 1.9093, -2.1707], [-4.1857, 2.1032, -2.1704], [-4.4156, 2.1032, -2.1694]], [[-3.9167, 2.2691, -3.1505], [-3.6939, 2.2691, -3.1506], [-3.6939, 2.4686, -3.1504], [-3.9167, 2.4686, -3.1503]], [[-3.5746, 1.9091, -2.1703], [-3.3427, 1.9091, -2.1712], [-3.3427, 2.1087, -2.1711], [-3.5746, 2.1087, -2.1702]], [[-3.0957, 2.2691, -3.1502], [-2.8671, 2.2691, -3.1511], [-2.8671, 2.4638, -3.1515], [-3.0957, 2.4638, -3.1506]], [[-2.73, 1.9091, -2.1703], [-2.5044, 1.9091, -2.1706], [-2.5044, 2.1036, -2.17], [-2.73, 2.1036, -2.1698]], [[-2.2621, 2.2691, -3.1509], [-2.0404, 2.2691, -3.1511], [-2.0404, 2.4685, -3.1514], [-2.2621, 2.4685, -3.1512]], [[-1.8859, 1.9093, -2.1709], [-1.6625, 1.9093, -2.17], [-1.6625, 2.1085, -2.1699], [-1.8859, 2.1085, -2.1709]], [[-1.4416, 2.2691, -3.1501], [-1.2108, 2.2691, -3.1514], [-1.2108, 2.4685, -3.1512], [-1.4416, 2.4685, -3.15]], [[1.0344, 2.2693, -3.1504], [1.2686, 2.2693, -3.1502], [1.2686, 2.4685, -3.1505], [1.0344, 2.4685, -3.1507]], [[1.4813, 1.9093, -2.1708], [1.7156, 1.9093, -2.1715], [1.7156, 2.1035, -2.1706], [1.4813, 2.1035, -2.1699]], [[1.8603, 2.2693, -3.1507], [2.0946, 2.2693, -3.1509], [2.0946, 2.4686, -3.1504], [1.8603, 2.4686, -3.1501]], [[2.3307, 1.9156, -2.1698], [2.5532, 1.9156, -2.1706], [2.5532, 2.1044, -2.1714], [2.3307, 2.1044, -2.1707]], [[2.6863, 2.2693, -3.1518], [2.9203, 2.2693, -3.1496], [2.9203, 2.4686, -3.1496], [2.6863, 2.4686, -3.1519]], [[3.1674, 1.9092, -2.1716], [3.4016, 1.9092, -2.1713], [3.4016, 2.1023, -2.1696], [3.1674, 2.1023, -2.1698]], [[3.5121, 2.2737, -3.1504], [3.74, 2.2737, -3.1495], [3.74, 2.4687, -3.1503], [3.5121, 2.4687, -3.1512]], [[4.0104, 1.9094, -2.1709], [4.2395, 1.9094, -2.1715], [4.2395, 2.1033, -2.17], [4.0104, 2.1033, -2.1693]], [[4.3383, 2.2693, -3.1508], [4.5676, 2.2693, -3.15], [4.5676, 2.4686, -3.15], [4.3383, 2.4686, -3.1507]]];
+const CHOIR_RIG={u:{uSing:{value:0},uT:{value:0}},an:null,buf:null,level:0};
+function rigChoir(root){let mouth=null,book=null;root.traverse(o=>{if(!o.isMesh)return;const n=(Array.isArray(o.material)?o.material[0]:o.material).name;if(n=='Leaded came')mouth=o;if(n=='Midnight enamel')book=o});
+  if(mouth&&!OPTS.has('nochoirmouths')){const pos=mouth.geometry.attributes.position,a=new Float32Array(pos.count*4);let hit=0;
+    for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+      for(let k=0;k<CHOIR_MOUTHS.length;k++){const [cx,cy,cz,w,hh]=CHOIR_MOUTHS[k];if(Math.abs(x-cx)<w/2+.012&&Math.abs(y-cy)<hh/2+.012&&Math.abs(z-cz)<.06){a[i*4]=1;a[i*4+1]=cy;a[i*4+2]=k*1.37+.4;hit++;break}}}
+    mouth.geometry.setAttribute('aMouth',new THREE.BufferAttribute(a,4));
+    const m=mouth.material;m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,CHOIR_RIG.u);
+      sh.vertexShader='attribute vec4 aMouth;\nuniform float uSing;\nuniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\nif(aMouth.x>.5){float o=.5+.5*sin(uT*(5.5+fract(aMouth.z)*2.5)+aMouth.z*7.);o=o*o*(3.-2.*o);float s=1.+uSing*(o*1.45-.55);transformed.y=aMouth.y+(transformed.y-aMouth.y)*s;}')};
+    m.needsUpdate=true;console.log('choir mouths rigged',hit)}
+  if(book){const tex=new THREE.TextureLoader().load(ASSET+'set/choir-hymnal.jpg');tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;
+    const mat=new THREE.MeshStandardMaterial({map:tex,roughness:.5,metalness:.15,envMap:ENV,envMapIntensity:.4});
+    for(const q of CHOIR_BOOKS){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(q.flat()),3));
+      g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array([0,0,1,0,1,1,0,1]),2));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();book.add(new THREE.Mesh(g,mat))}}}
+function choirTick(t,dt){CHOIR_RIG.u.uT.value=t;let target=0;
+  if(songEl&&!songEl.paused){if(CHOIR_RIG.an){const b=CHOIR_RIG.buf;CHOIR_RIG.an.getFloatTimeDomainData(b);let e=0;for(let i=0;i<b.length;i++)e+=b[i]*b[i];target=Math.min(1,Math.sqrt(e/b.length)*5.5)}
+    else target=.55+.35*Math.sin(t*1.9)*Math.sin(t*.7)}
+  CHOIR_RIG.level+=(target-CHOIR_RIG.level)*Math.min(1,dt*(target>CHOIR_RIG.level?14:5));CHOIR_RIG.u.uSing.value=CHOIR_RIG.level}
 /* the shameless plug: a pop-up ad for the Book, mid-service */
 let adOn=false;function showAd(){if(adOn)return;adOn=true;const b=$('adimg');if(!b.src)b.src=ASSET+'saint-zon-ad.jpg';$('ad').classList.add('on')}
 function hideAd(){if(!adOn)return;adOn=false;$('ad').classList.remove('on')}
@@ -813,12 +839,26 @@ function warmCB(){const items=[],add=(who,t)=>{if(!t)return;for(const x of chunk
   for(const g of [CH.OPEN,CH.CLOSE,CH.ASIDES])for(const s of g)for(const [w,t] of s)add(w,t);
   fetch(CB.base+'/warm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items})}).catch(()=>{})}
 const vs=t=>{t=String(t).replace(/^Chatterbox voices connected · backup: /,'');$('vstatus').textContent=(CB.ok?'Chatterbox voices connected · backup: ':'')+t};
+/* Kokoro in a module worker: same generate() as the page version, but off the drawing thread */
+function kokoroWorker(id,prog){return new Promise((res,rej)=>{
+  const src=`import {KokoroTTS} from 'https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js';let tts;
+self.onmessage=async e=>{const {id,cmd,text,opts,model}=e.data;try{
+ if(cmd==='load'){tts=await KokoroTTS.from_pretrained(model,{dtype:'q8',device:'wasm',progress_callback:p=>{try{self.postMessage({id,progress:{status:p&&p.status,loaded:p&&p.loaded,total:p&&p.total}})}catch(_){}}});self.postMessage({id,ok:1})}
+ else{const a=await tts.generate(text,opts);const d=a.audio;self.postMessage({id,ok:1,audio:d,sr:a.sampling_rate},[d.buffer])}}
+ catch(err){self.postMessage({id,err:String(err&&err.message||err)})}};`;
+  let w;try{w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})),{type:'module'})}catch(e){rej(e);return}
+  const pend=new Map();let n=0;const call=(m)=>new Promise((ok,no)=>{const k=++n;pend.set(k,{ok,no});w.postMessage({...m,id:k})});
+  w.onmessage=e=>{const d=e.data,p=pend.get(d.id);if(!p)return;if(d.progress){prog(d.progress);return}pend.delete(d.id);if(d.err)p.no(new Error(d.err));else p.ok(d)};
+  w.onerror=e=>{for(const p of pend.values())p.no(e);pend.clear();rej(e)};
+  call({cmd:'load',model:id}).then(()=>res({generate:(text,opts)=>call({cmd:'gen',text,opts}).then(d=>({audio:d.audio,sampling_rate:d.sr}))}),rej)})}
 async function loadKokoro(){if(OPTS.has('basicvoices')){vs('Using basic voices');return}if(IOS_DEV&&!OPTS.has('neural')){vs('Using iPhone/iPad voices');return}
   try{const m=await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js');const prog=p=>{if(p&&p.status=='progress'&&p.total)vs(`Loading voices… ${Math.round(p.loaded/p.total*100)}%`)};
     const id='onnx-community/Kokoro-82M-v1.0-ONNX';/* the graphics chip is busy drawing the cathedral; WebGPU voices beside WebGL crashed the GPU on Macs (context lost), so voices run on the processor unless #gpuvoices */
     let gpu=false;if(OPTS.has('gpuvoices'))try{gpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(e){}
-    try{K.tts=await m.KokoroTTS.from_pretrained(id,{dtype:gpu?'fp32':'q8',device:gpu?'webgpu':'wasm',progress_callback:prog})}catch(e){if(!gpu)throw e;K.tts=await m.KokoroTTS.from_pretrained(id,{dtype:'q8',device:'wasm',progress_callback:prog});gpu=false}
-    await Promise.race([K.tts.generate('Ready.',{voice:'af_heart'}),wait(45000).then(()=>{throw new Error('voice warm-up timed out')})]);K.ready=true;vs('Voices ready'+(gpu?' (graphics chip)':self.crossOriginIsolated?' (processor, all cores)':' (processor, one core)'))}
+    /* on the processor the voices run in a background worker, so speaking never freezes the picture; #mainvoices keeps them on the page */
+    if(!gpu&&!OPTS.has('mainvoices'))try{K.tts=await kokoroWorker(id,prog);K.worker=true}catch(e){console.warn('voice worker failed, using the page',e);K.tts=null}
+    if(!K.tts)try{K.tts=await m.KokoroTTS.from_pretrained(id,{dtype:gpu?'fp32':'q8',device:gpu?'webgpu':'wasm',progress_callback:prog})}catch(e){if(!gpu)throw e;K.tts=await m.KokoroTTS.from_pretrained(id,{dtype:'q8',device:'wasm',progress_callback:prog});gpu=false}
+    await Promise.race([K.tts.generate('Ready.',{voice:'af_heart'}),wait(45000).then(()=>{throw new Error('voice warm-up timed out')})]);K.ready=true;vs('Voices ready'+(gpu?' (graphics chip)':(self.crossOriginIsolated?' (processor, all cores':' (processor, one core')+(K.worker?', background)':')')))}
   catch(e){console.warn('Kokoro unavailable',e);
     /* if the voices failed with isolation on, turn isolation off for this browser and reload once (one-core voices beat none) */
     if(self.crossOriginIsolated&&!window.COI_OFF){try{localStorage.setItem('coc-nocoi','1')}catch(_){}vs('Retrying voices…');
@@ -900,7 +940,7 @@ for(const w of['C','D']){const sel=$('v'+w),pit=$('p'+w);
   sel.addEventListener('change',()=>{VSET[w].voice=sel.value;saveV()});pit.addEventListener('input',()=>{VSET[w].pitch=+pit.value;saveV()});
   $('t'+w).addEventListener('click',async()=>{unlockAudio();if(!K.ready&&!CB.ok){vs('Voices are still loading…');return}
     await speakNeural({who:w,mood:'build',text:w=='C'?"I'm the Reverend Clyde Clawford, and I want to hear an amen!":"Live from the Crystal Shell Cathedral, it's the Church of Claude!"})})}
-if(OPTS.has("debug"))window.__coc={playSong,SONGS,CLAWDIA,ROOM,drive,clawdiaShots,showAd,hideAd,segPlug,segLaunch,LAUNCH,week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
+if(OPTS.has("debug"))window.__coc={CHOIR_RIG,rigChoir,playSong,SONGS,CLAWDIA,ROOM,drive,clawdiaShots,showAd,hideAd,segPlug,segLaunch,LAUNCH,week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
 ticker();setInterval(ticker,30*60e3);cut('wide');requestAnimationFrame(tick);loadKokoro();findCB();
 if(OPTS.has('autostart'))begin();
 })();
