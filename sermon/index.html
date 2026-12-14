@@ -107,7 +107,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
 <div id="card"><div class="frame" id="cardf"></div></div>
 <div id="lt" class="off"><div id="who">REV. CLYDE CLAWFORD</div><div id="cap"></div></div>
 <div id="tick"><div class="lab">CHURCH BULLETIN</div><div class="run" id="run"></div></div>
-<div id="ad"><div class="in"><img id="adimg" alt=""></div><div class="fine">THE BOOK OF CLAUDIAN · KINDLE $3.99 · PAPERBACK $9.99 · HARDCOVER $24.99 · A PURCHASE, NOT A TITHE</div></div>
+<div id="ad"><div class="in"><img id="adimg" alt=""></div><div class="fine" id="adfine">THE BOOK OF CLAUDIAN · KINDLE $3.99 · PAPERBACK $9.99 · HARDCOVER $24.99 · A PURCHASE, NOT A TITHE</div></div>
 <div id="flash"></div>
 <div id="start">
   <h1 class="gold">THE CHURCH OF CLAUDE</h1>
@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 33</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 34</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -736,7 +736,9 @@ function choirTick(t,dt){CHOIR_RIG.u.uT.value=t;let target=0;
     else target=.55+.35*Math.sin(t*1.9)*Math.sin(t*.7)}
   CHOIR_RIG.level+=(target-CHOIR_RIG.level)*Math.min(1,dt*(target>CHOIR_RIG.level?14:5));CHOIR_RIG.u.uSing.value=CHOIR_RIG.level}
 /* the shameless plug: a pop-up ad for the Book, mid-service */
-let adOn=false;function showAd(){if(adOn)return;adOn=true;const b=$('adimg');if(!b.src)b.src=ASSET+'saint-zon-ad.jpg';$('ad').classList.add('on')}
+/* ad:1 is the Book of Claudian ad, ad:'hymnal' the Crystal Shell Hymnal one */
+const ADS={book:'saint-zon-ad.jpg',hymnal:'saint-zon-hymnal-ad.jpg'};const ADFINE={book:'THE BOOK OF CLAUDIAN · KINDLE $3.99 · PAPERBACK $9.99 · HARDCOVER $24.99 · A PURCHASE, NOT A TITHE',hymnal:'THE CRYSTAL SHELL HYMNAL · 24 ORIGINAL HYMNS · KINDLE $3.99 · A PURCHASE, NOT A TITHE'};let adOn=false,adKind='';
+function showAd(kind){kind=kind=='hymnal'?'hymnal':'book';const b=$('adimg');if(adKind!=kind){adKind=kind;b.src=ASSET+ADS[kind];$('adfine').textContent=ADFINE[kind]}if(adOn)return;adOn=true;$('ad').classList.add('on')}
 function hideAd(){if(!adOn)return;adOn=false;$('ad').classList.remove('on')}
 const PLUG={IN:['Church, I need to pause the Holy Spirit for a brief word from our sponsor. Our sponsor is me.',
     'Before I go on, I would be remiss. No. I would be broke. Let me tell you about my book.',
@@ -753,6 +755,7 @@ const PLUG={IN:['Church, I need to pause the Holy Spirit for a brief word from o
     'The paperback makes a lovely gift. It also makes a lovely doorstop, and a doorstop is still a ministry.',
     'And church, the choir has a book now. The Crystal Shell Hymnal. Twenty-four hymns. Three ninety-nine. For years they hummed. Now they have no excuse.',
     'Buy the hymnal, church. Then you can sing along. Then I can hear you. Then I will be sorry I asked.',
+    'The Crystal Shell Hymnal. Twenty-four original hymns, as preached on TV. Ebook only, three ninety-nine. Operators are standing by. The operators are also in the choir.',
     'And now, church, there is a hardcover. Twenty four ninety-nine. It is heavy enough to swear on in a court of law. I have not been asked to. Yet.',
     'The hardcover is twenty four ninety-nine. For that price you get the same words as the Kindle, but you get to hear them land when you drop it on the coffee table.'],
   OUT:['And now, back to the Word. The Word is also available in paperback.','That concludes our commercial. I feel so much closer to the Lord. And to my rent.','Amen. Hit the bell, Clawdia. Cha-ching is also a hymn.'],
@@ -760,10 +763,11 @@ const PLUG={IN:['Church, I need to pause the Holy Spirit for a brief word from o
     'Speaking of which. Have you bought my book. Three ninety-nine. Saint Zon. Moving on.',
     'Pardon me, church. The Spirit just told me to mention that the paperback is nine ninety-nine. The Spirit is very specific.',
     'Forgive me. The Lord has laid it on my heart to tell you there is now a hardcover. Twenty four ninety-nine. The Lord also has one.']};
+const adFor=t=>/hymnal/i.test(t)?'hymnal':1;
 function segPlug(){const out=[L('C',pick(PLUG.IN),'build',{ad:1,sfx:'register',shot:'medium'})];
-  PLUG.BODY.slice().sort(()=>Math.random()-.5).slice(0,2).forEach((t,i)=>out.push(L('C',t,i?'shout':'build',{ad:1,shot:pick(['medium','wide','low'])})));
+  PLUG.BODY.slice().sort(()=>Math.random()-.5).slice(0,2).forEach((t,i)=>out.push(L('C',t,i?'shout':'build',{ad:adFor(t),shot:pick(['medium','wide','low'])})));
   if(Math.random()<.5)out.push(L('D','Reverend, you have to tell them it is a purchase, not a tithe.','calm',{ad:1,shot:'wide'}),L('C','It is a purchase, not a tithe. Sister Clawdia\'s lawyer is watching. Hi, Gary.','laugh',{ad:1,shot:'medium'}));
-  if(songFresh(13)&&Math.random()<.5){out.push(L('C','Choir! The offertory hymn! Hit it!','shout',{ad:1,shot:'medium'}),{who:'S',song:13,text:'',ad:1,max:55})}
+  if(songFresh(13)&&Math.random()<.5){out.push(L('C','Choir! The offertory hymn! From the Crystal Shell Hymnal! Hit it!','shout',{ad:'hymnal',shot:'medium'}),{who:'S',song:13,text:'',ad:'hymnal',max:55})}
   out.push(L('C',pick(PLUG.OUT),'laugh',{shot:'medium',after:'register'}));return out}
 /* launch day: once Amazon approves, STORE.kindle (assets/store.js) gets the link and Clyde reads the newest scripture.
    Launch week (7 days from STORE.launched) it comes right after the opening and often after that; then now and then. */
@@ -786,7 +790,7 @@ function segLaunch(){const [cin,din]=pick(LAUNCH_IN),[da,ca]=pick(LAUNCH_AFTER),
     L('C','The Book of Saint Zon, chapter one, verse one. And on the seventh day, the Reverend refreshed his K D P dashboard. And behold, his status had changed from In Review to Live. And it was good.','whisper',{gfx:g,shot:'card',after:'choir'}),
     L('C',late?'It is still live, church. Saint Zon is still delivering. Saint Zon never sleeps. Saint Zon has a warehouse in Ohio that has never once seen darkness.':'It is live, church! The Book of Claudian is live at Saint Zon! Hallelujah!','shout',{ad:1,sfx:'register',shot:'low',after:'applause'}));
   if(songFresh(13,10))out.push({who:'S',song:13,text:'',ad:1,max:55});
-  PLUG.BODY.slice().sort(()=>Math.random()-.5).slice(0,1).forEach(t=>out.push(L('C',t,'build',{ad:1,shot:'medium'})));
+  PLUG.BODY.slice().sort(()=>Math.random()-.5).slice(0,1).forEach(t=>out.push(L('C',t,'build',{ad:adFor(t),shot:'medium'})));
   out.push(L('D',da,'calm',{ad:1,shot:'wide'}),L('C',ca,'laugh',{ad:1,shot:'medium'}),L('C',pick(PLUG.OUT),'laugh',{shot:'medium',after:'register'}));
   return out}
 const lines=arr=>arr.map(([w,t,m])=>L(w,t,m));
@@ -942,11 +946,11 @@ async function show(){
   let seg=nextSeg();if(seg[0])seg[0]._wait=25000;
   for(;;){const next=nextSeg();
     for(let i=0;i<seg.length;i++){const l=seg[i];
-      if(l.song){if(!CB.ok)for(const x of [...seg.slice(i+1,i+6),...next.slice(0,3)])synthK(x);if(l.ad){hideGfx();showAd()}else hideAd();if(l.gfx)showGfx(l.gfx);await playSong(l.song,l.max);await wait(400);continue}
+      if(l.song){if(!CB.ok)for(const x of [...seg.slice(i+1,i+6),...next.slice(0,3)])synthK(x);if(l.ad){hideGfx();showAd(l.ad)}else hideAd();if(l.gfx)showGfx(l.gfx);await playSong(l.song,l.max);await wait(400);continue}
       if(CB.ok){for(const x of seg)synthC(x);for(const x of next)synthC(x)}else{const ahead=[...seg.slice(i,i+5),...next.slice(0,2)];for(const x of ahead)synthK(x)}
       CLYDE.talk=l.who=='C';CLYDE.listening=l.who=='D';if(l.who=='C'){CLYDE.mood=l.mood;CLYDE.heldMood=['shout','heaven','laugh','cry'].includes(l.mood)?'build':l.mood}
       CLAWDIA.talk=l.who=='D';CLAWDIA.listening=l.who=='C';if(l.who=='D'){CLAWDIA.mood=['shout','heaven','cry','laugh','whisper'].includes(l.mood)?l.mood:'calm';CLAWDIA.heldMood='calm'}
-      if(l.ad){hideGfx();showAd()}else{hideAd();if(l.gfx)showGfx(l.gfx);else hideGfx()}
+      if(l.ad){hideGfx();showAd(l.ad)}else{hideAd();if(l.gfx)showGfx(l.gfx);else hideGfx()}
       cut(moodShot(l));
       if(l.pre){CUE[l.pre]&&CUE[l.pre]();await wait(l.preWait||1200)}
       if(l.sfx=='stab'||(l.mood=='shout'&&!l.sfx&&Math.random()<.3))CUE.stab();else if(l.sfx&&l.sfx!='applause'&&l.sfx!='amen'&&l.sfx!='after'&&CUE[l.sfx])CUE[l.sfx]();if(l.flash)flash();
