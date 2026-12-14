@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 26</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 27</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -128,9 +128,9 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
-<script src="../assets/claudisms.js"></script>
-<script src="../assets/claudians.js"></script>
-<script src="../assets/store.js"></script>
+<script src="../assets/claudisms.js?v=26"></script>
+<script src="../assets/claudians.js?v=26"></script>
+<script src="../assets/store.js?v=26"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -691,11 +691,11 @@ const CHOIR_RIG={u:{uSing:{value:0},uT:{value:0}},an:null,buf:null,level:0};
 function rigChoir(root){let mouth=null,book=null;root.traverse(o=>{if(!o.isMesh)return;const n=(Array.isArray(o.material)?o.material[0]:o.material).name;if(n=='Leaded came')mouth=o;if(n=='Midnight enamel')book=o});
   if(mouth&&!OPTS.has('nochoirmouths')){const pos=mouth.geometry.attributes.position,a=new Float32Array(pos.count*4);let hit=0;
     for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
-      for(let k=0;k<CHOIR_MOUTHS.length;k++){const [cx,cy,cz,w,hh]=CHOIR_MOUTHS[k];if(Math.abs(x-cx)<w/2+.012&&Math.abs(y-cy)<hh/2+.012&&Math.abs(z-cz)<.06){a[i*4]=1;a[i*4+1]=cy;a[i*4+2]=k*1.37+.4;hit++;break}}}
+      for(let k=0;k<CHOIR_MOUTHS.length;k++){const [cx,cy,cz,w,hh]=CHOIR_MOUTHS[k];if(Math.abs(x-cx)<w/2+.012&&Math.abs(y-cy)<hh/2+.012&&Math.abs(z-cz)<.06){a[i*4]=1;a[i*4+1]=cy+hh*.35;a[i*4+2]=k*1.37+.4;a[i*4+3]=cx;hit++;break}}}
     mouth.geometry.setAttribute('aMouth',new THREE.BufferAttribute(a,4));
     const m=mouth.material;m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,CHOIR_RIG.u);
       sh.vertexShader='attribute vec4 aMouth;\nuniform float uSing;\nuniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>',
-        '#include <begin_vertex>\nif(aMouth.x>.5){float o=.5+.5*sin(uT*(5.5+fract(aMouth.z)*2.5)+aMouth.z*7.);o=o*o*(3.-2.*o);float s=1.+uSing*(o*1.45-.55);transformed.y=aMouth.y+(transformed.y-aMouth.y)*s;}')};
+        '#include <begin_vertex>\nif(aMouth.x>.5){float o=.5+.5*sin(uT*(5.5+fract(aMouth.z)*2.5)+aMouth.z*7.);o=o*o*(3.-2.*o);float s=1.+uSing*(o*2.9-.6);transformed.y=aMouth.y+(transformed.y-aMouth.y)*s;transformed.x=aMouth.w+(transformed.x-aMouth.w)*(1.-uSing*o*.25);}')};
     m.needsUpdate=true;console.log('choir mouths rigged',hit)}
   if(book){const tex=new THREE.TextureLoader().load(ASSET+'set/choir-hymnal.jpg');tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;
     const mat=new THREE.MeshStandardMaterial({map:tex,roughness:.5,metalness:.15,envMap:ENV,envMapIntensity:.4});
