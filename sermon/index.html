@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 32</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 33</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -142,7 +142,8 @@ const SMALL_DEV=IOS_DEV||/Android|Mobile/i.test(navigator.userAgent)||OPTS.has('
 const VOICE_PORT='8005';
 /* when the voice server on the streaming PC serves this page, big files come straight from the website */
 const SITE='https://www.allhailclaude.com/';
-const ASSET=location.port===VOICE_PORT?SITE+'assets/':'../assets/';
+const ASSET='../assets/';  /* same origin everywhere: on the streaming PC the voice server passes /assets/ through from the site. (Loading them from the site directly got
+   images and hymns blocked there, because the page is cross-origin isolated for the fast voices.) */
 const CH=window.CHURCH;
 
 /* ======================= THE CRYSTAL SHELL CATHEDRAL ======================= */

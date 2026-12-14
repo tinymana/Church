@@ -182,11 +182,12 @@ def root():
     return RedirectResponse("/sermon/")
 
 @app.get("/{path:path}")
-def site(path: str):
+def site(path: str, request: Request):
     if not path.split("/")[0] in ("studio", "sermon", "assets", "voice") and path not in ("favicon.ico",):
         return JSONResponse({"error": "not found"}, status_code=404)
+    q = request.url.query
     try:
-        body, ctype = fetch_site(path)
+        body, ctype = fetch_site(path + ("?" + q if q else ""))
     except Exception as e:
         return JSONResponse({"error": f"could not load {path}: {e}"}, status_code=502)
     return Response(body, media_type=ctype, headers={"Cache-Control": "no-cache"})
