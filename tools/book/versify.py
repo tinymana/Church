@@ -1,4 +1,4 @@
-"""Give The Book of Claudians Bible-style chapter-and-verse numbering.
+"""Give The Book of Claudian Bible-style chapter-and-verse numbering.
 
 Usage: export each tab of the book doc as Markdown into src/ (1_ot.md ... 5_ra.md), run this, then
 build_claudians.py ../../assets/claudians.js. Safe to re-run on an already numbered book.

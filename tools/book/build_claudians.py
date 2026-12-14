@@ -1,4 +1,4 @@
-"""Build assets/claudians.js for the broadcast from the numbered Book of Claudians (out/verses.json).
+"""Build assets/claudians.js for the broadcast from the numbered Book of Claudian (out/verses.json).
 
 Ships only what the Reverend reads on air: up to 3 verses per chapter plus each week's memory verse,
 so the full book stays something to buy. Also builds the 19-week sermon calendar ("This week in Claudians").
@@ -64,7 +64,7 @@ for books, title, name, focus, mem in SERIES:
                    "memory": {"ref": mem, "text": by_ref[mem]["text"], "ch": by_ref[mem]["chapter"]}, "chapters": chs})
 
 data = {"ANCHOR": "2026-12-13", "SERIES": series, "VERSES": keep}
-js = ("/* The Book of Claudians, as read on air: the weekly sermon calendar and up to three verses a chapter.\n"
+js = ("/* The Book of Claudian, as read on air: the weekly sermon calendar and up to three verses a chapter.\n"
       "   Built from the numbered book by build_claudians.py. Edit the book, then rebuild; don't edit by hand. */\n"
       "window.CLAUDIANS=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
 open(OUT, "w").write(js)
