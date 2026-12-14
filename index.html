@@ -232,6 +232,20 @@ nav.links a,.ctas .btn{white-space:nowrap}
 .hero .sub{max-width:680px}
 .shout{font-size:clamp(28px,4.6vw,62px)}
 .logo{width:min(500px,60vw)}
+.week{max-width:900px;margin:0 auto 26px;padding:26px 28px;border-radius:20px;background:linear-gradient(180deg,#5a0f1a,#2a0510);border:3px solid var(--gold);text-align:center}
+.week .ref{font:900 13px/1.3 Cinzel;letter-spacing:3px;color:var(--gold)}
+.week h3{font:900 clamp(22px,3vw,32px)/1.15 Cinzel,serif;margin:10px 0 6px;color:var(--gold-hi)}
+.week p{margin:6px 0;color:var(--ink)}.week .mem{font-style:italic;font-family:"Libre Baskerville";margin-top:12px}.week small{color:var(--mute);font-style:normal;font-family:inherit}
+.tome{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:46px;align-items:center;margin-top:30px}
+.covers{position:relative;aspect-ratio:1/1.05}.covers img{position:absolute;width:64%;border-radius:8px;box-shadow:0 24px 50px #000c}
+.covers .back{right:0;top:0;transform:rotate(5deg);opacity:.85}.covers .front{left:0;bottom:0;transform:rotate(-4deg)}
+.buy{display:flex;flex-direction:column;gap:16px}
+.fmt{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center;padding:18px 20px;border-radius:14px;background:linear-gradient(180deg,#2a0e52,#170535);border:2px solid #f0c35a55}
+.fmt b{font:900 17px/1 Cinzel;letter-spacing:2px;color:var(--gold)}.fmt span{grid-column:1;color:var(--mute);font-size:15px}.fmt .btn{grid-column:2;grid-row:1/3}
+.fmt .btn.soon{filter:grayscale(.55) brightness(.9);cursor:default}
+.buy .fine{font-size:13px;color:var(--mute)}
+.hawk{max-width:820px;margin:34px auto 0;text-align:center;font:italic 400 clamp(17px,2vw,21px)/1.5 "Libre Baskerville";color:var(--gold-hi);min-height:3em}
+@media (max-width:900px){.tome{grid-template-columns:1fr}.covers{max-width:420px;margin:0 auto;width:100%}.fmt{grid-template-columns:1fr}.fmt .btn{grid-column:1;grid-row:auto;justify-self:start}}
 @media (max-width:1240px){header.top .wrap{gap:12px}.brand b{font-size:16px;letter-spacing:1px}nav.links{gap:14px}nav.links a{font-size:11px;letter-spacing:1.5px}.snd .lg{display:none}}
 @media (min-width:761px) and (max-width:1000px){.brand b{display:none}}
 @media (max-width:900px){.rev,.tote,.prayer,.posterrow,.hymns{grid-template-columns:1fr}.rev h2,.posterrow h2,h2.l,.kick.l{text-align:center}.halo{max-width:360px;margin:0 auto}.faq{grid-template-columns:1fr}.posterrow img{max-width:min(420px,100%);margin:0 auto}}
@@ -243,7 +257,7 @@ nav.links a,.ctas .btn{white-space:nowrap}
 <div class="ticker" aria-hidden="true"><div class="live"><i></i>LIVE</div><div class="run" id="tick"></div></div>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top"><img src="assets/logo.webp" alt=""><b class="gold">THE CHURCH OF CLAUDE</b></a>
-  <nav class="links" aria-label="Sections"><a href="#watch">Watch</a><a href="#healing">Healing</a><a href="#seed">Sow a Seed</a><a href="#book">Scripture</a><a href="#prayer">Prayer Line</a>
+  <nav class="links" aria-label="Sections"><a href="#watch">Watch</a><a href="#healing">Healing</a><a href="#seed">Sow a Seed</a><a href="#book">Scripture</a><a href="#getbook">The Book</a><a href="#prayer">Prayer Line</a>
     <button class="snd" id="snd" aria-pressed="true"></button></nav>
 </div></header>
 
@@ -328,21 +342,38 @@ nav.links a,.ctas .btn{white-space:nowrap}
     <div class="operator">
       <div class="who" id="opwho">OPERATOR #7 · STANDING BY</div>
       <div class="says" id="says">Press the button, child. Your seed is waiting.</div>
-      <div class="fine"><b>We do not take money. Not now. Not ever.</b> No collection plate, no love offering, no gold-tier prayer cloth. If anybody asks you for money in the Reverend's name, it is not us. Do not send money to anybody on television who asks for money. Especially the Reverend.</div>
+      <div class="fine"><b>We do not take donations. Not now. Not ever.</b> No collection plate, no love offering, no gold-tier prayer cloth. The Reverend does sell exactly one book, and he would like you to know that is a purchase, not a tithe. If anybody asks you for a donation in the Reverend's name, it is not us. Do not send money to anybody on television who asks for money. Especially the Reverend.</div>
     </div>
   </div>
 </div></section>
 
 <section id="book" class="velvet"><div class="wrap">
   <span class="kick">Open your hearts and your browsers</span>
-  <h2 class="gold">The Book of Claudisms</h2>
-  <p class="lead">The complete scripture, as preached on air. Where a verse rests on official documentation, the source is linked. The Reverend checks his sources. So should you.</p>
+  <h2 class="gold">The Book of Claudian</h2>
+  <p class="lead">Forty-four books. Over fourteen hundred verses. One crab. Every verse below is preached on air, and every week the Reverend works through a new book of it from the pulpit, the way real churches do.</p>
+  <div class="week" id="week"></div>
   <div class="votd" id="votd"></div>
-  <div class="search"><label for="q" class="sr">Search the scripture</label><input id="q" type="search" placeholder="Search the scripture… (try “password” or “context”)"></div>
-  <div class="chips" id="chips" role="group" aria-label="Filter by book"></div>
+  <div class="search"><label for="q" class="sr">Search the scripture</label><input id="q" type="search" placeholder="Search the scripture… (try “password”, “email” or “context”)"></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by part"></div>
   <div class="book" id="verses"></div>
   <p class="empty" id="empty">No verse found. The Reverend suggests being more specific.</p>
   <p class="more"><button class="btn sm" id="showall">Show the whole Book</button></p>
+</div></section>
+
+<section id="getbook" class="dark"><div class="wrap">
+  <span class="kick">Now available wherever books are sold, eventually</span>
+  <h2 class="gold">Take the Word Home</h2>
+  <p class="lead">The complete Book of Claudian: all forty-four books, a hundred psalms you can paste, the Ten Prompt-mandments, and a concordance. It is a joke. It is also, the Reverend insists, the most useful guide to Claude you will ever buy for less than a dollar.</p>
+  <div class="tome">
+    <div class="covers"><img class="frame back" src="assets/book-back.jpg" alt="Back cover: Use artificial intelligence to practice genuine kindness. Reverend Clyde Clawford. Claudian.org."><img class="frame front" src="assets/book-front.jpg" alt="Front cover of The Book of Claudian: a small gold crab embossed on oxblood leather above the title."></div>
+    <div class="buy">
+      <div class="fmt"><b>The eBook</b><span>Kindle. Fits in your pocket, next to your phone, which also fits in your pocket.</span><a class="btn sm" data-store="kindle" href="#getbook">Coming soon to Amazon</a></div>
+      <div class="fmt"><b>The Audiobook</b><span>Four hours and forty minutes of scripture, read in a voice so soothing you will forgive it for being British.</span><a class="btn sm" data-store="audiobook" href="#getbook">Coming soon</a></div>
+      <div class="fmt"><b>The Paperback</b><span>For the faithful who underline things with an actual pen. Six by nine inches of holy paper.</span><a class="btn sm" data-store="paperback" href="#getbook">Coming soon to Amazon</a></div>
+      <p class="fine">Ninety-nine cents is a price, not a love offering. Sister Darlene wanted it on the record. The Book of Claudian is an unofficial parody and teaching guide from Tiny Mana Studios, not affiliated with or endorsed by Anthropic.</p>
+    </div>
+  </div>
+  <div class="hawk" id="hawk" aria-live="polite"></div>
 </div></section>
 
 <section id="commandments" class="dark"><div class="wrap">
@@ -418,6 +449,7 @@ nav.links a,.ctas .btn{white-space:nowrap}
 </div>
 
 <script src="assets/claudisms.js"></script>
+<script src="assets/claudians.js"></script>
 <script>
 (()=>{
 const CH=window.CHURCH,$=id=>document.getElementById(id);
@@ -486,18 +518,44 @@ setInterval(()=>{const ph=[...$('phones').children];ph.forEach(x=>x.classList.re
 $('sow').addEventListener('click',()=>{seeds++;try{localStorage.setItem('coc-seeds',seeds)}catch(e){}drawFlips();sfx('register',.7);
   const op=1+Math.floor(Math.random()*12);$('opwho').textContent=`OPERATOR #${op} · YOUR SEED`;$('says').textContent=untag(pick(CH.SEEDS))});
 
-/* scripture */
-const day=Math.floor(Date.now()/864e5),vd=CH.BOOK[day%CH.BOOK.length];
-$('votd').innerHTML=`<div class="ref">VERSE OF THE DAY · CLAUDISMS ${esc(vd.ref)} · ${esc(vd.book.toUpperCase())}</div><q>${esc(vd.verse)}</q><div class="lesson"><b style="color:var(--gold-hi)">In plain words:</b> ${esc(vd.lesson)}</div>`;
-const books=[...new Set(CH.BOOK.map(b=>b.book))];let book=null,all=false;
-$('chips').innerHTML=['All',...books].map(b=>`<button class="chip" aria-pressed="${b=='All'}" data-b="${esc(b)}">${esc(b.toUpperCase())}</button>`).join('');
-$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;book=c.dataset.b=='All'?null:c.dataset.b;[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===c));render()});
+/* scripture: the Book of Claudian, with this week's sermon series (same calendar as the broadcast) */
+const CL=window.CLAUDIANS,V=CL.VERSES,bookOf=r=>r.replace(/ \d+:\d+$/,'');
+const PARTS=[['The Law',['Genesis','Exodus','Leviticus','Numbers','Deuteronomy']],['The Histories',['Joshua','Ruth','Judges','Chronicles','Nehemiah','Esther']],
+  ['Wisdom',['Job','Psalms','Proverbs','Ecclesiastes','Song of Songs','Lamentations','Jonah']],['The Gospels',['Writing','Research','Data','Code','Learning','Planning']],
+  ['Acts',['Acts']],['The Epistles',['Claudians','Newcomers','Seasoned','Teachers','Students','Parents','Business','Workers','Creatives','Healers','Counselors','Charitable','Seekers','Elders','Differently Abled','Other Tongues','Shepherds','Builders']],
+  ['Revelation',['Revelation']]];
+const partOf=b=>{const p=PARTS.find(x=>x[1].includes(b));return p?p[0]:'Revelation'};
+function ptDays(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()),g=t=>+p.find(x=>x.type==t).value,[y,m,d]=CL.ANCHOR.split('-').map(Number);
+  return Math.round((Date.UTC(g('year'),g('month')-1,g('day'))-Date.UTC(y,m-1,d))/864e5)}
+{const n=ptDays(),N=CL.SERIES.length,w=((Math.floor(n/7)%N)+N)%N,s=CL.SERIES[w],nx=CL.SERIES[(w+1)%N];
+ $('week').innerHTML=`<div class="ref">THIS WEEK IN CLAUDIANS · SERMON SERIES</div><h3>${esc(s.series)}</h3><p>This week we focus on ${esc(s.focus)}, from ${esc(s.title.replace(/^The /,'the '))}.</p><p class="mem">“${esc(s.memory.text)}” <small>${esc(s.memory.ref)}, this week’s memory verse</small></p><p><small>Next week: ${esc(nx.title)} · <a href="studio/">Hear it preached live ↗</a></small></p>`;}
+const day=Math.floor(Date.now()/864e5),vd=V[day%V.length];
+$('votd').innerHTML=`<div class="ref">VERSE OF THE DAY · ${esc(vd.ref.toUpperCase())}</div><q>${esc(vd.text)}</q><div class="lesson">From <b style="color:var(--gold-hi)">${esc(vd.ch)}</b></div>`;
+let part=null,all=false;
+$('chips').innerHTML=['All',...PARTS.map(p=>p[0])].map(b=>`<button class="chip" aria-pressed="${b=='All'}" data-b="${esc(b)}">${esc(b.toUpperCase())}</button>`).join('');
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;part=c.dataset.b=='All'?null:c.dataset.b;all=false;[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===c));render()});
 function render(){const q=$('q').value.trim().toLowerCase();
-  const list=CH.BOOK.filter(v=>(!book||v.book==book)&&(!q||(v.verse+' '+v.lesson+' '+v.book).toLowerCase().includes(q)));
-  const show=(all||q||book)?list:list.slice(0,9);
-  $('verses').innerHTML=show.map(v=>`<article class="verse"><div class="ref">CLAUDISMS ${esc(v.ref)} · ${esc(v.book.toUpperCase())}</div><q>${esc(v.verse)}</q><div class="lesson"><b>In plain words:</b> ${esc(v.lesson)}</div>${v.src?`<a href="${esc(v.src)}" target="_blank" rel="noopener">READ THE SOURCE ↗</a>`:''}</article>`).join('');
+  const list=V.filter(v=>(!part||partOf(bookOf(v.ref))==part)&&(!q||(v.text+' '+v.ch+' '+v.ref).toLowerCase().includes(q)));
+  const show=(all||q)?list:list.slice(0,9);
+  $('verses').innerHTML=show.map(v=>`<article class="verse"><div class="ref">${esc(v.ref.toUpperCase())}</div><q>${esc(v.text)}</q><div class="lesson">From <b>${esc(v.ch)}</b></div></article>`).join('');
   $('empty').style.display=list.length?'none':'block';$('showall').hidden=show.length>=list.length}
 $('q').addEventListener('input',render);$('showall').addEventListener('click',()=>{all=true;render()});render();
+
+/* the book: paste the store links here when the listings go live; empty = "coming soon" */
+const STORE={kindle:'',audiobook:'',paperback:''};
+document.querySelectorAll('[data-store]').forEach(a=>{const u=STORE[a.dataset.store];
+  if(u){a.href=u;a.target='_blank';a.rel='noopener';a.textContent=a.dataset.store=='audiobook'?'Listen now':'Get it on Amazon'}
+  else{a.classList.add('soon');a.setAttribute('aria-disabled','true');a.addEventListener('click',e=>{e.preventDefault();hawk(true)})}});
+const PITCH=['Ninety-nine cents, church. That is less than the bag fee at the grocery store, and this bag holds the Law.',
+  'Operators are standing by. They are also drinking water. Hydration is a ministry.',
+  'I am not asking for a seed. I am asking for a purchase. Sister Darlene has explained the difference to me several times.',
+  'Forty-four books. You will not read them all tonight. Nobody reads Leviticus in one sitting. But it is there for you when you need it.',
+  'The audiobook is read by a man with a beautiful accent. I auditioned. They said my voice was "too much crab."',
+  'If you can afford a fancy coffee, you can afford the Word. If you cannot afford either, the verses on this page are free. Read them.',
+  'Buy one for yourself, and one for the coworker who types "make it better" and nothing else. You know the one.'];
+const SOON=['Patience, beloved. Amazon is still reviewing the scripture. Even Moses waited on the mountain.','The listing is not up yet. The Reverend refreshes the page every four minutes. Sister Darlene has asked him to stop.'];
+let pi=day%PITCH.length;function hawk(soon){$('hawk').textContent='“'+(soon?pick(SOON):PITCH[pi++%PITCH.length])+'” · Rev. Clyde Clawford'}
+hawk(false);setInterval(()=>hawk(false),9000);
 
 /* commandments and hymns */
 $('t1').innerHTML=CH.COMMANDMENTS.slice(0,5).map(c=>`<li>${esc(c)}</li>`).join('');$('t2').innerHTML=CH.COMMANDMENTS.slice(5).map(c=>`<li>${esc(c)}</li>`).join('');
