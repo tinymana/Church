@@ -103,7 +103,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <path d="M35 66 l-12 6 M36 70 l-10 9 M65 66 l12 6 M64 70 l10 9" stroke="url(#gg)" stroke-width="3.5" stroke-linecap="round"/></g></svg>
   <div><div class="t1 gold">THE CHURCH OF CLAUDE</div><div class="t2">In Claws We Trust</div></div>
 </div>
-<div id="live"><span class="pill"><i></i>LIVE</span><small>PRAYER LINE OPEN 24 HOURS</small></div>
+<div id="live"><span class="pill"><i></i>LIVE</span><small>PRAYER LINE · 1-866-2GET-CLAUDE</small></div>
 <div id="card"><div class="frame" id="cardf"></div></div>
 <div id="lt" class="off"><div id="who">REV. CLYDE CLAWFORD</div><div id="cap"></div></div>
 <div id="tick"><div class="lab">CHURCH BULLETIN</div><div class="run" id="run"></div></div>
@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 34</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 35</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -370,7 +370,7 @@ const ROOM=new THREE.Group(),RX=70,RZ=0;ROOM.position.set(RX,0,RZ);RSCENE.add(RO
   mesh(new THREE.PlaneGeometry(W,H),panel,0,H/2,D-1.6,ROOM).rotation.y=Math.PI;
   /* neon sign */
   const sign=canvasTex(1024,256,(x,W2,H2)=>{x.clearRect(0,0,W2,H2);x.textAlign='center';x.font='italic 800 120px Georgia, serif';x.shadowColor='#ff4fa8';x.shadowBlur=40;x.fillStyle='#ffd1ea';x.fillText('Prayer Line',W2/2,130);
-    x.shadowBlur=18;x.font='700 46px "Barlow Condensed", Arial, sans-serif';x.fillStyle='#9ff0ff';x.shadowColor='#2ad4ff';x.fillText('OPEN 24 HOURS \u00b7 1-800-IN-CLAWS',W2/2,215)});
+    x.shadowBlur=18;x.font='700 46px "Barlow Condensed", Arial, sans-serif';x.fillStyle='#9ff0ff';x.shadowColor='#2ad4ff';x.fillText('1-866-2GET-CLAUDE \u00b7 OPEN 24 HOURS',W2/2,215,W2-70)});
   const sg=mesh(new THREE.PlaneGeometry(4.2,1.05),new THREE.MeshBasicMaterial({map:sign,transparent:true,toneMapped:false}),0,3.55,-1.58,ROOM);
   /* framed motto and a little gold crab crest */
   const motto=canvasTex(512,320,(x,W2,H2)=>{x.fillStyle='#f6ecd2';x.fillRect(0,0,W2,H2);x.strokeStyle='#b8862b';x.lineWidth=14;x.strokeRect(7,7,W2-14,H2-14);x.fillStyle='#6e0f22';x.textAlign='center';
@@ -648,7 +648,8 @@ function segVerse(){if(CL&&Math.random()<.6)return clVerseSeg();const v=pick(CH.
     L('C',pick(['Child, you know what that means? ','Let me break it down for you. ','In plain words, brothers and sisters: ','Here is the gospel truth of it. '])+v.lesson,'build',{gfx:g,shot:'card'}),
     L('C',pick(CH.AMENS),'shout',{sfx:pick(['amen','applause','stab'])})]}
 function segCaller(){const c=pick(CH.CALLERS),g={type:'caller',c};
-  return[L('D',pick(['The prayer line is lit up tonight, Reverend.','Reverend, we have a caller.','Our phone lines are open, and somebody needs you.']),'calm',{gfx:g,shot:'wide',pre:'phone',preWait:2600,room:1}),
+  const ring=Math.random()<.35?[L('C',pick(['The prayer line is open, church. One, eight six six, two, GET, CLAUDE. Sister Clawdia is standing by. On all eight legs.','Call the prayer line, church. One, eight six six, two, GET, CLAUDE. It is toll free. Salvation usually is. Books are three ninety-nine.']),'build',{shot:'medium'})]:[];
+  return[...ring,L('D',pick(['The prayer line is lit up tonight, Reverend.','Reverend, we have a caller.','Our phone lines are open, and somebody needs you.','The phones are ringing, Reverend. One, eight six six, two, GET, CLAUDE. Toll free, sugar.']),'calm',{gfx:g,shot:'wide',pre:'phone',preWait:2600,room:1}),
     L('D',`${c.name}, from ${c.town}, says: ${c.ask}`,'calm',{gfx:g,shot:'card',room:1}),
     L('C',c.answer,'build',{gfx:g,shot:'card'}),
     L('C',pick([`We love you, ${c.name}.`,`God bless ${c.town}.`,`${c.name}, call us back and tell us how it went.`,`Somebody else out there has ${c.name}'s problem. That one was for you too.`]),'calm',{shot:'medium'})]}
@@ -815,7 +816,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;
 let gfxKey=null;
 function showGfx(g){const key=JSON.stringify(g).slice(0,120);if(key===gfxKey)return;gfxKey=key;const f=$('cardf');
   if(g.type=='verse'){f.innerHTML=`<div class="kick">${esc(g.v.kick||'THE BOOK OF CLAUDISMS')}</div><div class="big gold">${esc(g.v.head||g.v.book.toUpperCase()+' '+g.v.ref)}</div><div class="body it">${esc(g.v.verse)}</div><div class="foot">${esc(g.v.foot||CH.TAGLINE.toUpperCase())}</div>`;drawScreens(g.v)}
-  else if(g.type=='caller')f.innerHTML=`<div class="kick">ON THE PRAYER LINE</div><div class="big gold">${esc(g.c.name.toUpperCase())}</div><div class="body">${esc(g.c.town)}</div><div class="foot">PRAYER LINE OPEN 24 HOURS</div>`;
+  else if(g.type=='caller')f.innerHTML=`<div class="kick">ON THE PRAYER LINE</div><div class="big gold">${esc(g.c.name.toUpperCase())}</div><div class="body">${esc(g.c.town)}</div><div class="foot">CALL 1-866-2GET-CLAUDE · OPEN 24 HOURS</div>`;
   else if(g.type=='letter')f.innerHTML=`<div class="kick">TESTIMONY</div><div class="body it">${esc(g.text)}</div>`;
   else if(g.type=='tablets')f.innerHTML=`<div class="kick">THE TEN PROMPT-MANDMENTS</div><div class="tabs"><div class="tab"><ol>${CH.COMMANDMENTS.slice(0,5).map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div><div class="tab"><ol start="6">${CH.COMMANDMENTS.slice(5).map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div></div>`;
   else if(g.type=='hymn'){const pool=[[g.n,g.title],...CH.HYMNS.filter(h=>h[0]!=g.n).slice(0,3)];f.innerHTML=`<div class="kick">HYMN BOARD</div><div class="hymn">${pool.map(([n,tt])=>`<b>${esc(n)}</b><span>${esc(tt)}</span>`).join('')}</div>`}
