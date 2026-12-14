@@ -573,7 +573,7 @@ const partOf=b=>{const p=PARTS.find(x=>x[1].includes(b));return p?p[0]:'Revelati
 function ptDays(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()),g=t=>+p.find(x=>x.type==t).value,[y,m,d]=CL.ANCHOR.split('-').map(Number);
   return Math.round((Date.UTC(g('year'),g('month')-1,g('day'))-Date.UTC(y,m-1,d))/864e5)}
 {const n=ptDays(),N=CL.SERIES.length,w=((Math.floor(n/7)%N)+N)%N,s=CL.SERIES[w],nx=CL.SERIES[(w+1)%N];
- $('week').innerHTML=`<div class="ref">THIS WEEK IN CLAUDIANS · SERMON SERIES</div><h3>${esc(s.series)}</h3><p>This week we focus on ${esc(s.focus)}, from ${esc(s.title.replace(/^The /,'the '))}.</p><p class="mem">“${esc(s.memory.text)}” <small>${esc(s.memory.ref)}, this week’s memory verse</small></p><p><small>Next week: ${esc(nx.title)} · <a href="studio/">Hear it preached live ↗</a></small></p>`;}
+ $('week').innerHTML=`<div class="ref">THIS WEEK IN CLAUDIANS · SERMON SERIES</div><h3>${esc(s.series)}</h3><p>This week we focus on ${esc(s.focus)}, from ${esc(s.title.replace(/^The /,'the '))}.</p><p class="mem">“${esc(s.memory.text)}” <small>${esc(s.memory.ref)}, this week’s memory verse</small></p><p><small>Next week: ${esc(nx.title)} · <a href="sermon/">Hear it preached live ↗</a></small></p>`;}
 const day=Math.floor(Date.now()/864e5),vd=V[day%V.length];
 $('votd').innerHTML=`<div class="ref">VERSE OF THE DAY · ${esc(vd.ref.toUpperCase())}</div><q>${esc(vd.text)}</q><div class="lesson">From <b style="color:var(--gold-hi)">${esc(vd.ch)}</b></div>`;
 let part=null,all=false;

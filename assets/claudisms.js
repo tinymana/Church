@@ -1,5 +1,5 @@
 /* The Church of Claude: the Book of Claudisms and everything the Reverend says on air.
-   Shared by the broadcast (studio/) and the website (index.html).
+   Shared by the broadcast (sermon/) and the website (index.html).
    Speakers: C = Reverend Clyde Clawford, D = Sister Clawdia (off camera, prayer line and announcements).
    Moods drive the puppet: whisper, build, shout, cry, heaven, lean, point, laugh, calm. */
 (function(){

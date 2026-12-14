@@ -28,6 +28,6 @@ if (Test-Path $WeatherPy) {
 & $py -c "import torch; print('Graphics card:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'NOT FOUND (will run slowly on the processor)')"; Step "Checking PyTorch"
 Set-Content -Path (Join-Path $Dir "start.bat") -Value ("@echo off`r`nREM Double-click to start the Church of Claude voice server. Leave the window open while streaming.`r`nset HF_HOME=" + $env:HF_HOME + "`r`ncd /d `"" + $Dir + "`"`r`n`"" + $py + "`" server.py`r`npause")
 Write-Host ""; Write-Host "=== Installed. Starting the voice server. Leave this window open while streaming. ===" -ForegroundColor Green
-Write-Host "Then open http://127.0.0.1:8005/studio/ in Chrome (or an OBS browser source) on this PC."
+Write-Host "Then open http://127.0.0.1:8005/sermon/ in Chrome (or an OBS browser source) on this PC."
 Write-Host "(Next time, double-click start.bat in $Dir to start it.)"; Write-Host ""
 & $py server.py

@@ -1,6 +1,6 @@
 """The Church of Claude voice server: Chatterbox Turbo on the streaming PC, for the Reverend Clyde Clawford and Sister Clawdia.
 
-- Open http://127.0.0.1:8005/studio/ (in OBS or Chrome on this PC) and the broadcast uses these voices.
+- Open http://127.0.0.1:8005/sermon/ (in OBS or Chrome on this PC) and the broadcast uses these voices.
 - Runs on port 8005, so it can sit next to the yourweather.live voice server (port 8004) on the same PC.
 - Every line it makes is saved in cache/, so repeated jokes and banter play instantly.
 - The studio sends its fixed lines to /warm; they are recorded in the background whenever the server is idle.
@@ -178,7 +178,7 @@ def fetch_site(path):
 
 @app.get("/")
 def root():
-    return RedirectResponse("/studio/")
+    return RedirectResponse("/sermon/")
 
 @app.get("/{path:path}")
 def site(path: str):
@@ -192,5 +192,5 @@ def site(path: str):
 
 if __name__ == "__main__":
     print(f"Church of Claude voice server ready at http://127.0.0.1:8005  (running on {DEVICE})", flush=True)
-    print("Broadcast with these voices: http://127.0.0.1:8005/studio/", flush=True)
+    print("Broadcast with these voices: http://127.0.0.1:8005/sermon/", flush=True)
     uvicorn.run(app, host=os.environ.get("COC_HOST", "127.0.0.1"), port=8005, log_level="warning")
