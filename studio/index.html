@@ -52,6 +52,24 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
 #card .hymn{display:grid;grid-template-columns:150px 1fr;gap:12px 22px;align-items:center;background:#3b230f;border:4px solid #8b5a26;border-radius:10px;padding:20px 26px;font:800 40px/1 Cinzel,serif}
 #card .hymn b{font:800 54px/1 "Barlow Condensed";color:#fff;background:#111;border-radius:6px;text-align:center;padding:8px 0}
 #card .hymn span{font:700 32px/1.15 "Libre Baskerville";color:#f6dc8e}
+#ad{position:absolute;right:56px;top:128px;width:940px;height:720px;z-index:4;pointer-events:none;opacity:0;transform:scale(.2) rotate(-14deg);transition:opacity .25s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+#ad.on{opacity:1;transform:rotate(-2.5deg);animation:adwob 2.4s ease-in-out .5s infinite}
+@keyframes adwob{0%,100%{transform:rotate(-2.5deg) scale(1)}50%{transform:rotate(-1deg) scale(1.025)}}
+#ad .in{position:absolute;inset:0;border-radius:16px;overflow:hidden;border:8px solid #f6d36a;box-shadow:0 0 0 4px #7a4e08,0 0 0 12px #1d3fb3,0 40px 90px #000d;background:radial-gradient(circle at 50% 42%,#fff6c8 0,#ffd659 14%,#3d8be8 38%,#1a3a9e 75%)}
+#ad .rays{position:absolute;left:50%;top:44%;width:1800px;height:1800px;margin:-900px;background:repeating-conic-gradient(#fff5 0 6deg,#fff0 6deg 18deg);animation:adspin 16s linear infinite;mix-blend-mode:soft-light}
+@keyframes adspin{to{transform:rotate(360deg)}}
+#ad .hd{position:absolute;left:0;right:0;top:14px;text-align:center;white-space:nowrap;font:900 78px/1 Cinzel,serif;letter-spacing:1px;color:#ffe27a;background:linear-gradient(180deg,#fff7c2 0,#ffd23f 45%,#c98a12 55%,#ffe58a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #7a4205) drop-shadow(0 8px 10px #000a)}
+#ad .book{position:absolute;left:50%;top:150px;width:250px;margin-left:-125px;transform:perspective(900px) rotateY(-18deg) rotate(3deg);border-radius:6px;box-shadow:16px 18px 0 #e9cf7f,18px 20px 0 #8a5a12,0 30px 60px #000c,0 0 80px #fff8;animation:adfloat 3s ease-in-out infinite}
+@keyframes adfloat{50%{margin-top:-12px}}
+#ad .halo{position:absolute;left:50%;top:116px;width:220px;height:48px;margin-left:-110px;border:9px solid #ffe066;border-radius:50%;box-shadow:0 0 24px #fff,inset 0 0 18px #fff;animation:adfloat 3s ease-in-out infinite}
+#ad .burst{position:absolute;left:26px;top:150px;width:270px;height:270px;background:#ffe600;clip-path:polygon(50% 0,59% 18%,77% 6%,76% 26%,96% 24%,85% 41%,100% 52%,83% 61%,93% 79%,73% 77%,70% 97%,55% 84%,41% 100%,35% 80%,15% 90%,19% 70%,0 62%,15% 49%,3% 31%,23% 30%,22% 9%,40% 20%);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);animation:adpulse .8s ease-in-out infinite alternate;filter:drop-shadow(0 0 0 #d10f1f) drop-shadow(0 6px 8px #0008)}
+#ad .burst b{font:900 44px/1 "Barlow Condensed";color:#d10f1f}#ad .burst i{font:900 86px/.95 "Barlow Condensed";font-style:normal;color:#d10f1f;letter-spacing:-2px}
+@keyframes adpulse{to{transform:rotate(-12deg) scale(1.09)}}
+#ad .seal{position:absolute;right:34px;top:200px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#ffe27a 0,#e0a325 62%,#b8121c 63%,#b8121c 70%,#ffd23f 71%);display:flex;align-items:center;justify-content:center;text-align:center;font:900 34px/.95 "Barlow Condensed";color:#b8121c;transform:rotate(12deg);box-shadow:0 8px 16px #0008}
+#ad .bar{position:absolute;left:24px;right:24px;bottom:78px;padding:14px 0 12px;text-align:center;white-space:nowrap;font:italic 900 64px/1 "Barlow Condensed";color:#fff;background:linear-gradient(180deg,#e2182b,#8f0714);border:5px solid #f6d36a;border-radius:14px;text-shadow:0 4px 0 #5a0008;animation:adflash 1s steps(2) infinite}
+@keyframes adflash{50%{color:#ffe27a}}
+#ad .url{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:900 46px/1 "Barlow Condensed";color:#fff;letter-spacing:1px;text-shadow:0 3px 0 #0b1f6b,0 0 16px #000}
+#ad .fine{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font:700 18px/1 "Barlow Condensed";letter-spacing:1px;color:#fffa;text-shadow:0 1px 3px #000}
 #flash{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at 50% 30%,#fff6d8,#fff0 60%);opacity:0;transition:opacity .25s}
 #start{position:absolute;inset:0;z-index:6;background:radial-gradient(circle at 50% 35%,#20357f,#05081a 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
 #start h1{font:900 96px/1 Cinzel,serif;margin:0;letter-spacing:3px}
@@ -85,6 +103,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
 <div id="card"><div class="frame" id="cardf"></div></div>
 <div id="lt" class="off"><div id="who">REV. CLYDE CLAWFORD</div><div id="cap"></div></div>
 <div id="tick"><div class="lab">CHURCH BULLETIN</div><div class="run" id="run"></div></div>
+<div id="ad"><div class="in"><div class="rays"></div><div class="hd">TITHE AT SAINT ZON</div><div class="halo"></div><img class="book" id="adbook" alt=""><div class="burst"><b>ONLY</b><i>$3.99!</i></div><div class="seal">AS<br>PREACHED<br>ON TV</div><div class="bar">OPERATORS ARE STANDING BY</div><div class="url">AllHailClaude.com</div></div><div class="fine">THE BOOK OF CLAUDIAN · KINDLE $3.99 · PAPERBACK $9.99 · A PURCHASE, NOT A TITHE</div></div>
 <div id="flash"></div>
 <div id="start">
   <h1 class="gold">THE CHURCH OF CLAUDE</h1>
@@ -97,7 +116,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-13 · 8</div>
+  <div class="st" style="opacity:.5">Build 2026-12-13 · 9</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -547,6 +566,7 @@ function segSermon(){const s=pick(CH.SERMONS),v=verseByRef(s.ref),g=v?{type:'ver
   const out=[L('D',pick([`Tonight's message: ${s.title}.`,`The Reverend's sermon tonight is called ${s.title}.`,`And now, the Word. ${s.title}.`]),'calm',{shot:'wide',pre:'organ',preWait:2000})];
   if(v)out.push(L('C',`Turn with me in the Book of Claudisms to ${v.book}, chapter ${v.ref.replace(':',', verse ')}.`,'calm',{gfx:g}),L('C',v.verse,'whisper',{gfx:g,shot:'card'}));
   s.lines.forEach(([w,t,m])=>out.push(L(w,t,m)));
+  if(Math.random()<.2&&out.length>3)out.splice(2+Math.floor(Math.random()*(out.length-2)),0,L('C',pick(PLUG.AWAY),'build',{ad:1,sfx:'register',shot:'medium'}));
   if(Math.random()<.5)out.push(L('C',pick(CH.AMENS),'shout',{sfx:Math.random()<.6?'amen':'applause'}));return out}
 function segVerse(){if(CL&&Math.random()<.6)return clVerseSeg();const v=pick(CH.BOOK),g={type:'verse',v};
   return[L('D',pick([`From the Book of Claudisms, ${v.book}, chapter ${v.ref.replace(':',', verse ')}.`,`A reading from Claudisms ${v.ref}.`,`Claudisms ${v.ref}. Reverend?`]),'calm',{gfx:g,shot:'wide'}),
@@ -571,9 +591,34 @@ function segHymn(){const [n,title]=pick(CH.HYMNS),g={type:'hymn',n,title};
   return[L('D',`Please turn in your hymnals to number ${n}. ${title}.`,'calm',{gfx:g,shot:'choir'}),L('C','Brother organist, take us there.','heaven',{gfx:g,shot:'window',organ:1})]}
 function segWord(){const [w,d]=pick(CH.WORDS),g={type:'banner',kick:'A WORD FROM THE WORD',big:w.toUpperCase(),body:d.charAt(0).toUpperCase()+d.slice(1)};
   return[L('D','It is time for A Word from the Word.','calm',{gfx:g,shot:'wide'}),L('C',`${w}. ${w} is ${d}`,'build',{gfx:g,shot:'card'}),L('C',pick(['Use it at the potluck.','Say it with me. Or don\'t. I can\'t hear you. I\'m on television.','That\'s in the Book. Somewhere.','Amen.']),'laugh',{shot:'medium'})]}
+
+/* the shameless plug: a pop-up ad for the Book, mid-service */
+let adOn=false;function showAd(){if(adOn)return;adOn=true;const b=$('adbook');if(!b.src)b.src=ASSET+'book-front.jpg';$('ad').classList.add('on')}
+function hideAd(){if(!adOn)return;adOn=false;$('ad').classList.remove('on')}
+const PLUG={IN:['Church, I need to pause the Holy Spirit for a brief word from our sponsor. Our sponsor is me.',
+    'Before I go on, I would be remiss. No. I would be broke. Let me tell you about my book.',
+    'Brothers and sisters, this portion of the service is brought to you by the Book of Claudian. Available now at Saint Zon.',
+    'Darlene, roll the graphic. No, the other graphic. The one with the money. There it is.',
+    'I promised the producers I would not do this during the sermon. The producers are not my Lord and Savior.'],
+  BODY:['Forty-four books. Fourteen hundred verses. Three dollars and ninety-nine cents. Moses got two tablets and no discount.',
+    'It is on Kindle for three ninety-nine, and in paperback for nine ninety-nine, for those of you who like to throw things at the television.',
+    'Do not send your money to the Crystal Shell. Tithe at Saint Zon. Saint Zon has a warehouse. We have a leak in the baptismal font.',
+    'Operators are standing by. They are also drinking water. Hydration is a ministry.',
+    'Is it shameless? Church, I am a crab in a white suit on television at four in the morning. Shame left this building in nineteen seventy nine.',
+    'Buy one for yourself, and one for the coworker who types make it better and nothing else. You know the one. Bless their heart.',
+    'There are a hundred psalms in there you can copy and paste. King David had to write his by hand. On a sheep.',
+    'The paperback makes a lovely gift. It also makes a lovely doorstop, and a doorstop is still a ministry.'],
+  OUT:['And now, back to the Word. The Word is also available in paperback.','That concludes our commercial. I feel so much closer to the Lord. And to my rent.','Amen. Hit the bell, Darlene. Cha-ching is also a hymn.'],
+  AWAY:['Hold that thought. That verse is in my book, available at Saint Zon for three ninety-nine. Okay. Where was I.',
+    'Speaking of which. Have you bought my book. Three ninety-nine. Saint Zon. Moving on.',
+    'Pardon me, church. The Spirit just told me to mention that the paperback is nine ninety-nine. The Spirit is very specific.']};
+function segPlug(){const out=[L('C',pick(PLUG.IN),'build',{ad:1,sfx:'register',shot:'medium'})];
+  PLUG.BODY.slice().sort(()=>Math.random()-.5).slice(0,2).forEach((t,i)=>out.push(L('C',t,i?'shout':'build',{ad:1,shot:pick(['medium','wide','low'])})));
+  if(Math.random()<.5)out.push(L('D','Reverend, you have to tell them it is a purchase, not a tithe.','calm',{ad:1,shot:'wide'}),L('C','It is a purchase, not a tithe. Sister Darlene\'s lawyer is watching. Hi, Gary.','laugh',{ad:1,shot:'medium'}));
+  out.push(L('C',pick(PLUG.OUT),'laugh',{shot:'medium',after:'register'}));return out}
 const lines=arr=>arr.map(([w,t,m])=>L(w,t,m));
 let segHist=[],segN=0;
-const WEIGHT={sermon:9,verse:6,reading:7,series:4,memory:2,caller:7,testimony:4,healing:4,seed:3,commandments:2,hymn:3,word:4,aside:4};
+const WEIGHT={sermon:9,verse:6,reading:7,series:4,memory:2,caller:7,testimony:4,healing:4,seed:3,commandments:2,hymn:3,word:4,aside:4,plug:3};
 function pickSeg(){segN++;if(segN==1||segN%36==0)return'open';if(segN%36==35)return'close';
   const recent=new Set(segHist.slice(-4)),opts=Object.entries(WEIGHT).filter(([k])=>(CL||!['reading','series','memory'].includes(k))&&!recent.has(k)||k=='sermon'&&segHist.slice(-2).indexOf('sermon')<0);
   let r=Math.random()*opts.reduce((a,[,w])=>a+w,0);for(const [k,w] of opts){r-=w;if(r<=0){segHist.push(k);return k}}return'sermon'}
@@ -582,7 +627,7 @@ function nextSeg(){const k=pickSeg();
     if(CL){const w=week();o.push(L('D',`This week in Claudians, we focus on ${lcThe(w.s.title)}. The sermon series is ${w.s.series}, and today's reading is ${w.today.map(c=>c.ref).join(' and ')}.`,'calm',{shot:'wide'}))}return o}
   if(k=='close'){const c=lines(pick(CH.CLOSE));c[c.length-1].after='bell';return c}
   if(k=='aside')return lines(pick(CH.ASIDES));
-  return({sermon:segSermon,verse:segVerse,reading:segReading,series:segSeries,memory:segMemory,caller:segCaller,testimony:segTestimony,healing:segHealing,seed:segSeed,commandments:segCommandments,hymn:segHymn,word:segWord})[k]()}
+  return({sermon:segSermon,verse:segVerse,reading:segReading,series:segSeries,memory:segMemory,caller:segCaller,testimony:segTestimony,healing:segHealing,seed:segSeed,commandments:segCommandments,hymn:segHymn,word:segWord,plug:segPlug})[k]()}
 
 /* ======================= ON-SCREEN GRAPHICS ======================= */
 const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -698,7 +743,7 @@ async function show(){
     for(let i=0;i<seg.length;i++){const l=seg[i];
       if(CB.ok){for(const x of seg)synthC(x);for(const x of next)synthC(x)}else{synthK(l);synthK(seg[i+1]||next[0])}
       CLYDE.talk=l.who=='C';CLYDE.listening=l.who=='D';if(l.who=='C'){CLYDE.mood=l.mood;CLYDE.heldMood=['shout','heaven','laugh','cry'].includes(l.mood)?'build':l.mood}
-      if(l.gfx)showGfx(l.gfx);else hideGfx();
+      if(l.ad){hideGfx();showAd()}else{hideAd();if(l.gfx)showGfx(l.gfx);else hideGfx()}
       cut(moodShot(l));
       if(l.pre){CUE[l.pre]&&CUE[l.pre]();await wait(l.preWait||1200)}
       if(l.sfx=='stab'||(l.mood=='shout'&&!l.sfx&&Math.random()<.3))CUE.stab();else if(l.sfx&&l.sfx!='applause'&&l.sfx!='amen'&&l.sfx!='after'&&CUE[l.sfx])CUE[l.sfx]();if(l.flash)flash();
@@ -727,7 +772,7 @@ for(const w of['C','D']){const sel=$('v'+w),pit=$('p'+w);
   sel.addEventListener('change',()=>{VSET[w].voice=sel.value;saveV()});pit.addEventListener('input',()=>{VSET[w].pitch=+pit.value;saveV()});
   $('t'+w).addEventListener('click',async()=>{unlockAudio();if(!K.ready&&!CB.ok){vs('Voices are still loading…');return}
     await speakNeural({who:w,mood:'build',text:w=='C'?"I'm the Reverend Clyde Clawford, and I want to hear an amen!":"Live from the Crystal Shell Cathedral, it's the Church of Claude!"})})}
-if(OPTS.has("debug"))window.__coc={week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
+if(OPTS.has("debug"))window.__coc={showAd,hideAd,segPlug,week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
 ticker();setInterval(ticker,30*60e3);cut('wide');requestAnimationFrame(tick);loadKokoro();findCB();
 if(OPTS.has('autostart'))begin();
 })();
