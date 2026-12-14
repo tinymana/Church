@@ -162,7 +162,7 @@ def warm(body: dict):
 _files = {}
 def fetch_site(path):
     url = SITE + "/" + path
-    fresh = path.startswith("studio") and not path.startswith("studio/assets")
+    fresh = path.split("/")[0] in ("studio", "sermon") and "/assets" not in path
     hit = _files.get(path)
     if hit and (not fresh or time.time() - hit[2] < 30):
         return hit[0], hit[1]
@@ -182,7 +182,7 @@ def root():
 
 @app.get("/{path:path}")
 def site(path: str):
-    if not path.split("/")[0] in ("studio", "assets", "voice") and path not in ("favicon.ico",):
+    if not path.split("/")[0] in ("studio", "sermon", "assets", "voice") and path not in ("favicon.ico",):
         return JSONResponse({"error": "not found"}, status_code=404)
     try:
         body, ctype = fetch_site(path)

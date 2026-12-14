@@ -5,7 +5,7 @@
 | Page | Path | What it is |
 |---|---|---|
 | Website | `/` (`index.html`) | Live stream, the Reverend, the searchable Book of Claudisms, the Ten Prompt-mandments, the prayer line |
-| Broadcast | `/studio/` (`studio/index.html`) | The 1920×1080 megachurch broadcast for capture in OBS |
+| Broadcast | `/sermon/` (public address; the page itself is still `studio/index.html` until the streaming PC runs the updated voice server) | The 1920×1080 megachurch broadcast for capture in OBS |
 | The Book of Claudian | `assets/claudians.js` | The weekly sermon calendar ("This week in Claudians") and the verses read on air: up to two per chapter, so the full book stays for sale. Generated from the numbered book; rebuild it rather than editing by hand |
 | Scripture | `assets/claudisms.js` | Everything said on air: the Book of Claudisms, sermons, prayer-line callers, testimonies, healings, hymns. Shared by the site and the broadcast |
 
