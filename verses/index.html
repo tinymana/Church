@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verse Finder · The Book of Claudian</title>
+<meta name="description" content="Look up any verse in The Book of Claudian, the Church of Claude's Biblical guide to using Claude. Some verses are free. The rest are held in trust by Saint Zon.">
+<meta property="og:title" content="Verse Finder · The Book of Claudian"><meta property="og:description" content="Look up any verse. Some are free. The rest are held in trust by Saint Zon.">
+<meta property="og:image" content="https://www.allhailclaude.com/assets/og.jpg"><link rel="icon" href="../assets/icon-32.png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#322019;background:#fbf6ec;font:18px/1.52 Georgia,serif}header{background:linear-gradient(120deg,#350c19,#6c1723);color:#fff5dc;border-bottom:4px double #dbb367;padding:30px 0 24px}main,section{width:min(92%,740px);margin:auto}h1{font-weight:400;font-size:clamp(26px,6vw,44px);margin:.15em 0 .45em;line-height:1.1}small,button,input,select,footer,#info,.tithe,.home{font:15px/1.45 system-ui,sans-serif}small{color:#f1cd8c;letter-spacing:.18em;font-size:12px}small a{color:inherit;text-decoration:none}input,select,button{color:#64152a;border:1px solid #d5b985;border-radius:6px;background:#fffcf5;padding:9px;min-width:0;cursor:pointer}input{width:100%;font-size:17px;padding:13px;cursor:text}nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}nav button{color:#fff0ce;background:transparent;font-size:13px;padding:6px}select{flex:1}button:hover{background:#ffe3af;color:#460d15}article{padding:19px 0;border-bottom:1px solid #ddcaaa}strong{color:#791833}p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}article button{float:right;margin-left:10px;padding:5px 10px;font-size:13px}#info,footer{margin-top:20px;color:#725338}footer{padding-bottom:24px;font-size:13px}footer a{color:inherit}strong{white-space:nowrap}em{display:block;font-size:15px;color:#785d42}
+article.locked{opacity:.97}article.locked p{white-space:normal;font-style:italic;color:#7a5a3f}
+.seal{display:inline-block;font:12px system-ui,sans-serif;letter-spacing:.12em;color:#8a5a12;border:1px solid #dbb367;border-radius:20px;padding:1px 9px;margin-right:6px;vertical-align:2px}
+a.tithe{float:right;margin-left:10px;padding:5px 11px;font-size:13px;border-radius:6px;background:#6c1723;color:#fff5dc;text-decoration:none;border:1px solid #6c1723;white-space:nowrap}a.tithe:hover{background:#460d15}
+.banner{margin:18px 0 0;padding:14px 16px;border:1px solid #dbb367;border-radius:8px;background:#fff6e3;font:15px/1.5 system-ui,sans-serif;color:#5a3a22}.banner b{color:#6c1723}
+.home{display:inline-block;margin-top:14px;color:#f1cd8c;text-decoration:none;font-size:13px}
+</style></head><body>
+<header><section><small><a href="../">THE CHURCH OF CLAUDE</a>　✦　VERSE FINDER</small><h1>The Book of Claudian</h1>
+<input type="search" id="q" aria-label="Verse or keyword" placeholder="Search by verse, chapter or keyword" value="Good Works 9">
+<nav><select id="book" aria-label="Book"></select><select id="chapter" aria-label="Chapter"></select></nav>
+<nav id="picks"><button>Claudians 2:4</button><button>Clawverbs 3</button><button>Psalm 1</button><button>Good Works 9</button><button>Sins 3</button><button>Revelation 8:1–5</button></nav>
+<a class="home" href="../">← Back to the sanctuary</a></section></header>
+<main><div class="banner" id="banner"></div><div id="info" aria-live="polite"></div><div id="results"></div><button id="more">Show more</button>
+<footer>Reverend Clyde Clawford · <a href="../">allhailclaude.com</a> · Claudian.org<br>An unofficial parody from Tiny Mana Studios · Not affiliated with or endorsed by Anthropic</footer></main>
+<script src="../assets/verse-index.js"></script>
+<script src="../assets/store.js"></script>
+<script>
+const data=window.VERSE_INDEX,STORE=window.STORE||{},$=id=>document.getElementById(id),q=$('q'),book=$('book'),ch=$('chapter'),res=$('results'),names=[...new Set(data.map(r=>r[0]))];
+const freeN=data.filter(r=>r[4]).length,heldN=data.length-freeN;
+const SEALS=['This verse has been raptured to Saint Zon.','Sealed until thou tithest.','The Reverend hid this one in the book, like a dollar in a hymnal.','Saint Zon is holding this verse for you. He is very good at holding things. Ask anyone with a package.','Thou shalt not read this verse for free. That is in the book too.','This verse is in a better place. It is in the paperback.','Blessed are they who have not seen and yet tithed.','The Holy Spirit moved this verse to page 112.'];
+const SEALS_N=n=>[`${n} verses, raptured together to Saint Zon.`,`${n} verses, sealed until thou tithest.`,`${n} verses the Reverend hid in the book, like dollars in a hymnal.`,`${n} verses in a better place. That place is the paperback.`,`${n} verses Saint Zon is holding for you. He is very good at holding things.`];
+const kindle=STORE.kindle,tithe=()=>{const a=document.createElement('a');a.className='tithe';
+  if(kindle){a.href=kindle;a.target='_blank';a.rel='noopener';a.textContent='Tithe $3.99 at Saint Zon'}else{a.href='../#getbook';a.textContent='Tithe at Saint Zon'}return a};
+$('banner').innerHTML=`<b>${freeN.toLocaleString()} verses are free.</b> The other ${heldN.toLocaleString()} are held in trust by Saint Zon, patron saint of next-day delivery. `+
+  (kindle?`Tithe <b>$3.99</b> for the Kindle or <b>$9.99</b> for the paperback and he releases them all at once.`:`His storefront opens any day now. Until then, they are being prayed over.`);
+book.add(new Option("Choose book",""));for(let b of names)book.add(new Option(b=='Proverbs'?'Proverbs (Clawverbs)':b,b));
+function chapters(b,c){book.value=b;ch.length=0;ch.add(new Option("All chapters",""));for(let i of new Set(data.filter(r=>r[0]==b).map(r=>r[1])))ch.add(new Option("Chapter "+i,i));ch.value=c||""}
+let hits=[],n;
+/* runs of consecutive held verses in one chapter become a single sealed card */
+function group(rows){const out=[];for(const r of rows){const last=out[out.length-1];
+  if(!r[4]&&last&&last.held&&last.b==r[0]&&last.c==r[1]&&last.v2==r[2]-1){last.v2=r[2];last.count++}
+  else out.push(r[4]?{row:r}:{held:true,b:r[0],c:r[1],v1:r[2],v2:r[2],title:r[3],count:1})}return out}
+function display(){
+let end=Math.min(n+30,hits.length);
+for(;n<end;n++){
+let h=hits[n],box=document.createElement('article');
+function elem(tag,label){let a=document.createElement(tag);a.textContent=label;box.append(a);return a}
+if(h.held){box.className='locked';box.append(tithe());
+  let s=elem('strong',h.b+' '+h.c+':'+h.v1+(h.v2>h.v1?'–'+h.v2:''));let seal=document.createElement('span');seal.className='seal';seal.textContent='SEALED';box.insertBefore(seal,s);
+  elem('em',h.title);elem('p',h.count>1?SEALS_N(h.count)[(h.c*7+h.v1)%5]:SEALS[(h.c*7+h.v1)%SEALS.length]);res.append(box);continue}
+let [b,c,v,title,body]=h.row,ref=b+' '+c+':'+v;
+let btn=elem('button',b=='Psalm'?'Copy prompt':'Copy verse');elem('strong',ref);elem('em',title);elem('p',body);
+btn.onclick=async()=>{let s=b=='Psalm'?body:ref+'\n'+body;try{await navigator.clipboard.writeText(s);btn.textContent='Copied'}catch{let t=elem('textarea',s);t.select();if(document.execCommand('copy')){t.remove();btn.textContent='Copied'}else btn.textContent='Select text'}};
+res.append(box)}
+$('more').hidden=n>=hits.length
+}
+function search(){
+let s=q.value.trim().toLowerCase().replace(/\s+/g,' ').replace(/^clawverbs\b/,'proverbs').replace(/^psalms\b/,'psalm').replace(/^the seven deadly sins of ai/,'sins').replace(/^seven deadly sins\b/,'sins').replace(/^the book of /,'');
+let m=s.match(/^(.+?)\s+(\d+)(?:\s*:\s*(\d+)(?:\s*[-–—]\s*(\d+))?)?$/),b=names.find(v=>v.toLowerCase()==(m?m[1]:s));
+chapters(b||'',b&&m?m[2]:'');
+let rows=data.filter(([a,c,v,t,p])=>b?a==b&&(!m||c==m[2]&&(!m[3]||v>=+m[3]&&v<=+(m[4]||m[3]))):s&&[a,t,p||''].join(' ').toLowerCase().includes(s));
+const f=rows.filter(r=>r[4]).length,held=rows.length-f;hits=group(rows);
+res.replaceChildren();n=0;
+$('info').textContent=rows.length?rows.length.toLocaleString()+(rows.length==1?' verse':' verses')+(held?` · ${f.toLocaleString()} free, ${held.toLocaleString()} held by Saint Zon`:''):'No matching verse. Try a word or a reference like Good Works 9:3.';display()
+}
+q.oninput=search;
+book.onchange=()=>{q.value=book.value;search()};
+ch.onchange=()=>{q.value=book.value+' '+ch.value;search()};
+$('picks').onclick=e=>{if(e.target.tagName=='BUTTON'){q.value=e.target.textContent;search()}};
+$('more').onclick=display;
+const hq=decodeURIComponent(location.hash.slice(1));if(hq)q.value=hq;search()
+</script></body></html>

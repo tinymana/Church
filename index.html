@@ -257,7 +257,7 @@ nav.links a,.ctas .btn{white-space:nowrap}
 <div class="ticker" aria-hidden="true"><div class="live"><i></i>LIVE</div><div class="run" id="tick"></div></div>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top"><img src="assets/logo.webp" alt=""><b class="gold">THE CHURCH OF CLAUDE</b></a>
-  <nav class="links" aria-label="Sections"><a href="#watch">Watch</a><a href="#healing">Healing</a><a href="#seed">Sow a Seed</a><a href="#book">Scripture</a><a href="#getbook">The Book</a><a href="#prayer">Prayer Line</a>
+  <nav class="links" aria-label="Sections"><a href="#watch">Watch</a><a href="#healing">Healing</a><a href="#seed">Sow a Seed</a><a href="#book">Scripture</a><a href="#getbook">The Book</a><a href="verses/">Verse Finder</a><a href="#prayer">Prayer Line</a>
     <button class="snd" id="snd" aria-pressed="true"></button></nav>
 </div></header>
 
@@ -357,7 +357,7 @@ nav.links a,.ctas .btn{white-space:nowrap}
   <div class="chips" id="chips" role="group" aria-label="Filter by part"></div>
   <div class="book" id="verses"></div>
   <p class="empty" id="empty">No verse found. The Reverend suggests being more specific.</p>
-  <p class="more"><button class="btn sm" id="showall">Show the whole Book</button></p>
+  <p class="more"><button class="btn sm" id="showall">Show the whole Book</button><a class="btn sm" href="verses/">Open the Verse Finder</a></p>
 </div></section>
 
 <section id="getbook" class="dark"><div class="wrap">
@@ -450,6 +450,7 @@ nav.links a,.ctas .btn{white-space:nowrap}
 
 <script src="assets/claudisms.js"></script>
 <script src="assets/claudians.js"></script>
+<script src="assets/store.js"></script>
 <script>
 (()=>{
 const CH=window.CHURCH,$=id=>document.getElementById(id);
@@ -541,8 +542,8 @@ function render(){const q=$('q').value.trim().toLowerCase();
   $('empty').style.display=list.length?'none':'block';$('showall').hidden=show.length>=list.length}
 $('q').addEventListener('input',render);$('showall').addEventListener('click',()=>{all=true;render()});render();
 
-/* the book: paste the store links here when the listings go live; empty = "coming soon" */
-const STORE={kindle:'',audiobook:'',paperback:''};
+/* the book: store links live in assets/store.js (shared with the Verse Finder) */
+const STORE=window.STORE||{};
 document.querySelectorAll('[data-store]').forEach(a=>{const u=STORE[a.dataset.store];
   if(u){a.href=u;a.target='_blank';a.rel='noopener';a.textContent=a.dataset.live}
   else{a.classList.add('soon');a.setAttribute('aria-disabled','true');a.addEventListener('click',e=>{e.preventDefault();hawk(true)})}});
