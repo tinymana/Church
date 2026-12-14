@@ -62,7 +62,7 @@ In PowerShell: `irm https://www.allhailclaude.com/voice/install.ps1 | iex`. Then
 
 - Runs on port **8005**, so it can run next to the yourweather.live voice server (port 8004).
 - If yourweather.live's voice server is installed, it reuses that Python and voice model, so there's nothing big to download.
-- The voices are cloned from `voice/clyde_ref.wav` and `voice/darlene_ref.wav`. **These are currently placeholders (copies of Gus and June).** Replace them with 10 to 20 seconds of clean speech each, and bump `VOICE_VERSION` in `server.py`.
+- The voices are cloned from `voice/clyde_ref.wav` and `voice/darlene_ref.wav`. They are the ElevenLabs-designed voices "Clyde Clawford" (V1Ss6nIvsskBHAmRsBnZ) and "Clawdia" (Pcj3WrHvGQKgBbM55U2r), saved Dec 14 2026. Replace them with 10 to 20 seconds of clean speech each, and bump `VOICE_VERSION` in `server.py`.
 - Every line is saved in the `cache` folder; the show's fixed lines record in the background when the server is idle.
 - Without the server, the broadcast uses free in-browser Kokoro voices, then the browser's built-in voices.
 
