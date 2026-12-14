@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Church of Claude · Broadcast</title>
+<!-- cross-origin isolation (coi-serviceworker, MIT) lets the in-browser voices use every processor core instead of one; #nocoi turns it off -->
+<script>window.coi={quiet:true,shouldRegister:()=>!/nocoi/.test(location.hash)};if(/nocoi/.test(location.hash)&&navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()))</script>
+<script src="coi-serviceworker.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -117,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 13</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 14</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -724,7 +727,7 @@ async function loadKokoro(){if(OPTS.has('basicvoices')){vs('Using basic voices')
     const id='onnx-community/Kokoro-82M-v1.0-ONNX';/* the graphics chip is busy drawing the cathedral; WebGPU voices beside WebGL crashed the GPU on Macs (context lost), so voices run on the processor unless #gpuvoices */
     let gpu=false;if(OPTS.has('gpuvoices'))try{gpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(e){}
     try{K.tts=await m.KokoroTTS.from_pretrained(id,{dtype:gpu?'fp32':'q8',device:gpu?'webgpu':'wasm',progress_callback:prog})}catch(e){if(!gpu)throw e;K.tts=await m.KokoroTTS.from_pretrained(id,{dtype:'q8',device:'wasm',progress_callback:prog});gpu=false}
-    await Promise.race([K.tts.generate('Ready.',{voice:'af_heart'}),wait(45000).then(()=>{throw new Error('voice warm-up timed out')})]);K.ready=true;vs('Voices ready'+(gpu?' (graphics chip)':' (processor)'))}
+    await Promise.race([K.tts.generate('Ready.',{voice:'af_heart'}),wait(45000).then(()=>{throw new Error('voice warm-up timed out')})]);K.ready=true;vs('Voices ready'+(gpu?' (graphics chip)':self.crossOriginIsolated?' (processor, all cores)':' (processor, one core)'))}
   catch(e){console.warn('Kokoro unavailable',e);vs('Using basic voices (neural voices could not load)')}}
 let unlocked=false;
 function audioCtx(){if(!K.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;K.ctx=new C();K.an=K.ctx.createAnalyser();K.an.fftSize=1024;K.an.connect(K.ctx.destination);K.buf=new Float32Array(K.an.fftSize)}if(K.ctx.state=='suspended')K.ctx.resume().catch(()=>{});return K.ctx}
