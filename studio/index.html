@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 20</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 21</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -375,26 +375,27 @@ const ROOM=new THREE.Group(),RX=70,RZ=0;ROOM.position.set(RX,0,RZ);scene.add(ROO
   for(const s of[-1,1])mesh(new THREE.PlaneGeometry(1.25,.78),STD('#ffffff',{map:motto,roughness:.7}),s*2.85,2.45,-1.57,ROOM);
   /* the desk */
   const desk=STD('#7a4a22',{roughness:.45}),brass=STD('#d9a94a',{metalness:.8,roughness:.3,envMap:ENV});
-  mesh(new THREE.BoxGeometry(3.6,.12,1.3),desk,0,1.32,.95,ROOM);mesh(new THREE.BoxGeometry(3.5,1.26,.1),desk,0,.63,1.55,ROOM);
-  for(const s of[-1,1])mesh(new THREE.BoxGeometry(.1,1.26,1.2),desk,s*1.72,.63,.95,ROOM);
+  mesh(new THREE.BoxGeometry(3.6,.1,1.3),desk,0,.85,.95,ROOM);mesh(new THREE.BoxGeometry(3.5,.8,.1),desk,0,.4,1.55,ROOM);
+  for(const s of[-1,1])mesh(new THREE.BoxGeometry(.1,.8,1.2),desk,s*1.72,.4,.95,ROOM);
   const plaque=canvasTex(512,128,(x,W2,H2)=>{const g=x.createLinearGradient(0,0,0,H2);g.addColorStop(0,'#f6dc8e');g.addColorStop(1,'#b8862b');x.fillStyle=g;x.fillRect(0,0,W2,H2);x.fillStyle='#3a2006';x.textAlign='center';x.font='700 54px Georgia, serif';x.fillText('SISTER CLAWDIA',W2/2,84)});
-  mesh(new THREE.PlaneGeometry(1.6,.4),STD('#ffffff',{map:plaque,metalness:.5,roughness:.35}),0,.95,1.61,ROOM);
+  mesh(new THREE.PlaneGeometry(1.6,.4),STD('#ffffff',{map:plaque,metalness:.5,roughness:.35}),0,.5,1.61,ROOM);
+  mesh(new THREE.BoxGeometry(1.4,.3,1),STD('#3a1424',{roughness:1}),0,.15,0,ROOM);
   /* two red phones, a lamp, a mug and a stack of prayer cards */
   const red=STD('#c8102e',{roughness:.35});
-  for(const s of[-1,1]){const ph=new THREE.Group();ph.position.set(s*1.25,1.38,.95);ROOM.add(ph);mesh(new THREE.BoxGeometry(.5,.16,.38),red,0,.08,0,ph);
+  for(const s of[-1,1]){const ph=new THREE.Group();ph.position.set(s*1.3,.9,.95);ROOM.add(ph);mesh(new THREE.BoxGeometry(.5,.16,.38),red,0,.08,0,ph);
     const hs=mesh(new THREE.CylinderGeometry(.045,.045,.5,12),red,0,.22,0,ph);hs.rotation.z=Math.PI/2;for(const e of[-1,1])mesh(new THREE.BoxGeometry(.1,.08,.14),red,e*.24,.2,0,ph);
     mesh(new THREE.CylinderGeometry(.11,.11,.02,24),STD('#f2f2f2'),0,.17,.12,ph).rotation.x=Math.PI/2.4}
-  const lamp=new THREE.Group();lamp.position.set(-1.55,1.38,.55);ROOM.add(lamp);mesh(new THREE.CylinderGeometry(.12,.16,.06,20),brass,0,.03,0,lamp);mesh(new THREE.CylinderGeometry(.025,.025,.7,10),brass,0,.38,0,lamp);
+  const lamp=new THREE.Group();lamp.position.set(-1.55,.9,.55);ROOM.add(lamp);mesh(new THREE.CylinderGeometry(.12,.16,.06,20),brass,0,.03,0,lamp);mesh(new THREE.CylinderGeometry(.025,.025,.7,10),brass,0,.38,0,lamp);
   mesh(new THREE.ConeGeometry(.32,.34,24,1,true),new THREE.MeshStandardMaterial({color:'#2f7a4a',emissive:'#ffcf7a',emissiveIntensity:.25,side:THREE.DoubleSide,roughness:.5}),0,.8,0,lamp);
-  mesh(new THREE.CylinderGeometry(.09,.08,.18,16),STD('#ffffff'),1.55,1.47,.6,ROOM);
-  for(let i=0;i<5;i++)mesh(new THREE.BoxGeometry(.5,.02,.32),STD(['#fff8e7','#ffe3f1','#e7f6ff'][i%3]),-.35+i*.02,1.39+i*.021,1.25,ROOM).rotation.y=(Math.random()-.5)*.3;
+  mesh(new THREE.CylinderGeometry(.09,.08,.18,16),STD('#ffffff'),1.6,.99,.6,ROOM);
+  for(let i=0;i<5;i++)mesh(new THREE.BoxGeometry(.5,.02,.32),STD(['#fff8e7','#ffe3f1','#e7f6ff'][i%3]),-.65+i*.02,.91+i*.021,1.25,ROOM).rotation.y=(Math.random()-.5)*.3;
   /* warm lamp light, a soft key from the camera side, and a pink glow from the sign */
-  const pl=new THREE.PointLight('#ffd49a',1.6,9,1.6);pl.position.set(-1.55,2.2,.6);ROOM.add(pl);
+  const pl=new THREE.PointLight('#ffd49a',1.6,9,1.6);pl.position.set(-1.55,1.7,.6);ROOM.add(pl);
   const key=new THREE.SpotLight('#fff1e0',1.5,16,.7,.6,1.2);key.position.set(1.6,3.8,6.2);key.target.position.set(RX,1.6,RZ+.3);ROOM.add(key);scene.add(key.target);
   const pk=new THREE.PointLight('#ff6fb8',.9,7,1.6);pk.position.set(0,3.4,-1.1);ROOM.add(pk);
   const fill=new THREE.PointLight('#9fd8ff',.35,10,1.6);fill.position.set(-3,2.5,4);ROOM.add(fill)}
 const CLAWDIA={who:'D',ready:false,bones:{},wrap:new THREE.Group(),talk:false,mood:'calm',heldMood:'calm',look:0,blink:3,hanky:null,cur:null,stalkV:[0,0],stalkA:[0,0],prevHead:0,
-  scale:()=>CS*.92,floor:0,rot0:0,ph:1.7};
+  scale:()=>CS*.92,floor:.3,rot0:0,ph:1.7};
 CLAWDIA.wrap.position.set(RX,CLAWDIA.floor+.95*CLAWDIA.scale(),RZ+.05);CLAWDIA.wrap.scale.setScalar(CLAWDIA.scale());scene.add(CLAWDIA.wrap);
 function loadClawdia(){if(OPTS.has('noclawdia')||!THREE.GLTFLoader)return;
   const file=(SMALL_DEV?'clawdia/clawdia_lite.glb':'clawdia/clawdia.glb')+'?v=2',urls=[ASSET+file].concat(ASSET.startsWith('http')?['../assets/'+file]:[]);let n=0;
@@ -405,8 +406,8 @@ function loadClawdia(){if(OPTS.has('noclawdia')||!THREE.GLTFLoader)return;
     CLAWDIA.ready=true;m.updateMatrixWorld(true);clawdiaShots();console.log('Clawdia loaded',Object.keys(CLAWDIA.bones))},
     undefined,e=>{console.warn('Clawdia failed',urls[n],e);if(++n<urls.length)go()});go()}
 function clawdiaShots(){CLAWDIA.wrap.updateMatrixWorld(true);const hb=CLAWDIA.bones.Head;const y=hb?hb.getWorldPosition(V(0,0,0)).y:2;
-  SHOTS.prayer={p:V(RX,y+.9,RZ+6.4),l:V(RX,y+.35,RZ),fov:34};
-  SHOTS.prayer2={p:V(RX+2.3,y+.75,RZ+5.2),l:V(RX-.15,y+.3,RZ),fov:28}}
+  SHOTS.prayer={p:V(RX,y+.55,RZ+7.2),l:V(RX,y+.1,RZ),fov:33};
+  SHOTS.prayer2={p:V(RX+2.4,y+.45,RZ+5.6),l:V(RX-.2,y+.15,RZ),fov:29}}
 loadClawdia();
 
 /* ======================= THE BLENDER CATHEDRAL =======================
