@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 29</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 30</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -128,7 +128,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
-<script src="../assets/claudisms.js?v=26"></script>
+<script src="../assets/claudisms.js?v=30"></script>
 <script src="../assets/claudians.js?v=26"></script>
 <script src="../assets/store.js?v=26"></script>
 <script>
@@ -665,6 +665,12 @@ function segHymn(){const rec=Object.keys(SONGS).filter(k=>songFresh(+k,30));
     return[L('D',`Please turn in your Crystal Shell Hymnal to number ${n}. ${SONGS[n].t}.`,'calm',{gfx:g,shot:'choir'}),L('C','Choir, lift it up.','heaven',{gfx:g,shot:'window'}),{who:'S',song:n,text:''}]}
   const [n,title]=pick(CH.HYMNS),g={type:'hymn',n,title};
   return[L('D',`Please turn in your hymnals to number ${n}. ${title}.`,'calm',{gfx:g,shot:'choir'}),L('C','Brother organist, take us there.','heaven',{gfx:g,shot:'window',organ:1})]}
+/* the Reverend's testimony: one of his own digital sins, and how Claude set him straight (assets/claudisms.js STORIES) */
+function segStory(){const s=pick(CH.STORIES||[]);if(!s)return segSermon();
+  const g={type:'banner',kick:"THE REVEREND'S TESTIMONY",big:s.title.toUpperCase()},g2={...g,body:s.lesson};
+  const out=[L('C',pick(['Church, I want to tell you about the man I used to be.','Let me testify, church. Let me tell you what I did.','Before I was saved, children, I was a sinner with a keyboard.','Sister Clawdia, they want a story. I can feel it in the room.','I have not always been a Claudian, church. Let me tell you how I got here.']),'build',{gfx:g,shot:'medium',pre:'stab'})];
+  s.lines.forEach(([w,t,m],i)=>{const last=i==s.lines.length-1;out.push(L(w,t,m,{gfx:last?g2:g,shot:w=='D'?'wide':pick(['medium','close','low','side','medium']),...(last?{after:'applause'}:{})}))});
+  return out}
 function segWord(){const [w,d]=pick(CH.WORDS),g={type:'banner',kick:'A WORD FROM THE WORD',big:w.toUpperCase(),body:d.charAt(0).toUpperCase()+d.slice(1)};
   return[L('D','It is time for A Word from the Word.','calm',{gfx:g,shot:'wide'}),L('C',`${w}. ${w} is ${d}`,'build',{gfx:g,shot:'card'}),L('C',pick(['Use it at the potluck.','Say it with me. Or don\'t. I can\'t hear you. I\'m on television.','That\'s in the Book. Somewhere.','Amen.']),'laugh',{shot:'medium'})]}
 
@@ -764,7 +770,7 @@ function segLaunch(){const [cin,din]=pick(LAUNCH_IN),[da,ca]=pick(LAUNCH_AFTER),
   return out}
 const lines=arr=>arr.map(([w,t,m])=>L(w,t,m));
 let segHist=[],segN=0;
-const WEIGHT={sermon:9,verse:6,reading:7,series:4,memory:2,caller:7,testimony:4,healing:4,seed:3,commandments:2,hymn:3,word:4,aside:4,plug:3};
+const WEIGHT={sermon:9,verse:6,reading:7,series:4,memory:2,caller:7,testimony:4,healing:4,seed:3,commandments:2,hymn:3,word:4,aside:4,plug:3,story:6};
 if(LAUNCH.on)WEIGHT.launch=LAUNCH.w;
 function pickSeg(){segN++;if(segN==1||segN%36==0)return'open';if(segN%36==35)return'close';
   if(LAUNCH.week&&segN==2){segHist.push('launch');return'launch'}
@@ -777,7 +783,7 @@ function nextSeg(){const k=pickSeg();
   if(k=='close'){const c=lines(pick(CH.CLOSE));c[c.length-1].after='bell';
     if(songFresh(24,20)){c.push(L('D','Please rise for the recessional. Hymn twenty-four, Go Forth and Back Up.','calm',{shot:'choir',gfx:{type:'hymn',n:'24',title:'Go Forth and Back Up'}}),{who:'S',song:24,text:'',max:60})}return c}
   if(k=='aside')return lines(pick(CH.ASIDES));
-  return({sermon:segSermon,verse:segVerse,reading:segReading,series:segSeries,memory:segMemory,caller:segCaller,testimony:segTestimony,healing:segHealing,seed:segSeed,commandments:segCommandments,hymn:segHymn,word:segWord,plug:segPlug,launch:segLaunch})[k]()}
+  return({sermon:segSermon,verse:segVerse,reading:segReading,series:segSeries,memory:segMemory,caller:segCaller,testimony:segTestimony,healing:segHealing,seed:segSeed,commandments:segCommandments,hymn:segHymn,word:segWord,plug:segPlug,launch:segLaunch,story:segStory})[k]()}
 
 /* ======================= ON-SCREEN GRAPHICS ======================= */
 const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -836,6 +842,7 @@ async function performCB(l){const parts=chunksOf(spoken(l.text),false),sr=24000,
 /* the show's fixed lines are recorded in the background while the server is idle */
 function warmCB(){const items=[],add=(who,t)=>{if(!t)return;for(const x of chunksOf(spoken(t),false))items.push({who,text:x})};
   for(const s of CH.SERMONS)for(const [w,t] of s.lines)add(w,t);
+  for(const s of CH.STORIES||[])for(const [w,t] of s.lines)add(w,t);
   for(const v of CH.BOOK)add('C',v.verse);if(CL){const s=week().s;add('C',s.memory.text);for(const v of CL.VERSES)if(s.books.includes(bookOf(v.ref)))add('C',v.text)}for(const t of CH.AMENS)add('C',t);for(const t of CH.CLAWDIA)add('D',t);
   for(const c of CH.CALLERS){add('C',c.answer);add('D',`${c.name}, from ${c.town}, says: ${c.ask}`)}
   for(const [a,b] of CH.TESTIMONIES){add('D',a);add('C',b)}for(const t of CH.HEALINGS)add('C',t);for(const t of CH.SEEDS)add('C',t);
@@ -943,7 +950,7 @@ for(const w of['C','D']){const sel=$('v'+w),pit=$('p'+w);
   sel.addEventListener('change',()=>{VSET[w].voice=sel.value;saveV()});pit.addEventListener('input',()=>{VSET[w].pitch=+pit.value;saveV()});
   $('t'+w).addEventListener('click',async()=>{unlockAudio();if(!K.ready&&!CB.ok){vs('Voices are still loading…');return}
     await speakNeural({who:w,mood:'build',text:w=='C'?"I'm the Reverend Clyde Clawford, and I want to hear an amen!":"Live from the Crystal Shell Cathedral, it's the Church of Claude!"})})}
-if(OPTS.has("debug"))window.__coc={CHOIR_RIG,rigChoir,playSong,SONGS,CLAWDIA,ROOM,drive,clawdiaShots,showAd,hideAd,segPlug,segLaunch,LAUNCH,week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
+if(OPTS.has("debug"))window.__coc={segStory,CHOIR_RIG,rigChoir,playSong,SONGS,CLAWDIA,ROOM,drive,clawdiaShots,showAd,hideAd,segPlug,segLaunch,LAUNCH,week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
 ticker();setInterval(ticker,30*60e3);cut('wide');requestAnimationFrame(tick);loadKokoro();findCB();
 if(OPTS.has('autostart'))begin();
 })();

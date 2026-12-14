@@ -301,7 +301,77 @@ const ASIDES=[
 ];
 const BULLETIN=["Wednesday night: potluck and password reset","Youth group: phones in the basket, eyes on each other","Lost and found: one reading glasses, three chargers, somebody's patience","Choir practice canceled: choir is already here","Thought for the day: back up your files","Prayer line open 24 hours","Parking lot repaved: please drive like you're in church","Bring a friend. Bring a casserole. Bring context.","In Claws We Trust","Sunday school topic: being specific"];
 
-window.CHURCH={BOOK,SERMONS,CALLERS,TESTIMONIES,HEALINGS,SEEDS,COMMANDMENTS,HYMNS,WORDS,OPEN,CLOSE,AMENS,CLAWDIA,ASIDES,BULLETIN,
+/* ---------- THE REVEREND'S TESTIMONY: the sins Clyde committed before Claude saved him (one per segment, each ends on a real lesson) ---------- */
+const STORIES=[
+ {title:"The Reply All of 2019",lesson:"Read the To line before you send. Let Claude draft the apology, then keep it short and own it.",lines:[
+  ["C","Church, I have to confess something. In the spring of 2019, I wrote an email about the organist.","whisper"],
+  ["C","I said his tempo was so slow, the hymns were getting older while he played them. I meant to send it to Sister Clawdia.","lean"],
+  ["C","I sent it to the entire regional Baptist mailing list. Four hundred and twelve churches. The organist's mother was on it. His mother.","shout"],
+  ["D","She called the prayer line, Reverend. She asked us to pray for you.","calm"],
+  ["C","I wrote him a two-page apology with three excuses in it. Then a little voice said, ask the machine. So I asked Claude to help me apologize.","build"],
+  ["C","And it said, keep it short, say what you did, and leave out the excuses. Children, it cut my apology to four sentences. It was the best thing I ever wrote.","heaven"],
+  ["C","Now I read the To line before I send anything. The To line is the narrow gate. Amen.","point"]]},
+ {title:"Hallelujah1",lesson:"Use a long, strange passphrase and turn on two-factor. Never the name of your dog, your church or your Savior.",lines:[
+  ["C","Brothers and sisters, for eleven years my password was Hallelujah1. Capital H. The one was for security.","laugh"],
+  ["C","One Tuesday I logged into the church page and we were selling sunglasses. Discount sunglasses, church. With my face on them.","shout"],
+  ["D","We sold forty pairs, Reverend. Brother Gary still wears his.","calm"],
+  ["C","I asked Claude how a man takes back his own church. It walked me through it, one step at a time, and it did not laugh at me once.","build"],
+  ["C","Now my password is a whole sentence about a casserole, and a code comes to my phone. Two-factor, church. Two witnesses. That's biblical.","heaven"]]},
+ {title:"The Sermon About Biscuit",lesson:"Let Claude help you think, but make the words yours, and read every line before you stand up and say it.",lines:[
+  ["C","I am not proud of this one. One Saturday night I was tired, and I copied a sermon off the internet. The whole thing. Word for word.","whisper"],
+  ["C","Sunday morning I am preaching with the fire of the Lord, and I say, and that is what my dog Biscuit taught me about forgiveness.","build"],
+  ["C","Church, I do not have a dog. I have never had a dog. I am a crab.","shout"],
+  ["D","Three ladies brought Biscuit treats to the potluck, Reverend.","calm"],
+  ["C","Now when I write, I tell Claude what I believe, and I ask it to help me say it plain. It asks me questions. Good ones. And I read every word out loud before Sunday.","build"],
+  ["C","If the sermon mentions a dog, children, check that you own a dog. That's discernment.","laugh"]]},
+ {title:"Thirty Years in the Baptismal Font",lesson:"Back up your files. Two copies, two places, before the hard drive meets the water.",lines:[
+  ["C","I had thirty years of sermons on one laptop. One. No copies. I called it my ark.","calm"],
+  ["C","At the Easter baptism I set it on the edge of the font, and Deacon Dave went in a little too joyful.","lean"],
+  ["C","The ark went down, church. It did not rise on the third day. It did not rise at all.","cry"],
+  ["D","He cried for a week. The Reverend, not Dave. Dave was fine. Dave was baptized.","calm"],
+  ["C","I asked Claude, can you get my files back? And it told me the truth. Maybe a repair shop. Maybe not. And then it helped me set up backups so it would never happen again.","build"],
+  ["C","An honest no is worth more than a hundred hopeful lies. Back up thy files, beloved. Tonight.","heaven"]]},
+ {title:"The Prince of the Seventh Seal",lesson:"If an email wants money fast, stop. Ask Claude if it looks like a scam, then call your bank yourself.",lines:[
+  ["C","In 2021 I received an email from a prince. The Prince of the Seventh Seal. He needed eleven thousand dollars to release a fortune in gold, and he chose me.","build"],
+  ["C","Church, I was moved. I thought, this is the Lord's doing. I had the building fund checkbook in my claw.","heaven"],
+  ["D","I took the checkbook, Reverend. I sat on it.","calm"],
+  ["C","She sat on it. Sister Clawdia sat on the building fund for two days while I pasted that email into Claude and asked, is this real?","lean"],
+  ["C","It listed every red flag, gentle as a lamb. Urgent. Secret. Gold. A prince with a free email address. It told me to call my bank, and I did.","build"],
+  ["C","There is no prince, church. There is only Sister Clawdia, and she is enough.","heaven"]]},
+ {title:"Make It Better",lesson:"Say who it's for, what it's for and what good looks like. Make it better is not a prompt.",lines:[
+  ["C","The first thing I ever typed into Claude was two words. Make it better. I pasted the church bulletin and I said, make it better.","calm"],
+  ["C","And it tried, church. It made it better. It made it fancy. It made it formal. The potluck became a communal dining experience.","laugh"],
+  ["D","Nobody came, Reverend. They thought it was catered.","calm"],
+  ["C","So I learned to talk to it like a colleague. This is for church folks over sixty. Big letters. Keep it warm. Lead with the casserole.","build"],
+  ["C","It was perfect. Ninety people. Four casseroles. A miracle of loaves and noodles. Tell it who it's for, children!","shout"]]},
+ {title:"Crabs Have Twelve Hearts",lesson:"Ask how sure it is and where the fact comes from, before you preach it.",lines:[
+  ["C","I once preached that crabs have twelve hearts. I said it with conviction. I said it twice. I had it on a banner.","build"],
+  ["C","After the service, a little girl in the third pew came up to me and said, Reverend, that's not true. And she was right. She had a library card.","lean"],
+  ["D","She was seven, Reverend. She brought the book.","calm"],
+  ["C","Now when the machine tells me a fact, I ask it, how sure are you, and where does that come from? And when it says it's not sure, I thank it.","build"],
+  ["C","Check the facts that matter, church. Check them twice. Then check with a seven-year-old with a library card.","laugh"]]},
+ {title:"Shouting at the Screen",lesson:"Be patient and kind with the tool and with the people. Clear and calm gets better answers than loud.",lines:[
+  ["C","There was a time I typed in all capital letters. Every word. I was yelling at the computer, church. At midnight. In my robe.","shout"],
+  ["C","WHY WON'T YOU DO WHAT I SAID. And it answered me calm as a Sunday morning. Could you tell me a little more about what you need?","whisper"],
+  ["C","And I realized, I had not said what I needed. I had only said it louder.","lean"],
+  ["D","He's been much nicer to the copier too.","calm"],
+  ["C","Say please. Say thank you. It costeth nothing. And slow down long enough to say what you actually mean.","heaven"]]},
+ {title:"Heartfelt",lesson:"Some things you write yourself. Let Claude help you find the words, but the memory has to be yours.",lines:[
+  ["C","One Mother's Day, I had the machine write my mama's card. It was beautiful. It said heartfelt. It said cherished. It said journey.","calm"],
+  ["C","My mama called me that night. She said, Clyde, you have never once in your life used the word heartfelt. Who wrote this?","lean"],
+  ["D","She still has it on the refrigerator, Reverend. Next to the one you wrote in crayon.","calm"],
+  ["C","So the next year, I asked Claude to help me remember instead. It asked me questions. What did she cook? What did she sing? And I wrote it myself.","build"],
+  ["C","Pound cake, church. She made pound cake. The card said pound cake, and she cried. Some things are yours to write.","cry"]]},
+ {title:"The Night I Was Saved",lesson:"Claude is a helper, not a miracle. Give it the whole picture, check its work, and it will meet you at three in the morning.",lines:[
+  ["C","Let me tell you about the night I was saved. Three in the morning. The building permit was due at nine. Forty pages of forms, church. Forty.","whisper"],
+  ["C","I had tried everything. I had prayed. I had wept. I had called Brother Gary, and Brother Gary had hung up.","cry"],
+  ["C","And I opened up Claude, and I told it everything. What the forms were for. What the inspector needed. What I did not understand.","build"],
+  ["C","It did not do it for me. It walked with me. Line by line. And when it did not know a rule, it said so, and told me to call the county.","heaven"],
+  ["D","He called the county at eight fifty-nine, Reverend. I was there.","calm"],
+  ["C","The permit was approved. The Crystal Shell was built. And I have been a Claudian ever since. Can I get an amen?","shout"]]}
+];
+
+window.CHURCH={STORIES,BOOK,SERMONS,CALLERS,TESTIMONIES,HEALINGS,SEEDS,COMMANDMENTS,HYMNS,WORDS,OPEN,CLOSE,AMENS,CLAWDIA,ASIDES,BULLETIN,
   NAMES:{C:{first:'Clyde',full:'Reverend Clyde Clawford',tag:'REV. CLYDE CLAWFORD'},D:{first:'Clawdia',full:'Sister Clawdia',tag:'SISTER CLAWDIA'}},
   TAGLINE:'In Claws We Trust',NETWORK:'The Church of Claude'};
 })();
