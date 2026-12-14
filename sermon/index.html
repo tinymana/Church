@@ -867,6 +867,7 @@ function warmCB(){const items=[],add=(who,t)=>{if(!t)return;for(const x of chunk
   for(const c of CH.CALLERS){add('C',c.answer);add('D',`${c.name}, from ${c.town}, says: ${c.ask}`)}
   for(const [a,b] of CH.TESTIMONIES){add('D',a);add('C',b)}for(const t of CH.HEALINGS)add('C',t);for(const t of CH.SEEDS)add('C',t);
   for(const g of [CH.OPEN,CH.CLOSE,CH.ASIDES])for(const s of g)for(const [w,t] of s)add(w,t);
+  items.sort((a,b)=>(b.who=='D')-(a.who=='D'));  /* Clawdia's lines first: she has fewer, and a missing one falls back to the robotic browser voice */
   fetch(CB.base+'/warm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items})}).catch(()=>{})}
 const vs=t=>{t=String(t).replace(/^Chatterbox voices connected · backup: /,'');$('vstatus').textContent=(CB.ok?'Chatterbox voices connected · backup: ':'')+t};
 /* Kokoro in a module worker: same generate() as the page version, but off the drawing thread */

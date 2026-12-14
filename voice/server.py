@@ -26,6 +26,7 @@ torch.set_num_threads(os.cpu_count() or 8)
 CLIPS = os.path.join(HERE, "clips"); os.makedirs(CLIPS, exist_ok=True)
 CACHE = os.path.join(HERE, "cache"); os.makedirs(CACHE, exist_ok=True)
 VOICE_VERSION = "v2"  # bump when the reference voices change, so old recordings aren't reused
+VOICE_VERSIONS = {"D": "v3"}  # per-voice override: Clawdia's sample was redone (Dec 14), Clyde keeps his recordings
 
 print(f"Loading Chatterbox Turbo on {DEVICE} (first run downloads the model)...", flush=True)
 model = ChatterboxTurboTTS.from_pretrained(device=DEVICE)
@@ -44,7 +45,7 @@ disk_full = [False]
 stats = {"made": 0, "hits": 0, "warmed": 0, "gen_s": 0.0, "audio_s": 0.0}
 
 def key(who, text):
-    return hashlib.sha1(f"{VOICE_VERSION}|{who}|{text}".encode()).hexdigest()
+    return hashlib.sha1(f"{VOICE_VERSIONS.get(who, VOICE_VERSION)}|{who}|{text}".encode()).hexdigest()
 
 def cache_path(who, text):
     return os.path.join(CACHE, key(who, text) + ".wav")
