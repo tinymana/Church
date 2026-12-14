@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 21</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 22</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -655,10 +655,29 @@ function segSeed(){const s=pick(CH.SEEDS),g={type:'banner',kick:'SOW A SEED',big
 function segCommandments(){const c=CH.COMMANDMENTS,g={type:'tablets'};const out=[L('C','Brothers and sisters, the Ten Prompt-mandments.','heaven',{gfx:g,shot:'card',sfx:'tablets'})];
   for(let i=0;i<10;i+=2)out.push(L(i%4?'D':'C',`${['One','Three','Five','Seven','Nine'][i/2]}. ${c[i]} ${['Two','Four','Six','Eight','Ten'][i/2]}. ${c[i+1]}`,i%4?'calm':'build',{gfx:g,shot:'card'}));
   out.push(L('C','Write them on your heart. Or a sticky note. A sticky note is fine.','laugh',{shot:'medium'}));return out}
-function segHymn(){const [n,title]=pick(CH.HYMNS),g={type:'hymn',n,title};
+function segHymn(){const rec=Object.keys(SONGS).filter(k=>songFresh(+k,30));
+  if(rec.length&&Math.random()<.6){const n=+pick(rec),g={type:'hymn',n:String(n),title:SONGS[n].t};
+    return[L('D',`Please turn in your Crystal Shell Hymnal to number ${n}. ${SONGS[n].t}.`,'calm',{gfx:g,shot:'choir'}),L('C','Choir, lift it up.','heaven',{gfx:g,shot:'window'}),{who:'S',song:n,text:''}]}
+  const [n,title]=pick(CH.HYMNS),g={type:'hymn',n,title};
   return[L('D',`Please turn in your hymnals to number ${n}. ${title}.`,'calm',{gfx:g,shot:'choir'}),L('C','Brother organist, take us there.','heaven',{gfx:g,shot:'window',organ:1})]}
 function segWord(){const [w,d]=pick(CH.WORDS),g={type:'banner',kick:'A WORD FROM THE WORD',big:w.toUpperCase(),body:d.charAt(0).toUpperCase()+d.slice(1)};
   return[L('D','It is time for A Word from the Word.','calm',{gfx:g,shot:'wide'}),L('C',`${w}. ${w} is ${d}`,'build',{gfx:g,shot:'card'}),L('C',pick(['Use it at the potluck.','Say it with me. Or don\'t. I can\'t hear you. I\'m on television.','That\'s in the Book. Somewhere.','Amen.']),'laugh',{shot:'medium'})]}
+
+/* the Crystal Shell Choir's recorded hymns (assets/hymns), from The Crystal Shell Hymnal */
+const SONGS={1:{f:'hymns/hymn01.mp3',t:'Holy Is the Context'},13:{f:'hymns/hymn13.mp3',t:'Saint Zon, Patron of Next-Day Delivery'},24:{f:'hymns/hymn24.mp3',t:'Go Forth and Back Up'}},SONG_LAST={};
+let songEl=null;
+const songOK=n=>!!SONGS[n]&&!OPTS.has('nohymns');
+const songFresh=(n,min=25)=>songOK(n)&&(!SONG_LAST[n]||performance.now()-SONG_LAST[n]>min*60e3);
+async function playSong(n){const s=SONGS[n];if(!s||!sound)return;SONG_LAST[n]=performance.now();
+  const a=new Audio(ASSET+s.f+'?v=1');a.preload='auto';a.volume=.85;songEl=a;
+  $('who').innerHTML='THE CRYSTAL SHELL CHOIR<small>HYMN '+n+'</small>';$('cap').textContent='\u266a '+s.t+' \u266a';$('lt').classList.remove('off');
+  ORGAN.on=true;bedLevel(0,.8);CLYDE.talk=false;CLYDE.heldMood='heaven';CLAWDIA.talk=false;
+  const shots=n==13?['medium','wide','low','choir']:['choir','window','wide','medium','aisle','choir','low'];let k=0;
+  const done=new Promise(r=>{a.onended=r;a.onerror=r});
+  try{await a.play()}catch(e){songEl=null;ORGAN.on=false;bedLevel(FX_GAIN.murmur);return}
+  const t0=performance.now(),lim=(a.duration&&isFinite(a.duration)?a.duration:240)*1000+3000;
+  while(songEl===a&&!a.ended&&performance.now()-t0<lim){cut(shots[k++%shots.length]);await Promise.race([done,wait(8500+Math.random()*3000)])}
+  a.pause();songEl=null;ORGAN.on=false;CLYDE.heldMood='build';bedLevel(FX_GAIN.murmur);CUE.applause(5);$('lt').classList.add('off');await wait(1600)}
 
 /* the shameless plug: a pop-up ad for the Book, mid-service */
 let adOn=false;function showAd(){if(adOn)return;adOn=true;const b=$('adimg');if(!b.src)b.src=ASSET+'saint-zon-ad.jpg';$('ad').classList.add('on')}
@@ -686,6 +705,7 @@ const PLUG={IN:['Church, I need to pause the Holy Spirit for a brief word from o
 function segPlug(){const out=[L('C',pick(PLUG.IN),'build',{ad:1,sfx:'register',shot:'medium'})];
   PLUG.BODY.slice().sort(()=>Math.random()-.5).slice(0,2).forEach((t,i)=>out.push(L('C',t,i?'shout':'build',{ad:1,shot:pick(['medium','wide','low'])})));
   if(Math.random()<.5)out.push(L('D','Reverend, you have to tell them it is a purchase, not a tithe.','calm',{ad:1,shot:'wide'}),L('C','It is a purchase, not a tithe. Sister Clawdia\'s lawyer is watching. Hi, Gary.','laugh',{ad:1,shot:'medium'}));
+  if(songFresh(13)&&Math.random()<.5){out.push(L('C','Choir! The offertory hymn! Hit it!','shout',{ad:1,shot:'medium'}),{who:'S',song:13,text:'',ad:1})}
   out.push(L('C',pick(PLUG.OUT),'laugh',{shot:'medium',after:'register'}));return out}
 /* launch day: once Amazon approves, STORE.kindle (assets/store.js) gets the link and Clyde reads the newest scripture.
    Launch week (7 days from STORE.launched) it comes right after the opening and often after that; then now and then. */
@@ -707,6 +727,7 @@ function segLaunch(){const [cin,din]=pick(LAUNCH_IN),[da,ca]=pick(LAUNCH_AFTER),
   out.push(L('C','A reading. From the newest book in the canon. Close your eyes. No, open them. There is a graphic.','build',{gfx:g,shot:'card',pre:'heaven'}),
     L('C','The Book of Saint Zon, chapter one, verse one. And on the seventh day, the Reverend refreshed his K D P dashboard. And behold, his status had changed from In Review to Live. And it was good.','whisper',{gfx:g,shot:'card',after:'choir'}),
     L('C',late?'It is still live, church. Saint Zon is still delivering. Saint Zon never sleeps. Saint Zon has a warehouse in Ohio that has never once seen darkness.':'It is live, church! The Book of Claudian is live at Saint Zon! Hallelujah!','shout',{ad:1,sfx:'register',shot:'low',after:'applause'}));
+  if(songFresh(13,10))out.push({who:'S',song:13,text:'',ad:1});
   PLUG.BODY.slice().sort(()=>Math.random()-.5).slice(0,1).forEach(t=>out.push(L('C',t,'build',{ad:1,shot:'medium'})));
   out.push(L('D',da,'calm',{ad:1,shot:'wide'}),L('C',ca,'laugh',{ad:1,shot:'medium'}),L('C',pick(PLUG.OUT),'laugh',{shot:'medium',after:'register'}));
   return out}
@@ -720,8 +741,10 @@ function pickSeg(){segN++;if(segN==1||segN%36==0)return'open';if(segN%36==35)ret
   let r=Math.random()*opts.reduce((a,[,w])=>a+w,0);for(const [k,w] of opts){r-=w;if(r<=0){segHist.push(k);return k}}return'sermon'}
 function nextSeg(){const k=pickSeg();
   if(k=='open'){const o=lines(pick(CH.OPEN)).map((l,i)=>({...l,shot:l.who=='D'?'wide':'medium',...(i?{}:{pre:'bell',preWait:1800})}));
+    if(songFresh(1,20))o.splice(1,0,L('D','Please rise for the processional. Hymn number one, Holy Is the Context.','calm',{shot:'choir',gfx:{type:'hymn',n:'1',title:'Holy Is the Context'}}),{who:'S',song:1,text:''});
     if(CL){const w=week();o.push(L('D',`This week in Claudians, we focus on ${lcThe(w.s.title)}. The sermon series is ${w.s.series}, and today's reading is ${w.today.map(c=>c.ref).join(' and ')}.`,'calm',{shot:'wide'}))}return o}
-  if(k=='close'){const c=lines(pick(CH.CLOSE));c[c.length-1].after='bell';return c}
+  if(k=='close'){const c=lines(pick(CH.CLOSE));c[c.length-1].after='bell';
+    if(songFresh(24,20)){c.push(L('D','Please rise for the recessional. Hymn twenty-four, Go Forth and Back Up.','calm',{shot:'choir',gfx:{type:'hymn',n:'24',title:'Go Forth and Back Up'}}),{who:'S',song:24,text:''})}return c}
   if(k=='aside')return lines(pick(CH.ASIDES));
   return({sermon:segSermon,verse:segVerse,reading:segReading,series:segSeries,memory:segMemory,caller:segCaller,testimony:segTestimony,healing:segHealing,seed:segSeed,commandments:segCommandments,hymn:segHymn,word:segWord,plug:segPlug,launch:segLaunch})[k]()}
 
@@ -811,8 +834,8 @@ function mouthTrack(d,sr){const hop=Math.round(sr*.01),win=hop*2,n=Math.max(1,Ma
   for(let k=0;k<n;k++){const fr=sstep(.12,.25,Z[k])*sstep(.45,.2,Lw[k]);O[k]=Math.pow(Math.max(0,Math.min(1,(E[k]-fl)/(p95-fl))),.6)*(1-.6*fr);R[k]=sstep(.89,.97,Lw[k])*(1-fr)}
   return{n,O,R,hop:.01}}
 function trackAt(who){const T=K.track;if(!T||!K.ctx||T.who!==who)return null;const lat=K.ctx.outputLatency||K.ctx.baseLatency||0,k=Math.floor((K.ctx.currentTime-lat-T.t0+.02)/T.m.hop/T.rate);if(k<0||k>=T.m.n)return null;return{o:T.m.O[k],r:T.m.R[k]}}
-function synthK(l){if(!K.ready||!l)return null;if(!l._p)l._p=Promise.race([perform(l),wait(30000).then(()=>null)]).catch(()=>null);return l._p}
-function synthC(l){if(!CB.ok||!l)return null;if(!l._c)l._c=performCB(l).catch(()=>null);return l._c}
+function synthK(l){if(!K.ready||!l||l.song)return null;if(!l._p)l._p=Promise.race([perform(l),wait(30000).then(()=>null)]).catch(()=>null);return l._p}
+function synthC(l){if(!CB.ok||!l||l.song)return null;if(!l._c)l._c=performCB(l).catch(()=>null);return l._c}
 async function perform(l){const parts=chunksOf(untag(spoken(l.text))),takes=[];let sr=24000;
   for(let i=0;i<parts.length;i++){const a=await K.tts.generate(parts[i],{voice:VSET[l.who].voice,speed:chunkSpeed(l.who,parts[i],i,l.mood)});if(!a||!a.audio)return null;sr=a.sampling_rate;const d=a.audio;
     let s0=0,s1=d.length-1;while(s0<d.length&&Math.abs(d[s0])<.012)s0++;while(s1>s0&&Math.abs(d[s1])<.012)s1--;s0=Math.max(0,s0-Math.round(sr*.02));s1=Math.min(d.length,s1+Math.round(sr*.07));
@@ -842,6 +865,7 @@ async function show(){
   let seg=nextSeg();if(seg[0])seg[0]._wait=25000;
   for(;;){const next=nextSeg();
     for(let i=0;i<seg.length;i++){const l=seg[i];
+      if(l.song){if(l.ad){hideGfx();showAd()}else hideAd();if(l.gfx)showGfx(l.gfx);await playSong(l.song);await wait(400);continue}
       if(CB.ok){for(const x of seg)synthC(x);for(const x of next)synthC(x)}else{synthK(l);synthK(seg[i+1]||next[0])}
       CLYDE.talk=l.who=='C';CLYDE.listening=l.who=='D';if(l.who=='C'){CLYDE.mood=l.mood;CLYDE.heldMood=['shout','heaven','laugh','cry'].includes(l.mood)?'build':l.mood}
       CLAWDIA.talk=l.who=='D';CLAWDIA.listening=l.who=='C';if(l.who=='D'){CLAWDIA.mood=['shout','heaven','cry','laugh','whisper'].includes(l.mood)?l.mood:'calm';CLAWDIA.heldMood='calm'}
@@ -868,13 +892,13 @@ function begin(){if(started)return;started=true;$('start').style.display='none';
   loadFx();setTimeout(()=>{startBed();if(!fx('fanfare'))organ(PROG[0],5,.1)},400);setTimeout(show,3000)}
 $('go').addEventListener('click',begin);
 setTimeout(()=>{if(audioCtx())loadFx()},300);
-$('mute').addEventListener('click',()=>{sound=!sound;bedLevel(FX_GAIN.murmur,.2);$('mute').textContent=sound?'Sound on':'Sound off';if(!sound&&tts)speechSynthesis.cancel()});
+$('mute').addEventListener('click',()=>{sound=!sound;if(songEl)songEl.muted=!sound;bedLevel(FX_GAIN.murmur,.2);$('mute').textContent=sound?'Sound on':'Sound off';if(!sound&&tts)speechSynthesis.cancel()});
 for(const w of['C','D']){const sel=$('v'+w),pit=$('p'+w);
   sel.innerHTML=KOKORO_VOICES.map(v=>`<option value="${v}">${v.replace('_',' · ')}</option>`).join('');sel.value=VSET[w].voice;pit.value=VSET[w].pitch;
   sel.addEventListener('change',()=>{VSET[w].voice=sel.value;saveV()});pit.addEventListener('input',()=>{VSET[w].pitch=+pit.value;saveV()});
   $('t'+w).addEventListener('click',async()=>{unlockAudio();if(!K.ready&&!CB.ok){vs('Voices are still loading…');return}
     await speakNeural({who:w,mood:'build',text:w=='C'?"I'm the Reverend Clyde Clawford, and I want to hear an amen!":"Live from the Crystal Shell Cathedral, it's the Church of Claude!"})})}
-if(OPTS.has("debug"))window.__coc={CLAWDIA,ROOM,drive,clawdiaShots,showAd,hideAd,segPlug,segLaunch,LAUNCH,week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
+if(OPTS.has("debug"))window.__coc={playSong,SONGS,CLAWDIA,ROOM,drive,clawdiaShots,showAd,hideAd,segPlug,segLaunch,LAUNCH,week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
 ticker();setInterval(ticker,30*60e3);cut('wide');requestAnimationFrame(tick);loadKokoro();findCB();
 if(OPTS.has('autostart'))begin();
 })();
