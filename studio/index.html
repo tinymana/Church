@@ -97,7 +97,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-13 · 6</div>
+  <div class="st" style="opacity:.5">Build 2026-12-13 · 7</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -620,7 +620,7 @@ const voiceFor=w=>{const male=/(Guy|Davis|Andrew|Brian|Christopher|Eric|Roger|Da
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const TAGS=/\s*\[(laugh|chuckle|sigh|gasp|groan|cough|sniff|clear throat|shush)\]\s*/gi;
 const untag=t=>t.replace(TAGS,' ').replace(/\s{2,}/g,' ').trim();
-const spoken=t=>t.replace(/Claudisms (\d+):(\d+)/g,'Claudisms, chapter $1, verse $2').replace(/\b(Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Proverbs|Ecclesiastes|Writing|Research|Code|Learning|Acts|Claudians|Newcomers|Seasoned|Teachers|Students|Parents|Business|Workers|Creatives|Builders|Revelation) (\d+):(\d+)/g,'$1, chapter $2, verse $3').replace(/\b(Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Proverbs|Ecclesiastes|Writing|Research|Code|Learning|Acts|Claudians|Newcomers|Seasoned|Teachers|Students|Parents|Business|Workers|Creatives|Builders|Revelation) (\d+)\b(?!,)/g,'$1, chapter $2').replace(/(\d+):(\d+)/g,'$1, $2').replace(/Prompt-mandments/g,'Prompt-mandments')
+const spoken=t=>t.replace(/Claudisms (\d+):(\d+)/g,'Claudisms, chapter $1, verse $2').replace(/\b(Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Ruth|Judges|Chronicles|Nehemiah|Esther|Job|Proverbs|Ecclesiastes|Song of Songs|Lamentations|Jonah|Writing|Research|Data|Code|Learning|Planning|Acts|Claudians|Newcomers|Seasoned|Teachers|Students|Parents|Business|Workers|Creatives|Healers|Counselors|Charitable|Seekers|Elders|Differently Abled|Other Tongues|Shepherds|Builders|Revelation) (\d+):(\d+)/g,'$1, chapter $2, verse $3').replace(/\b(Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Ruth|Judges|Chronicles|Nehemiah|Esther|Job|Proverbs|Ecclesiastes|Song of Songs|Lamentations|Jonah|Writing|Research|Data|Code|Learning|Planning|Acts|Claudians|Newcomers|Seasoned|Teachers|Students|Parents|Business|Workers|Creatives|Healers|Counselors|Charitable|Seekers|Elders|Differently Abled|Other Tongues|Shepherds|Builders|Revelation) (\d+)\b(?!,)/g,'$1, chapter $2').replace(/(\d+):(\d+)/g,'$1, $2').replace(/Prompt-mandments/g,'Prompt-mandments')
   .replace(/\s?[—–]\s?/g,', ').replace(/\s&\s/g,' and ').replace(/\b[A-Z]{2,}\b/g,w=>w.length>=3?w.toLowerCase():w).replace(/\s{2,}/g,' ').trim();
 const CB={ok:false,base:'',q:[],busy:false,hits:0,miss:0,fb:0,said:0};
 async function findCB(){if(OPTS.has('nocb')||IOS_DEV)return;
