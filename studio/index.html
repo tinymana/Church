@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 19</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 20</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -351,23 +351,62 @@ function loadClyde(){
 }
 loadClyde();
 
-/* ======================= SISTER CLAWDIA =======================
-   assets/clawdia/clawdia.glb (same rig as Clyde: Root, Spine, Head, Jaw, Stalk/Eye L+R, Arm/Claw L+R).
-   She stands downstage on the Reverend's left (camera right), in front of the lily urn, turned a little toward him; #noclawdia leaves her off. */
+/* ======================= SISTER CLAWDIA'S PRAYER LINE ROOM =======================
+   assets/clawdia/clawdia.glb (same rig as Clyde). She is not on the Reverend's stage: she works the phones in her own
+   little 1980s call room, built off to the side of the cathedral, and the broadcast cuts there whenever she talks. #noclawdia leaves her off. */
+const ROOM=new THREE.Group(),RX=70,RZ=0;ROOM.position.set(RX,0,RZ);scene.add(ROOM);
+{const wood=canvasTex(512,256,(x,W,H)=>{x.fillStyle='#5a3418';x.fillRect(0,0,W,H);for(let i=0;i<W;i+=32){x.fillStyle=i%64?'#6b3f1f':'#4e2c13';x.fillRect(i,0,30,H);x.fillStyle='#2e1808';x.fillRect(i+30,0,2,H)}
+    for(let k=0;k<400;k++){x.fillStyle='rgba(30,12,4,.12)';x.fillRect(Math.random()*W,Math.random()*H,1,6+Math.random()*30)}});
+  wood.wrapS=wood.wrapT=THREE.RepeatWrapping;wood.repeat.set(3,1);
+  const panel=STD('#ffffff',{map:wood,roughness:.55}),carpet=STD('#3a1424',{roughness:1}),ceil=STD('#d8cdb8',{roughness:1});
+  const W=8,D=9,H=4.6;
+  mesh(new THREE.PlaneGeometry(W,D),carpet,0,0,D/2-1.6,ROOM).rotation.x=-Math.PI/2;
+  mesh(new THREE.PlaneGeometry(W,D),ceil,0,H,D/2-1.6,ROOM).rotation.x=Math.PI/2;
+  mesh(new THREE.PlaneGeometry(W,H),panel,0,H/2,-1.6,ROOM);
+  for(const s of[-1,1]){const w=mesh(new THREE.PlaneGeometry(D,H),panel,s*W/2,H/2,D/2-1.6,ROOM);w.rotation.y=-s*Math.PI/2}
+  mesh(new THREE.PlaneGeometry(W,H),panel,0,H/2,D-1.6,ROOM).rotation.y=Math.PI;
+  /* neon sign */
+  const sign=canvasTex(1024,256,(x,W2,H2)=>{x.clearRect(0,0,W2,H2);x.textAlign='center';x.font='italic 800 120px Georgia, serif';x.shadowColor='#ff4fa8';x.shadowBlur=40;x.fillStyle='#ffd1ea';x.fillText('Prayer Line',W2/2,130);
+    x.shadowBlur=18;x.font='700 46px "Barlow Condensed", Arial, sans-serif';x.fillStyle='#9ff0ff';x.shadowColor='#2ad4ff';x.fillText('OPEN 24 HOURS \u00b7 1-800-IN-CLAWS',W2/2,215)});
+  const sg=mesh(new THREE.PlaneGeometry(4.2,1.05),new THREE.MeshBasicMaterial({map:sign,transparent:true,toneMapped:false}),0,3.55,-1.58,ROOM);
+  /* framed motto and a little gold crab crest */
+  const motto=canvasTex(512,320,(x,W2,H2)=>{x.fillStyle='#f6ecd2';x.fillRect(0,0,W2,H2);x.strokeStyle='#b8862b';x.lineWidth=14;x.strokeRect(7,7,W2-14,H2-14);x.fillStyle='#6e0f22';x.textAlign='center';
+    x.font='italic 700 44px Georgia, serif';x.fillText('Take your time,',W2/2,120);x.fillText('child.',W2/2,175);x.font='600 26px Georgia, serif';x.fillStyle='#5a3608';x.fillText('IN CLAWS WE TRUST',W2/2,250)});
+  for(const s of[-1,1])mesh(new THREE.PlaneGeometry(1.25,.78),STD('#ffffff',{map:motto,roughness:.7}),s*2.85,2.45,-1.57,ROOM);
+  /* the desk */
+  const desk=STD('#7a4a22',{roughness:.45}),brass=STD('#d9a94a',{metalness:.8,roughness:.3,envMap:ENV});
+  mesh(new THREE.BoxGeometry(3.6,.12,1.3),desk,0,1.32,.95,ROOM);mesh(new THREE.BoxGeometry(3.5,1.26,.1),desk,0,.63,1.55,ROOM);
+  for(const s of[-1,1])mesh(new THREE.BoxGeometry(.1,1.26,1.2),desk,s*1.72,.63,.95,ROOM);
+  const plaque=canvasTex(512,128,(x,W2,H2)=>{const g=x.createLinearGradient(0,0,0,H2);g.addColorStop(0,'#f6dc8e');g.addColorStop(1,'#b8862b');x.fillStyle=g;x.fillRect(0,0,W2,H2);x.fillStyle='#3a2006';x.textAlign='center';x.font='700 54px Georgia, serif';x.fillText('SISTER CLAWDIA',W2/2,84)});
+  mesh(new THREE.PlaneGeometry(1.6,.4),STD('#ffffff',{map:plaque,metalness:.5,roughness:.35}),0,.95,1.61,ROOM);
+  /* two red phones, a lamp, a mug and a stack of prayer cards */
+  const red=STD('#c8102e',{roughness:.35});
+  for(const s of[-1,1]){const ph=new THREE.Group();ph.position.set(s*1.25,1.38,.95);ROOM.add(ph);mesh(new THREE.BoxGeometry(.5,.16,.38),red,0,.08,0,ph);
+    const hs=mesh(new THREE.CylinderGeometry(.045,.045,.5,12),red,0,.22,0,ph);hs.rotation.z=Math.PI/2;for(const e of[-1,1])mesh(new THREE.BoxGeometry(.1,.08,.14),red,e*.24,.2,0,ph);
+    mesh(new THREE.CylinderGeometry(.11,.11,.02,24),STD('#f2f2f2'),0,.17,.12,ph).rotation.x=Math.PI/2.4}
+  const lamp=new THREE.Group();lamp.position.set(-1.55,1.38,.55);ROOM.add(lamp);mesh(new THREE.CylinderGeometry(.12,.16,.06,20),brass,0,.03,0,lamp);mesh(new THREE.CylinderGeometry(.025,.025,.7,10),brass,0,.38,0,lamp);
+  mesh(new THREE.ConeGeometry(.32,.34,24,1,true),new THREE.MeshStandardMaterial({color:'#2f7a4a',emissive:'#ffcf7a',emissiveIntensity:.25,side:THREE.DoubleSide,roughness:.5}),0,.8,0,lamp);
+  mesh(new THREE.CylinderGeometry(.09,.08,.18,16),STD('#ffffff'),1.55,1.47,.6,ROOM);
+  for(let i=0;i<5;i++)mesh(new THREE.BoxGeometry(.5,.02,.32),STD(['#fff8e7','#ffe3f1','#e7f6ff'][i%3]),-.35+i*.02,1.39+i*.021,1.25,ROOM).rotation.y=(Math.random()-.5)*.3;
+  /* warm lamp light, a soft key from the camera side, and a pink glow from the sign */
+  const pl=new THREE.PointLight('#ffd49a',1.6,9,1.6);pl.position.set(-1.55,2.2,.6);ROOM.add(pl);
+  const key=new THREE.SpotLight('#fff1e0',1.5,16,.7,.6,1.2);key.position.set(1.6,3.8,6.2);key.target.position.set(RX,1.6,RZ+.3);ROOM.add(key);scene.add(key.target);
+  const pk=new THREE.PointLight('#ff6fb8',.9,7,1.6);pk.position.set(0,3.4,-1.1);ROOM.add(pk);
+  const fill=new THREE.PointLight('#9fd8ff',.35,10,1.6);fill.position.set(-3,2.5,4);ROOM.add(fill)}
 const CLAWDIA={who:'D',ready:false,bones:{},wrap:new THREE.Group(),talk:false,mood:'calm',heldMood:'calm',look:0,blink:3,hanky:null,cur:null,stalkV:[0,0],stalkA:[0,0],prevHead:0,
-  scale:()=>CS*.98,rot0:-.38,ph:1.7,x:2.3,z:2.4};
-CLAWDIA.wrap.position.set(CLAWDIA.x,STAGE_Y+.95*CLAWDIA.scale(),CLAWDIA.z);CLAWDIA.wrap.scale.setScalar(CLAWDIA.scale());scene.add(CLAWDIA.wrap);
+  scale:()=>CS*.92,floor:0,rot0:0,ph:1.7};
+CLAWDIA.wrap.position.set(RX,CLAWDIA.floor+.95*CLAWDIA.scale(),RZ+.05);CLAWDIA.wrap.scale.setScalar(CLAWDIA.scale());scene.add(CLAWDIA.wrap);
 function loadClawdia(){if(OPTS.has('noclawdia')||!THREE.GLTFLoader)return;
   const file=(SMALL_DEV?'clawdia/clawdia_lite.glb':'clawdia/clawdia.glb')+'?v=2',urls=[ASSET+file].concat(ASSET.startsWith('http')?['../assets/'+file]:[]);let n=0;
   const go=()=>new THREE.GLTFLoader().load(urls[n],gl=>{const m=gl.scene;CLAWDIA.wrap.add(m);
     m.traverse(o=>{if(o.isBone){CLAWDIA.bones[o.name]=o;o.userData.q0=o.quaternion.clone();o.userData.s0=o.scale.clone()}
-      if(o.isMesh){o.frustumCulled=false;if(NICE){o.castShadow=true;o.receiveShadow=true}const ms=Array.isArray(o.material)?o.material:[o.material];
+      if(o.isMesh){o.frustumCulled=false;const ms=Array.isArray(o.material)?o.material:[o.material];
         for(const mm of ms)if(mm){mm.envMap=ENV;mm.envMapIntensity=/Gold|Crystal|Gloss/.test(mm.name)?.8:.3;mm.needsUpdate=true}}});
     CLAWDIA.ready=true;m.updateMatrixWorld(true);clawdiaShots();console.log('Clawdia loaded',Object.keys(CLAWDIA.bones))},
     undefined,e=>{console.warn('Clawdia failed',urls[n],e);if(++n<urls.length)go()});go()}
-function clawdiaShots(){CLAWDIA.wrap.updateMatrixWorld(true);const hb=CLAWDIA.bones.Head;if(!hb)return;const h=hb.getWorldPosition(V(0,0,0)),y=h.y;
-  SHOTS.clawdia={p:V(h.x-1.2,y+.7,h.z+5.6),l:V(h.x,y+.25,h.z),fov:26};
-  SHOTS.two={p:V(h.x*.45,y+.35,9.2),l:V(h.x*.45,y-.55,0),fov:30}}
+function clawdiaShots(){CLAWDIA.wrap.updateMatrixWorld(true);const hb=CLAWDIA.bones.Head;const y=hb?hb.getWorldPosition(V(0,0,0)).y:2;
+  SHOTS.prayer={p:V(RX,y+.9,RZ+6.4),l:V(RX,y+.35,RZ),fov:34};
+  SHOTS.prayer2={p:V(RX+2.3,y+.75,RZ+5.2),l:V(RX-.15,y+.3,RZ),fov:28}}
 loadClawdia();
 
 /* ======================= THE BLENDER CATHEDRAL =======================
@@ -377,7 +416,7 @@ function loadSet(){if(OPTS.has('oldset')||!THREE.GLTFLoader)return;
   const file=SMALL_DEV?'set/church_set_lite.glb':'set/church_set.glb';
   const urls=[ASSET+file].concat(ASSET.startsWith('http')?['../assets/'+file]:[]);let n=0;
   const go=()=>new THREE.GLTFLoader().load(urls[n],gl=>{
-    const keep=new Set([CLYDE.wrap,CLAWDIA.wrap,dust,...BEAMS.map(b=>b.m)]);
+    const keep=new Set([CLYDE.wrap,CLAWDIA.wrap,ROOM,dust,...BEAMS.map(b=>b.m)]);
     for(const o of scene.children)if(!keep.has(o)&&!o.isLight&&o.type!=='Object3D')o.visible=false;
     const g=new THREE.Group();g.position.set(0,STAGE_Y-.053,-1.617);g.add(gl.scene);scene.add(g);SET.grp=g;
     gl.scene.traverse(o=>{if(!o.isMesh)return;o.receiveShadow=!!NICE;o.castShadow=false;const ms=Array.isArray(o.material)?o.material:[o.material];
@@ -395,7 +434,7 @@ function loadSet(){if(OPTS.has('oldset')||!THREE.GLTFLoader)return;
     sp('#ffe2b0',1.8,[0,STAGE_Y+8,1.0],[0,STAGE_Y,-2.5],.7);
     scene.fog=new THREE.Fog('#0b0a20',40,120);scene.background=new THREE.Color('#0b0a20');
     /* the Reverend at the size the set was built around, standing where the Meshy Reverend stood */
-    CS=1.52;CLYDE.wrap.scale.setScalar(CS);CLYDE.wrap.position.y=STAGE_Y+.95*CS;CLYDE.wrap.updateMatrixWorld(true);CLAWDIA.wrap.scale.setScalar(CLAWDIA.scale());CLAWDIA.wrap.position.y=STAGE_Y+.95*CLAWDIA.scale();if(CLAWDIA.ready)clawdiaShots();
+    CS=1.52;CLYDE.wrap.scale.setScalar(CS);CLYDE.wrap.position.y=STAGE_Y+.95*CS;CLYDE.wrap.updateMatrixWorld(true);CLAWDIA.wrap.scale.setScalar(CLAWDIA.scale());CLAWDIA.wrap.position.y=CLAWDIA.floor+.95*CLAWDIA.scale();if(CLAWDIA.ready)clawdiaShots();
     if(CLYDE.ready){const hb=CLYDE.bones.Head;if(hb)SHOTS_FROM_HEAD(hb.getWorldPosition(V(0,0,0)))}
     Object.assign(SHOTS,{wide:{p:V(0,4.8,21.4),l:V(0,4.6,-10),fov:31},aisle:{p:V(-8,3.82,13.4),l:V(-.9,3.4,.2),fov:30},
       choir:{p:V(-3.4,3.3,5.2),l:V(0,2.3,-4),fov:36},window:{p:V(0,2.6,9),l:V(0,6.8,-6.2),fov:40}});
@@ -456,7 +495,7 @@ function drive(ch,t,dt){
   /* blinks */
   CLYDE.blink-=dt;const bl=CLYDE.blink<0;if(CLYDE.blink<-.13)CLYDE.blink=1.8+Math.random()*3.5;
   for(const e of['Eye_L','Eye_R'])if(B[e])B[e].scale.set(1,bl?.12:1,1);
-  CLYDE.wrap.rotation.y=(ch.rot0||0)+Math.sin(t*.31+(ch.ph||0))*.04;CLYDE.wrap.position.y=STAGE_Y+.95*ch.scale()+breathe*.6;
+  CLYDE.wrap.rotation.y=(ch.rot0||0)+Math.sin(t*.31+(ch.ph||0))*.04;CLYDE.wrap.position.y=(ch.floor??STAGE_Y)+.95*ch.scale()+breathe*.6;
 }
 const driveClyde=(t,dt)=>{drive(CLYDE,t,dt);drive(CLAWDIA,t,dt)};
 
@@ -558,7 +597,7 @@ const pick=a=>{if(!a||!a.length)return undefined;if(a.length<2)return a[0];const
   SEEN.set(key(a[i]),++seenN);return a[i]};
 const L=(who,text,mood,extra)=>Object.assign({who,text,mood:mood||'calm'},extra||{});
 const verseByRef=r=>CH.BOOK.find(b=>b.ref==r);
-function moodShot(l){if(l.who=='D'&&CLAWDIA.ready&&(!l.shot||l.shot=='wide'))return pick(['clawdia','clawdia','two','wide']);if(l.shot)return l.shot;if(l.who=='D')return pick(['wide','medium','choir','aisle']);
+function moodShot(l){if(l.who=='D'&&CLAWDIA.ready&&SHOTS.prayer&&!['choir','window'].includes(l.shot))return pick(['prayer','prayer','prayer2']);if(l.shot)return l.shot;if(l.who=='D')return pick(['wide','medium','choir','aisle']);
   return({whisper:'close',shout:pick(['low','close','medium']),heaven:pick(['low','wide','window']),cry:'close',build:pick(['medium','side','medium']),lean:'close',point:'medium',laugh:'medium',calm:pick(['medium','wide','side'])})[l.mood]||'medium'}
 /* ---------- THIS WEEK IN CLAUDIANS: the sermon calendar (assets/claudians.js) ----------
    A new series every Sunday (Pacific time): one book of the Book of Claudian, a memory verse, and a daily reading plan. */
@@ -834,7 +873,7 @@ for(const w of['C','D']){const sel=$('v'+w),pit=$('p'+w);
   sel.addEventListener('change',()=>{VSET[w].voice=sel.value;saveV()});pit.addEventListener('input',()=>{VSET[w].pitch=+pit.value;saveV()});
   $('t'+w).addEventListener('click',async()=>{unlockAudio();if(!K.ready&&!CB.ok){vs('Voices are still loading…');return}
     await speakNeural({who:w,mood:'build',text:w=='C'?"I'm the Reverend Clyde Clawford, and I want to hear an amen!":"Live from the Crystal Shell Cathedral, it's the Church of Claude!"})})}
-if(OPTS.has("debug"))window.__coc={CLAWDIA,drive,clawdiaShots,showAd,hideAd,segPlug,segLaunch,LAUNCH,week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
+if(OPTS.has("debug"))window.__coc={CLAWDIA,ROOM,drive,clawdiaShots,showAd,hideAd,segPlug,segLaunch,LAUNCH,week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
 ticker();setInterval(ticker,30*60e3);cut('wide');requestAnimationFrame(tick);loadKokoro();findCB();
 if(OPTS.has('autostart'))begin();
 })();
