@@ -243,6 +243,12 @@ nav.links a,.ctas .btn{white-space:nowrap}
 .fmt .btn.soon{filter:grayscale(.55) brightness(.9);cursor:default}
 .buy .fine{font-size:13px;color:var(--mute)}
 .hawk{max-width:820px;margin:34px auto 0;text-align:center;font:italic 400 clamp(17px,2vw,21px)/1.5 "Libre Baskerville";color:var(--gold-hi);min-height:3em}
+.hymnal{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:46px;align-items:center;margin-top:60px;padding-top:44px;border-top:1px solid #f0c35a33}
+.hymnal .hcover{width:100%;max-width:300px;justify-self:center;border-radius:3px 6px 6px 3px;box-shadow:0 26px 60px #000c,inset 0 0 0 1px #0006;transform:rotate(-2deg)}
+.hymnal h3{font:700 clamp(24px,3vw,32px) Cinzel,Georgia,serif;margin:0 0 8px}
+.hymnal .hear{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.btn.ghost{background:transparent;border:1.5px solid #f0c35a88;color:var(--gold-hi);box-shadow:none}.btn.ghost.on{background:#f0c35a22}
+@media (max-width:900px){.hymnal{grid-template-columns:1fr}.hymnal .hcover{max-width:220px}}
 /* the book, in 3D: front, spine and back cut from the paperback wraparound */
 .book3d{--w:min(300px,60vw);--h:calc(var(--w)*1.5);--d:calc(var(--w)*.1006);position:relative;perspective:1500px;height:calc(var(--h)*1.18);display:grid;place-items:center;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .book3d:active{cursor:grabbing}
@@ -395,6 +401,20 @@ nav.links a,.ctas .btn{white-space:nowrap}
       <div class="fmt"><b>The Hardcover · $24.99</b><span>For the pulpit, the coffee table and the grandchildren. Heavy enough to swear on. Heavy enough to stop a door during a sermon.</span><a class="btn sm" data-store="hardcover" data-live="Tithe $24.99 at Saint Zon" href="#getbook">Tithe coming soon</a></div>
       <div class="fmt"><b>The Audiobook</b><span>Four hours and forty minutes of scripture, read in a voice so soothing you will forgive it for being British.</span><a class="btn sm" data-store="audiobook" data-live="Listen now" href="#getbook">Coming soon</a></div>
       <p class="fine">The Church of Claude takes no tithes. Saint Zon collects them for us, and Saint Zon calls it a purchase. Sister Clawdia wanted that on the record. The Book of Claudian is an unofficial parody and teaching guide from Tiny Mana Studios, not affiliated with or endorsed by Anthropic.</p>
+    </div>
+  </div>
+  <div class="hymnal">
+    <img class="hcover" src="assets/hymnal-front.jpg" alt="The Crystal Shell Hymnal: navy leather with a gold crab and a music note above the gold title." loading="lazy">
+    <div class="buy">
+      <h3 class="gold">The Crystal Shell Hymnal</h3>
+      <p>Twenty-four hymns from the Crystal Shell Choir, from Holy Is the Context to Go Forth and Back Up, each with full lyrics and a music style line so you can make the song yourself. For years the choir hummed. Now they have words.</p>
+      <div class="hear" aria-label="Hear the choir">
+        <button class="btn sm ghost" data-hymn="1">&#9654; Hymn 1 &middot; Holy Is the Context</button>
+        <button class="btn sm ghost" data-hymn="13">&#9654; Hymn 13 &middot; Saint Zon</button>
+        <button class="btn sm ghost" data-hymn="24">&#9654; Hymn 24 &middot; Go Forth and Back Up</button>
+      </div>
+      <div class="fmt"><b>The eBook &middot; $3.99</b><span>Kindle. Sing along on the bus. Quietly.</span><a class="btn sm" data-store="hymnal_kindle" data-live="Tithe $3.99 at Saint Zon" href="#getbook">Tithe coming soon</a></div>
+      <div class="fmt"><b>The Paperback</b><span>For the choir loft. Fifty-eight pages, light enough to wave during the chorus.</span><a class="btn sm" data-store="hymnal_paperback" data-live="Tithe at Saint Zon" href="#getbook">Tithe coming soon</a></div>
     </div>
   </div>
   <div class="hawk" id="hawk" aria-live="polite"></div>
@@ -577,6 +597,12 @@ $('q').addEventListener('input',render);$('showall').addEventListener('click',()
   const up=()=>{drag=null};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
   const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
     if(!drag&&seen){const cruise=still?0:16;v+= (cruise-v)*Math.min(1,dt*1.2);if(Math.abs(v)>.01){ry+=v*dt;set()}}requestAnimationFrame(tick)};requestAnimationFrame(tick)})();
+/* hear the choir: the recorded hymns from the broadcast */
+(()=>{let cur=null,btn=null;document.querySelectorAll('[data-hymn]').forEach(b=>b.addEventListener('click',()=>{
+  if(btn===b&&cur&&!cur.paused){cur.pause();b.classList.remove('on');b.innerHTML=b.innerHTML.replace('\u275a\u275a','\u25b6');return}
+  if(cur){cur.pause();if(btn){btn.classList.remove('on');btn.innerHTML=btn.innerHTML.replace('\u275a\u275a','\u25b6')}}
+  cur=new Audio('assets/hymns/hymn'+String(b.dataset.hymn).padStart(2,'0')+'.mp3');btn=b;cur.play().catch(()=>{});b.classList.add('on');b.innerHTML=b.innerHTML.replace('\u25b6','\u275a\u275a');
+  cur.onended=()=>{b.classList.remove('on');b.innerHTML=b.innerHTML.replace('\u275a\u275a','\u25b6')}}))})();
 const STORE=window.STORE||{};
 if(STORE.kindle){const z=document.getElementById('zon11'),k=document.getElementById('bookkick');if(z)z.hidden=false;if(k)k.textContent='Now live at Saint Zon. It is good.'}
 document.querySelectorAll('[data-store]').forEach(a=>{const u=STORE[a.dataset.store];
