@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Church of Claude · Broadcast</title>
 <!-- cross-origin isolation (coi-serviceworker, MIT) lets the in-browser voices use every processor core instead of one; #nocoi turns it off -->
-<script>window.coi={quiet:true,shouldRegister:()=>!/nocoi/.test(location.hash)};if(/nocoi/.test(location.hash)&&navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()))</script>
+<script>window.COI_OFF=/nocoi/.test(location.hash)||(()=>{try{return localStorage.getItem('coc-nocoi')==='1'}catch(e){return false}})();window.coi={quiet:true,shouldRegister:()=>!window.COI_OFF};if(window.COI_OFF&&navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()))</script>
 <script src="coi-serviceworker.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 14</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 15</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -728,7 +728,11 @@ async function loadKokoro(){if(OPTS.has('basicvoices')){vs('Using basic voices')
     let gpu=false;if(OPTS.has('gpuvoices'))try{gpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(e){}
     try{K.tts=await m.KokoroTTS.from_pretrained(id,{dtype:gpu?'fp32':'q8',device:gpu?'webgpu':'wasm',progress_callback:prog})}catch(e){if(!gpu)throw e;K.tts=await m.KokoroTTS.from_pretrained(id,{dtype:'q8',device:'wasm',progress_callback:prog});gpu=false}
     await Promise.race([K.tts.generate('Ready.',{voice:'af_heart'}),wait(45000).then(()=>{throw new Error('voice warm-up timed out')})]);K.ready=true;vs('Voices ready'+(gpu?' (graphics chip)':self.crossOriginIsolated?' (processor, all cores)':' (processor, one core)'))}
-  catch(e){console.warn('Kokoro unavailable',e);vs('Using basic voices (neural voices could not load)')}}
+  catch(e){console.warn('Kokoro unavailable',e);
+    /* if the voices failed with isolation on, turn isolation off for this browser and reload once (one-core voices beat none) */
+    if(self.crossOriginIsolated&&!window.COI_OFF){try{localStorage.setItem('coc-nocoi','1')}catch(_){}vs('Retrying voices…');
+      try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(_){}location.reload();return}
+    vs('Using basic voices (neural voices could not load)')}}
 let unlocked=false;
 function audioCtx(){if(!K.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;K.ctx=new C();K.an=K.ctx.createAnalyser();K.an.fftSize=1024;K.an.connect(K.ctx.destination);K.buf=new Float32Array(K.an.fftSize)}if(K.ctx.state=='suspended')K.ctx.resume().catch(()=>{});return K.ctx}
 function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const ctx=audioCtx();if(!ctx||unlocked)return;unlocked=true;try{const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0)}catch(e){}}
