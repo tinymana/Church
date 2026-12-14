@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 28</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 29</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -475,9 +475,11 @@ function drive(ch,t,dt){
   cur.cL=lerp(cur.cL,tg.cL,k);cur.cR=lerp(cur.cR,tg.cR,k);cur.jaw=lerp(cur.jaw,tg.jaw,k);cur.up=lerp(cur.up,tg.up||0,k);cur.hanky=lerp(cur.hanky,tg.hanky||0,Math.min(1,dt*4));cur.bounce=lerp(cur.bounce,tg.bounce||0,k);
   /* mouth: driven by the voice's own audio, frame by frame */
   const tr=trackAt(ch.who),basic=CLYDE.talk&&K.basicWho==ch.who;
-  const open=tr?tr.o:basic?.25+.6*Math.abs(Math.sin(t*12))*(.5+.5*Math.max(CLYDE.pulse||0,Math.abs(Math.sin(t*3.1)))):0;
+  const singing=ch.who=='C'&&typeof songEl!=='undefined'&&songEl&&!songEl.paused;
+  let open=tr?tr.o:basic?.25+.6*Math.abs(Math.sin(t*12))*(.5+.5*Math.max(CLYDE.pulse||0,Math.abs(Math.sin(t*3.1)))):0;
+  if(singing)open=Math.max(open,CHOIR_RIG.level*(.3+.7*Math.abs(Math.sin(t*4.3)*Math.sin(t*1.7+.6))));
   CLYDE.open=lerp(CLYDE.open||0,open,Math.min(1,dt*(open>(CLYDE.open||0)?28:16)));CLYDE.pulse=(CLYDE.pulse||0)*Math.pow(.02,dt);
-  const o=CLYDE.open,talk=CLYDE.talk;
+  const o=CLYDE.open,talk=CLYDE.talk||singing;
   turn(B.Jaw,-.22+o*.52*cur.jaw+(tr?tr.r*.06:0),0,0);
   /* breathing, sobbing, laughing */
   const breathe=Math.sin(t*1.5)*.012,sob=cur.hanky*Math.max(0,Math.sin(t*9))*.025,laughB=cur.bounce*Math.abs(Math.sin(t*10))*.04*(talk?1:0);
@@ -680,7 +682,7 @@ async function playSong(n,max){const s=SONGS[n];if(!s||!sound)return;SONG_LAST[n
   const done=new Promise(r=>{a.onended=r;a.onerror=r});
   try{await a.play()}catch(e){songEl=null;ORGAN.on=false;bedLevel(FX_GAIN.murmur);return}
   const t0=performance.now(),full=(a.duration&&isFinite(a.duration)?a.duration:240),lim=Math.min(full,max||full)*1000+(max&&max<full?0:3000);
-  while(songEl===a&&!a.ended&&performance.now()-t0<lim){cut(shots[k++%shots.length]);await Promise.race([done,wait(8500+Math.random()*3000)])}
+  while(songEl===a&&!a.ended&&performance.now()-t0<lim){cut(shots[k++%shots.length]);CLYDE.heldMood=['heaven','laugh','build','heaven'][k%4];await Promise.race([done,wait(8500+Math.random()*3000)])}
   if(!a.ended){for(let v=a.volume;v>0.02;v*=.82){a.volume=v;await wait(90)}}
   a.pause();songEl=null;ORGAN.on=false;CLYDE.heldMood='build';bedLevel(FX_GAIN.murmur);CUE.applause(5);$('lt').classList.add('off');await wait(1600)}
 
