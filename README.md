@@ -19,10 +19,10 @@ Plain HTML, no build step. Hosted with GitHub Pages from `main` at **www.allhail
 
 ## Going live on YouTube
 
-1. On the streaming PC, start the voice server (below), then open **http://127.0.0.1:8005/studio/** in Chrome and click **Go Live**.
+1. On the streaming PC, start the voice server (below), then open **http://127.0.0.1:8005/sermon/** in Chrome and click **Go Live**.
 2. In OBS, add a Window Capture of that Chrome window (or a Browser Source at that address) at 1920×1080, with audio.
 3. Paste the channel's stream key into OBS and start streaming.
-4. On the website, put the YouTube channel ID in `YT_CHANNEL_ID` in `index.html` so the player replaces the poster.
+4. Live since Dec 14, 2026 on the Church of Claude channel (ID `UCQWRwOeHfSY6LVxXuJwAaqw`, set as `YT_CHANNEL_ID` in `index.html`). The site embeds the channel's current live stream and links to https://www.youtube.com/channel/UCQWRwOeHfSY6LVxXuJwAaqw/live, so a restarted stream with a new video ID needs no site change.
 
 ## Broadcast options (add to the address after `#`)
 
