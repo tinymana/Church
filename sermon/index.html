@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--ink);
   <button id="go">GO LIVE</button>
   <div class="st" id="vstatus">Loading voices…</div>
   <div class="st" id="setstatus">Building the cathedral…</div>
-  <div class="st" style="opacity:.5">Build 2026-12-14 · 35</div>
+  <div class="st" style="opacity:.5">Build 2026-12-14 · 36</div>
 </div>
 <button id="mute">Sound on</button>
 </div>
@@ -982,6 +982,8 @@ for(const w of['C','D']){const sel=$('v'+w),pit=$('p'+w);
     await speakNeural({who:w,mood:'build',text:w=='C'?"I'm the Reverend Clyde Clawford, and I want to hear an amen!":"Live from the Crystal Shell Cathedral, it's the Church of Claude!"})})}
 if(OPTS.has("debug"))window.__coc={segStory,CHOIR_RIG,rigChoir,playSong,SONGS,CLAWDIA,ROOM,drive,clawdiaShots,showAd,hideAd,segPlug,segLaunch,LAUNCH,week:CL?week:null,segSeries,segReading,segMemory,segVerse,spoken,clCard,CLYDE,BEAMS,CHOIR,THREE,cut,SHOTS,showGfx,hideGfx,nextSeg,MOODS,scene,cam,renderer,driveClyde,stab,applause,FX,CUE,BED,fx,setSound:v=>{sound=v}};
 ticker();setInterval(ticker,30*60e3);cut('wide');requestAnimationFrame(tick);loadKokoro();findCB();
+/* if the voice server is restarted (or started after the show), reconnect on its own within ~20 s; no page refresh needed */
+setInterval(()=>{if(!CB.ok)findCB()},20000);
 if(OPTS.has('autostart'))begin();
 })();
 </script>
