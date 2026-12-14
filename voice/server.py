@@ -26,6 +26,7 @@ torch.set_num_threads(os.cpu_count() or 8)
 CLIPS = os.path.join(HERE, "clips"); os.makedirs(CLIPS, exist_ok=True)
 CACHE = os.path.join(HERE, "cache"); os.makedirs(CACHE, exist_ok=True)
 VOICE_VERSION = "v2"  # bump when the reference voices change, so old recordings aren't reused
+SERVER_VERSION = "2026-12-14 · 3"  # shown at /health, so you can tell which server the PC is running
 VOICE_VERSIONS = {"D": "v3"}  # per-voice override: Clawdia's sample was redone (Dec 14), Clyde keeps his recordings
 
 print(f"Loading Chatterbox Turbo on {DEVICE} (first run downloads the model)...", flush=True)
@@ -110,7 +111,8 @@ async def local_network(request: Request, call_next):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "chatterbox-turbo", "device": DEVICE, "voices": list(VOICES)}
+    return {"ok": True, "server_version": SERVER_VERSION, "engine": "chatterbox-turbo", "device": DEVICE, "voices": list(VOICES),
+            "voice_versions": {w: VOICE_VERSIONS.get(w, VOICE_VERSION) for w in VOICES}}
 
 @app.get("/stats")
 def get_stats():
