@@ -26,7 +26,7 @@ torch.set_num_threads(os.cpu_count() or 8)
 CLIPS = os.path.join(HERE, "clips"); os.makedirs(CLIPS, exist_ok=True)
 CACHE = os.path.join(HERE, "cache"); os.makedirs(CACHE, exist_ok=True)
 VOICE_VERSION = "v2"  # bump when the reference voices change, so old recordings aren't reused
-SERVER_VERSION = "2026-12-14 · 3"  # shown at /health, so you can tell which server the PC is running
+SERVER_VERSION = "2026-12-18"  # shown at /health, so you can tell which server the PC is running
 VOICE_VERSIONS = {"D": "v3"}  # per-voice override: Clawdia's sample was redone (Dec 14), Clyde keeps his recordings
 
 print(f"Loading Chatterbox Turbo on {DEVICE} (first run downloads the model)...", flush=True)
@@ -51,6 +51,21 @@ def key(who, text):
 def cache_path(who, text):
     return os.path.join(CACHE, key(who, text) + ".wav")
 
+settled = set()
+def sounds_right(text, secs):
+    """Now and then a take rambles on, or stops short. Either one is far too long or too short for its words."""
+    n = len(text)
+    return n * .028 < secs < 2.2 + n * .15
+
+def load_saved(who, text):
+    """A saved line's WAV bytes, or None. Skips files that are damaged or came out wrong (they get made again)."""
+    p = cache_path(who, text)
+    try:
+        with open(p, "rb") as f: data = f.read()
+    except OSError: return None
+    if len(data) > 1000 and data[:4] == b"RIFF" and any(data[44:]) and (os.path.basename(p) in settled or sounds_right(text, (len(data) - 44) / 2 / model.sr)): return data
+    return None
+
 def synth(text, who="A"):
     with lock:
         model.conds = CONDS.get(who, CONDS["C"])
@@ -61,11 +76,17 @@ def synth(text, who="A"):
 def make(text, who):
     """Return WAV bytes for a line, from the cache or freshly made (and then cached)."""
     p = cache_path(who, text)
-    if os.path.exists(p):
+    saved = load_saved(who, text)
+    if saved:
         stats["hits"] += 1
-        with open(p, "rb") as f:
-            return f.read(), True, 0.0
-    audio, gen = synth(text, who)
+        return saved, True, 0.0
+    gen, best = 0.0, None
+    for _ in range(3):
+        audio, g = synth(text, who); gen += g; secs = len(audio) / model.sr
+        if sounds_right(text, secs): break
+        print(f"{who}: that take was {secs:.1f}s, so here's another  | {text[:70]}", flush=True); fit = abs(secs - len(text) / 14)
+        if best is None or fit < best[0]: best = (fit, audio)
+    else: audio = best[1]; settled.add(os.path.basename(p))
     buf = io.BytesIO()
     sf.write(buf, audio, model.sr, format="WAV", subtype="PCM_16")
     data = buf.getvalue()

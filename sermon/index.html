@@ -849,24 +849,33 @@ const TAGS=/\s*\[(laugh|chuckle|sigh|gasp|groan|cough|sniff|clear throat|shush)\
 const untag=t=>t.replace(TAGS,' ').replace(/\s{2,}/g,' ').trim();
 const spoken=t=>t.replace(/Claudisms (\d+):(\d+)/g,'Claudisms, chapter $1, verse $2').replace(/\b(Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Ruth|Judges|Chronicles|Nehemiah|Esther|Job|Proverbs|Ecclesiastes|Song of Songs|Lamentations|Jonah|Writing|Research|Data|Code|Learning|Planning|Acts|Claudians|Newcomers|Seasoned|Teachers|Students|Parents|Business|Workers|Creatives|Healers|Counselors|Charitable|Seekers|Elders|Differently Abled|Other Tongues|Shepherds|Builders|Sins|Good Works|Revelation) (\d+):(\d+)/g,'$1, chapter $2, verse $3').replace(/\b(Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Ruth|Judges|Chronicles|Nehemiah|Esther|Job|Proverbs|Ecclesiastes|Song of Songs|Lamentations|Jonah|Writing|Research|Data|Code|Learning|Planning|Acts|Claudians|Newcomers|Seasoned|Teachers|Students|Parents|Business|Workers|Creatives|Healers|Counselors|Charitable|Seekers|Elders|Differently Abled|Other Tongues|Shepherds|Builders|Sins|Good Works|Revelation) (\d+)\b(?!,)/g,'$1, chapter $2').replace(/(\d+):(\d+)/g,'$1, $2').replace(/Prompt-mandments/g,'Prompt-mandments')
   .replace(/\s?[—–]\s?/g,', ').replace(/\s&\s/g,' and ').replace(/\b[A-Z]{2,}\b/g,w=>w.length>=3?w.toLowerCase():w).replace(/\s{2,}/g,' ').trim();
-const CB={ok:false,base:'',q:[],busy:false,hits:0,miss:0,fb:0,said:0};
-async function findCB(){if(OPTS.has('nocb')||IOS_DEV)return;
-  for(const b of location.port===VOICE_PORT?['']:['http://127.0.0.1:'+VOICE_PORT]){try{const r=await Promise.race([fetch(b+'/health',{cache:'no-store'}),wait(1500).then(()=>{throw new Error('timeout')})]);const j=await r.json();
+/* HOME: this page comes from the voice server itself, so the real voices are there even when the PC is too busy to answer quickly.
+   Then a line that isn't ready in time is left out, because a different voice in the middle of a sermon is worse than a missing sentence. */
+const CB={home:false,late:0,ok:false,base:'',q:[],busy:false,hits:0,miss:0,fb:0,said:0};
+async function findCB(){if(OPTS.has('nocb')||IOS_DEV)return;CB.home=location.port===VOICE_PORT;
+  for(const b of location.port===VOICE_PORT?['']:['http://127.0.0.1:'+VOICE_PORT]){try{const r=await Promise.race([fetch(b+'/health',{cache:'no-store'}),wait(CB.home?9000:1500).then(()=>{throw new Error('timeout')})]);const j=await r.json();
     if(j.engine){CB.ok=true;CB.base=b;vs($('vstatus').textContent);warmCB();return}}catch(e){}}}
 const pcm16=ab=>{const v=new DataView(ab);let o=12;while(o<v.byteLength-8){const id=String.fromCharCode(v.getUint8(o),v.getUint8(o+1),v.getUint8(o+2),v.getUint8(o+3)),sz=v.getUint32(o+4,true);
   if(id=='data'){const n=Math.floor(Math.min(sz,v.byteLength-o-8)/2),f=new Float32Array(n);for(let i=0;i<n;i++)f[i]=v.getInt16(o+8+i*2,true)/32768;return f}o+=8+sz+(sz&1)}return null};
 function cbChunk(who,text,dead){return new Promise(res=>{CB.q.push({who,text,dead,res});cbPump()})}
 async function cbPump(){if(CB.busy)return;CB.busy=true;
   while(CB.q.length){const j=CB.q.shift();if(j.dead&&j.dead()){j.res(null);continue}
-    try{const r=await fetch(CB.base+'/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({who:j.who,text:j.text})});if(!r.ok)throw new Error(r.status);r.headers.get('X-Cache')=='hit'?CB.hits++:CB.miss++;j.res(pcm16(await r.arrayBuffer()))}
-    catch(e){j.res(null);if(String(e).includes('Failed to fetch')){CB.ok=false;vs('Chatterbox voice server stopped, using backup voices')}}}
+    const ask=()=>fetch(CB.base+'/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({who:j.who,text:j.text})});
+    try{const r=await ask().catch(()=>wait(1500).then(ask));if(!r.ok)throw new Error(r.status);r.headers.get('X-Cache')=='hit'?CB.hits++:CB.miss++;j.res(pcm16(await r.arrayBuffer()))}
+    catch(e){j.res(null);if(!CB.home&&String(e).includes('Failed to fetch')){CB.ok=false;vs('Chatterbox voice server stopped, using backup voices')}}}
   CB.busy=false}
-async function performCB(l){const parts=chunksOf(spoken(l.text),false),sr=24000,dead=()=>l._dead,ps=parts.map(x=>cbChunk(l.who,x,dead)),takes=[];
+/* a sentence of a word or two comes out strange on its own, so it's read together with its neighbor */
+const cbParts=t=>{const P=chunksOf(t,false),out=[],tiny=x=>x.replace(/\[[a-z ]+\]/gi,'').trim().length<14;let hold='';
+  P.forEach((x,i)=>{x=hold?hold+' '+x:x;hold='';if(tiny(x)&&i<P.length-1)hold=x;else if(tiny(x)&&out.length)out[out.length-1]+=' '+x;else out.push(x)});return out};
+/* every take at the same loudness, so the two of them don't jump up and down from sentence to sentence */
+/* every sentence at the same loudness, so none of them jumps out */
+const cbLevel=d=>{let s=0,n=0,k=0;for(const x of d){const a=Math.abs(x);if(a>.02){s+=a*a;n++}if(a>k)k=a}if(n<500)return d;const g=Math.min(2.2,Math.max(.45,.125/Math.sqrt(s/n)),.95/k);return d.map(x=>x*g)};
+async function performCB(l){const parts=cbParts(spoken(l.text)),sr=24000,dead=()=>l._dead,ps=parts.map(x=>cbChunk(l.who,x,dead)),takes=[];
   for(let i=0;i<parts.length;i++){const d=await ps[i];if(!d||l._dead)return null;let s0=0,s1=d.length-1;while(s0<d.length&&Math.abs(d[s0])<.01)s0++;while(s1>s0&&Math.abs(d[s1])<.01)s1--;
-    s0=Math.max(0,s0-Math.round(sr*.02));s1=Math.min(d.length,s1+Math.round(sr*.08));takes.push([d.subarray(s0,s1),i<parts.length-1?Math.round(sr*pauseAfter(parts[i])):Math.round(sr*.04)])}
+    s0=Math.max(0,s0-Math.round(sr*.02));s1=Math.min(d.length,s1+Math.round(sr*.08));takes.push([cbLevel(d.subarray(s0,s1)),i<parts.length-1?Math.round(sr*pauseAfter(parts[i])):Math.round(sr*.04)])}
   const lead=Math.round(sr*.03),n=takes.reduce((t,[d,p])=>t+d.length+p,lead),out=new Float32Array(n);let o=lead;for(const [d,p] of takes){out.set(d,o);o+=d.length+p}return{audio:out,sampling_rate:sr,cb:true}}
 /* the show's fixed lines are recorded in the background while the server is idle */
-function warmCB(){const items=[],add=(who,t)=>{if(!t)return;for(const x of chunksOf(spoken(t),false))items.push({who,text:x})};
+function warmCB(){const items=[],add=(who,t)=>{if(!t)return;for(const x of cbParts(spoken(t)))items.push({who,text:x})};
   for(const s of CH.SERMONS)for(const [w,t] of s.lines)add(w,t);
   for(const s of CH.STORIES||[])for(const [w,t] of s.lines)add(w,t);
   for(const v of CH.BOOK)add('C',v.verse);if(CL){const s=week().s;add('C',s.memory.text);for(const v of CL.VERSES)if(s.books.includes(bookOf(v.ref)))add('C',v.text)}for(const t of CH.AMENS)add('C',t);for(const t of CH.CLAWDIA)add('D',t);
@@ -926,7 +935,7 @@ const GAIN={whisper:.62,shout:1.15,heaven:1.05};
 const VOICE_RMS=.085;function levelOf(x){let e=0,n=0,pk=0;for(let i=0;i<x.length;i+=2){const v=Math.abs(x[i]);if(v>pk)pk=v;if(v>.01){e+=v*v;n++}}if(n<200)return 1;const r=Math.sqrt(e/n);return Math.max(.3,Math.min(3,VOICE_RMS/r,.97/Math.max(pk,1e-4)))}
 let ENGINE='none';
 async function speakNeural(l){let a=null;
-  if(CB.ok){const c=synthC(l);a=await Promise.race([c,wait(l._wait||10000).then(()=>'late')]);if(a==='late'||!a){l._dead=true;CB.fb++;a=null}else{ENGINE='chatterbox';CB.said++}}
+  if(CB.ok){const c=synthC(l);a=await Promise.race([c,wait(l._wait||10000).then(()=>'late')]);if(a==='late'||!a){l._dead=true;CB.fb++;a=null;if(CB.home&&CB.ok&&++CB.late<6)return true}else{ENGINE='chatterbox';CB.said++;CB.late=0}}
   if(!a){a=await synthK(l);if(a)ENGINE='neural'}
   const ctx=audioCtx();if(!a||!a.audio||!ctx||!sound)return false;
   const b=ctx.createBuffer(1,a.audio.length,a.sampling_rate);b.copyToChannel(a.audio,0);const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=b;
@@ -944,6 +953,7 @@ async function speak(l){if((K.ready||CB.ok)&&sound){if(await speakNeural(l))retu
 /* ======================= THE SERVICE ======================= */
 const gapAfter=(l,n)=>!n?400:n.who==l.who?(l.mood=='whisper'||n.mood=='shout'?650:300)+Math.random()*150:n.text.length<30?90+Math.random()*90:200+Math.random()*200;
 async function show(){
+  if(location.port===VOICE_PORT)for(let i=0;i<40&&!CB.ok;i++)await wait(500);   /* give the real voices a moment to answer before the first word */
   let seg=nextSeg();if(seg[0])seg[0]._wait=25000;
   for(;;){const next=nextSeg();
     for(let i=0;i<seg.length;i++){const l=seg[i];
