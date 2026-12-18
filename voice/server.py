@@ -26,7 +26,7 @@ torch.set_num_threads(os.cpu_count() or 8)
 CLIPS = os.path.join(HERE, "clips"); os.makedirs(CLIPS, exist_ok=True)
 CACHE = os.path.join(HERE, "cache"); os.makedirs(CACHE, exist_ok=True)
 VOICE_VERSION = "v2"  # bump when the reference voices change, so old recordings aren't reused
-SERVER_VERSION = "2026-12-18"  # shown at /health, so you can tell which server the PC is running
+SERVER_VERSION = "2026-12-18 2"  # shown at /health, so you can tell which server the PC is running
 VOICE_VERSIONS = {"D": "v3"}  # per-voice override: Clawdia's sample was redone (Dec 14), Clyde keeps his recordings
 
 print(f"Loading Chatterbox Turbo on {DEVICE} (first run downloads the model)...", flush=True)
@@ -105,9 +105,15 @@ def make(text, who):
     print(f"{who}: {secs:.1f}s of audio in {gen:.1f}s  | {text[:70]}", flush=True)
     return data, False, gen
 
+HOLD = os.environ.get("TPN_HOLD", "")
+def held():
+    """The TPN Control Center keeps this file fresh while the stream needs the graphics card. Until it stops, only lines that are being said now are made."""
+    try: return bool(HOLD) and time.time() - os.path.getmtime(HOLD) < 30
+    except OSError: return False
+
 def warm_worker():
     while True:
-        if not warm_q or disk_full[0] or time.time() - last_live[0] < 3:
+        if not warm_q or disk_full[0] or time.time() - last_live[0] < 3 or held():
             time.sleep(0.5); continue
         who, text = warm_q.popleft()
         if os.path.exists(cache_path(who, text)):
